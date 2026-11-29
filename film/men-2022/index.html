@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/jo1Kv3P3UgDVk7JnUFr2Cl8WWUM.jpg" alt="Men poster" width="500" height="750">
         <div>
           <h1>Men <span class="year">(2022)</span></h1>
           <p class="meta">Ep 518 · 11 June 2022</p>
-          <p class="credit"><b>dir.</b> Alex Garland</p><p class="credit">Jessie Buckley, Rory Kinnear, Paapa Essiedu</p><p class="genres">Horror · Thriller · Fantasy</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=2036" title="More films with Alex Garland">Alex Garland</a></p><p class="credit"><a href="/films?person=1498158" title="More films with Jessie Buckley">Jessie Buckley</a>, <a href="/films?person=139549" title="More films with Rory Kinnear">Rory Kinnear</a>, <a href="/films?person=1611824" title="More films with Paapa Essiedu">Paapa Essiedu</a></p><p class="genres"><a href="/films?genre=27" title="More Horror films">Horror</a> · <a href="/films?genre=53" title="More Thriller films">Thriller</a> · <a href="/films?genre=14" title="More Fantasy films">Fantasy</a></p>
           <dl class="facts"><dt>Country</dt><dd>United Kingdom</dd><dt>Language</dt><dd>English</dd><dt>Written &amp; directed by</dt><dd>Alex Garland</dd><dt>Music</dt><dd>Geoff Barrow, Ben Salisbury</dd><dt>Cinematography</dt><dd>Rob Hardy</dd><dt>Editing</dt><dd>Jake Roberts</dd><dt>Production</dt><dd>DNA Films, A24</dd></dl>
           <div class="links"><a class="listen" href="/?ep=518&amp;chapter=Men">Listen</a><a href="/?ep=518&amp;chapter=Men&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt13841850/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Men" target="_blank" rel="noopener">RT</a></div>
         </div>

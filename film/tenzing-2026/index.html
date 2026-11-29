@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/eI0QW02PYqhnmIvLRdn9vrfVVP7.jpg" alt="Tenzing poster" width="500" height="750">
         <div>
           <h1>Tenzing <span class="year">(2026)</span></h1>
           <p class="meta">Ep 747 · 1 November 2026</p>
-          <p class="credit"><b>dir.</b> Jennifer Peedom</p><p class="credit">Genden Phuntsok, Tom Hiddleston, Willem Dafoe</p><p class="genres">Drama · History · Adventure</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=114335" title="More films with Jennifer Peedom">Jennifer Peedom</a></p><p class="credit"><a href="/films?person=2091969" title="More films with Genden Phuntsok">Genden Phuntsok</a>, <a href="/films?person=91606" title="More films with Tom Hiddleston">Tom Hiddleston</a>, <a href="/films?person=5293" title="More films with Willem Dafoe">Willem Dafoe</a></p><p class="genres"><a href="/films?genre=18" title="More Drama films">Drama</a> · <a href="/films?genre=36" title="More History films">History</a> · <a href="/films?genre=12" title="More Adventure films">Adventure</a></p>
           <dl class="facts"><dt>Country</dt><dd>United States, United Kingdom, Australia</dd><dt>Language</dt><dd>English</dd><dt>Written by</dt><dd>Luke Davies</dd><dt>Music</dt><dd>Rebekka Karijord</dd><dt>Cinematography</dt><dd>Stefan Duscio</dd><dt>Editing</dt><dd>Simon Njoo</dd></dl>
           <div class="links"><a class="listen" href="/?ep=747&amp;chapter=Tenzing">Listen</a><a href="/?ep=747&amp;chapter=Tenzing&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt6262770/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Tenzing" target="_blank" rel="noopener">RT</a></div>
         </div>

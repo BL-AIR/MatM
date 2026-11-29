@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/6EtPToJlGpjyuIxkIoztnBXYFgJ.jpg" alt="Mothers’ Instinct poster" width="500" height="750">
         <div>
           <h1>Mothers’ Instinct <span class="year">(2024)</span></h1>
           <p class="meta">Ep 625 · 30 June 2024</p>
-          <p class="credit"><b>dir.</b> Benoît Delhomme</p><p class="credit">Jessica Chastain, Anne Hathaway, Anders Danielsen Lie</p><p class="genres">Thriller · Drama</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=21655" title="More films with Benoît Delhomme">Benoît Delhomme</a></p><p class="credit"><a href="/films?person=83002" title="More films with Jessica Chastain">Jessica Chastain</a>, <a href="/films?person=1813" title="More films with Anne Hathaway">Anne Hathaway</a>, <a href="/films?person=71610" title="More films with Anders Danielsen Lie">Anders Danielsen Lie</a></p><p class="genres"><a href="/films?genre=53" title="More Thriller films">Thriller</a> · <a href="/films?genre=18" title="More Drama films">Drama</a></p>
           <dl class="facts"><dt>Country</dt><dd>United States</dd><dt>Language</dt><dd>English</dd><dt>Written by</dt><dd>Sarah Conradt</dd><dt>Based on</dt><dd>Mother&#x27;s Instinct</dd><dt>Music</dt><dd>Anne Nikitin</dd><dt>Cinematography</dt><dd>Benoît Delhomme</dd><dt>Editing</dt><dd>Juliette Welfling</dd><dt>Production</dt><dd>Freckle Films, Versus Production</dd></dl>
           <div class="links"><a class="listen" href="/?ep=625&amp;chapter=Mothers%E2%80%99%20Instinct">Listen</a><a href="/?ep=625&amp;chapter=Mothers%E2%80%99%20Instinct&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt13397574/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Mothers%E2%80%99%20Instinct" target="_blank" rel="noopener">RT</a></div>
         </div>

@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/pYwZdnXVnVxAr7dx4MEK7tTK9gI.jpg" alt="The Boogeyman poster" width="500" height="750">
         <div>
           <h1>The Boogeyman <span class="year">(2023)</span></h1>
           <p class="meta">Ep 569 · 4 June 2023</p>
-          <p class="credit"><b>dir.</b> Rob Savage</p><p class="credit">Sophie Thatcher, Vivien Lyra Blair, Chris Messina</p><p class="genres">Horror</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=1129908" title="More films with Rob Savage">Rob Savage</a></p><p class="credit"><a href="/films?person=1981044" title="More films with Sophie Thatcher">Sophie Thatcher</a>, <a href="/films?person=1813472" title="More films with Vivien Lyra Blair">Vivien Lyra Blair</a>, <a href="/films?person=61659" title="More films with Chris Messina">Chris Messina</a></p><p class="genres"><a href="/films?genre=27" title="More Horror films">Horror</a></p>
           <dl class="facts"><dt>Country</dt><dd>United States</dd><dt>Language</dt><dd>English</dd><dt>Written by</dt><dd>Bryan Woods, Mark Heyman, Scott Beck, Akela Cooper</dd><dt>Based on</dt><dd>The Boogeyman</dd><dt>Music</dt><dd>Patrick Jonsson</dd><dt>Production</dt><dd>21 Laps Entertainment, 20th Century Studios</dd></dl>
           <div class="links"><a class="listen" href="/?ep=569&amp;chapter=The%20Boogeyman">Listen</a><a href="/?ep=569&amp;chapter=The%20Boogeyman&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt3427252/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=The%20Boogeyman" target="_blank" rel="noopener">RT</a></div>
         </div>

@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/kK1BGkG3KAvWB0WMV1DfOx9yTMZ.jpg" alt="28 Years Later: the Bone Temple poster" width="500" height="750">
         <div>
           <h1>28 Years Later: the Bone Temple <span class="year">(2026)</span></h1>
           <p class="meta">Ep 707 · 26 January 2026</p>
-          <p class="credit"><b>dir.</b> Nia DaCosta</p><p class="credit">Ralph Fiennes, Alfie Williams, Jack O&#x27;Connell</p><p class="genres">Horror · Thriller · Science Fiction</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=1795072" title="More films with Nia DaCosta">Nia DaCosta</a></p><p class="credit"><a href="/films?person=5469" title="More films with Ralph Fiennes">Ralph Fiennes</a>, <a href="/films?person=5107934" title="More films with Alfie Williams">Alfie Williams</a>, <a href="/films?person=85065" title="More films with Jack O&#x27;Connell">Jack O&#x27;Connell</a></p><p class="genres"><a href="/films?genre=27" title="More Horror films">Horror</a> · <a href="/films?genre=53" title="More Thriller films">Thriller</a> · <a href="/films?genre=878" title="More Science Fiction films">Science Fiction</a></p>
           <dl class="facts"><dt>Original title</dt><dd>28 Years Later Part II: The Bone Temple</dd><dt>Country</dt><dd>United States, United Kingdom</dd><dt>Language</dt><dd>English</dd><dt>Written by</dt><dd>Alex Garland</dd><dt>Music</dt><dd>Hildur Guðnadóttir</dd><dt>Cinematography</dt><dd>Sean Bobbitt</dd><dt>Editing</dt><dd>Jake Roberts</dd><dt>Production</dt><dd>Columbia Pictures</dd></dl>
           <div class="links"><a class="listen" href="/?ep=707&amp;chapter=28%20Years%20Later%3A%20the%20Bone%20Temple">Listen</a><a href="/?ep=707&amp;chapter=28%20Years%20Later%3A%20the%20Bone%20Temple&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt32141377/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=28%20Years%20Later%3A%20the%20Bone%20Temple" target="_blank" rel="noopener">RT</a></div>
         </div>

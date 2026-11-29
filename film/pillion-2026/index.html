@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/7Pd6ChSQjSXy4snJiorSdzg2cG3.jpg" alt="Pillion poster" width="500" height="750">
         <div>
           <h1>Pillion <span class="year">(2025)</span></h1>
           <p class="meta">Ep 712 · 1 March 2026</p>
-          <p class="credit"><b>dir.</b> Harry Lighton</p><p class="credit">Harry Melling, Alexander Skarsgård, Lesley Sharp</p><p class="genres">Romance · Drama · Comedy</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=1941982" title="More films with Harry Lighton">Harry Lighton</a></p><p class="credit"><a href="/films?person=10982" title="More films with Harry Melling">Harry Melling</a>, <a href="/films?person=28846" title="More films with Alexander Skarsgård">Alexander Skarsgård</a>, <a href="/films?person=80366" title="More films with Lesley Sharp">Lesley Sharp</a></p><p class="genres"><a href="/films?genre=10749" title="More Romance films">Romance</a> · <a href="/films?genre=18" title="More Drama films">Drama</a> · <a href="/films?genre=35" title="More Comedy films">Comedy</a></p>
           <dl class="facts"><dt>Country</dt><dd>Ireland, United Kingdom</dd><dt>Language</dt><dd>English</dd><dt>Based on</dt><dd>Box Hill</dd><dt>Music</dt><dd>Oliver Coates</dd><dt>Cinematography</dt><dd>Nick Morris</dd><dt>Editing</dt><dd>Gareth C. Scales</dd></dl>
           <div class="links"><a class="listen" href="/?ep=712&amp;chapter=Pillion">Listen</a><a href="/?ep=712&amp;chapter=Pillion&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt32321317/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Pillion" target="_blank" rel="noopener">RT</a></div>
         </div>

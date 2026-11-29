@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/jbOSUAWMGzGL1L4EaUF8K6zYFo7.jpg" alt="Mufasa: the Lion King poster" width="500" height="750">
         <div>
           <h1>Mufasa: the Lion King <span class="year">(2024)</span></h1>
           <p class="meta">Ep 650 · 22 December 2024</p>
-          <p class="credit"><b>dir.</b> Barry Jenkins</p><p class="credit">Aaron Pierre, Kelvin Harrison Jr., Tiffany Boone</p><p class="genres">Adventure · Family · Animation</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=92784" title="More films with Barry Jenkins">Barry Jenkins</a></p><p class="credit"><a href="/films?person=1763709" title="More films with Aaron Pierre">Aaron Pierre</a>, <a href="/films?person=1344361" title="More films with Kelvin Harrison Jr.">Kelvin Harrison Jr.</a>, <a href="/films?person=1074676" title="More films with Tiffany Boone">Tiffany Boone</a></p><p class="genres"><a href="/films?genre=12" title="More Adventure films">Adventure</a> · <a href="/films?genre=10751" title="More Family films">Family</a> · <a href="/films?genre=16" title="More Animation films">Animation</a></p>
           <dl class="facts"><dt>Country</dt><dd>United States</dd><dt>Language</dt><dd>English</dd><dt>Written by</dt><dd>Jeff Nathanson</dd><dt>Based on</dt><dd>The Lion King</dd><dt>Music</dt><dd>Hans Zimmer, Lin-Manuel Miranda, Mark Mancina</dd><dt>Cinematography</dt><dd>James Laxton</dd><dt>Editing</dt><dd>Joi McMillon</dd><dt>Production</dt><dd>Walt Disney Pictures</dd></dl>
           <div class="links"><a class="listen" href="/?ep=650&amp;chapter=Mufasa%3A%20the%20Lion%20King">Listen</a><a href="/?ep=650&amp;chapter=Mufasa%3A%20the%20Lion%20King&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt13186482/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Mufasa%3A%20the%20Lion%20King" target="_blank" rel="noopener">RT</a></div>
         </div>

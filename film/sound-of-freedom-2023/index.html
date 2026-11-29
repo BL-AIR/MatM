@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/qA5kPYZA7FkVvqcEfJRoOy4kpHg.jpg" alt="Sound of Freedom poster" width="500" height="750">
         <div>
           <h1>Sound of Freedom <span class="year">(2023)</span></h1>
           <p class="meta">Ep 581 · 26 August 2023</p>
-          <p class="credit"><b>dir.</b> Alejandro Monteverde</p><p class="credit">Jim Caviezel, Mira Sorvino, Bill Camp</p><p class="genres">Action · Drama</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=72960" title="More films with Alejandro Monteverde">Alejandro Monteverde</a></p><p class="credit"><a href="/films?person=8767" title="More films with Jim Caviezel">Jim Caviezel</a>, <a href="/films?person=23931" title="More films with Mira Sorvino">Mira Sorvino</a>, <a href="/films?person=121718" title="More films with Bill Camp">Bill Camp</a></p><p class="genres"><a href="/films?genre=28" title="More Action films">Action</a> · <a href="/films?genre=18" title="More Drama films">Drama</a></p>
           <dl class="facts"><dt>Country</dt><dd>United States</dd><dt>Language</dt><dd>English, Spanish</dd><dt>Music</dt><dd>Javier Navarrete</dd><dt>Editing</dt><dd>Brian Scofield</dd></dl>
           <div class="links"><a class="listen" href="/?ep=581&amp;chapter=Sound%20of%20Freedom">Listen</a><a href="/?ep=581&amp;chapter=Sound%20of%20Freedom&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt7599146/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Sound%20of%20Freedom" target="_blank" rel="noopener">RT</a></div>
         </div>

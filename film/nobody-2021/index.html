@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/oBgWY00bEFeZ9N25wWVyuQddbAo.jpg" alt="Nobody poster" width="500" height="750">
         <div>
           <h1>Nobody <span class="year">(2021)</span></h1>
           <p class="meta">Ep 456 · 4 April 2021</p>
-          <p class="credit"><b>dir.</b> Ilya Naishuller</p><p class="credit">Bob Odenkirk, Aleksey Serebryakov, Connie Nielsen</p><p class="genres">Action · Thriller</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=1169024" title="More films with Ilya Naishuller">Ilya Naishuller</a></p><p class="credit"><a href="/films?person=59410" title="More films with Bob Odenkirk">Bob Odenkirk</a>, <a href="/films?person=113332" title="More films with Aleksey Serebryakov">Aleksey Serebryakov</a>, <a href="/films?person=935" title="More films with Connie Nielsen">Connie Nielsen</a></p><p class="genres"><a href="/films?genre=28" title="More Action films">Action</a> · <a href="/films?genre=53" title="More Thriller films">Thriller</a></p>
           <dl class="facts"><dt>Country</dt><dd>United States</dd><dt>Language</dt><dd>Russian, English</dd><dt>Written by</dt><dd>Derek Kolstad</dd><dt>Music</dt><dd>David Buckley</dd><dt>Cinematography</dt><dd>Paweł Pogorzelski</dd><dt>Editing</dt><dd>William Yeh</dd></dl>
           <div class="links"><a class="listen" href="/?ep=456&amp;chapter=Nobody">Listen</a><a href="/?ep=456&amp;chapter=Nobody&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt7888964/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Nobody" target="_blank" rel="noopener">RT</a></div>
         </div>

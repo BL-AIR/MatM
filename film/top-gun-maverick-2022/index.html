@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/n0YuM4f5lvGAP6MAW2kBIzugXnc.jpg" alt="Top Gun Maverick poster" width="500" height="750">
         <div>
           <h1>Top Gun Maverick <span class="year">(2022)</span></h1>
           <p class="meta">Ep 515 · 19 May 2022</p>
-          <p class="credit"><b>dir.</b> Joseph Kosinski</p><p class="credit">Tom Cruise, Miles Teller, Jennifer Connelly</p><p class="genres">Action · Drama</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=86270" title="More films with Joseph Kosinski">Joseph Kosinski</a></p><p class="credit"><a href="/films?person=500" title="More films with Tom Cruise">Tom Cruise</a>, <a href="/films?person=996701" title="More films with Miles Teller">Miles Teller</a>, <a href="/films?person=6161" title="More films with Jennifer Connelly">Jennifer Connelly</a></p><p class="genres"><a href="/films?genre=28" title="More Action films">Action</a> · <a href="/films?genre=18" title="More Drama films">Drama</a></p>
           <dl class="facts"><dt>Country</dt><dd>United States</dd><dt>Language</dt><dd>English</dd><dt>Written by</dt><dd>Christopher McQuarrie, Ehren Kruger, Jim Cash, Zack Stentz</dd><dt>Music</dt><dd>Hans Zimmer, Ryan Tedder, Harold Faltermeyer</dd><dt>Editing</dt><dd>Eddie Hamilton</dd><dt>Production</dt><dd>New Republic Pictures, TC Productions, Paramount Pictures</dd><dt>Awards</dt><dd>Saturn Award for Best Action or Adventure Film, Academy Award for Best Sound, Saturn Award for Best Actor, AFI Movie of the Year, Saturn Award for Best Editing</dd></dl>
           <div class="links"><a class="listen" href="/?ep=515&amp;chapter=Top%20Gun%20Maverick">Listen</a><a href="/?ep=515&amp;chapter=Top%20Gun%20Maverick&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt1745960/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Top%20Gun%20Maverick" target="_blank" rel="noopener">RT</a></div>
         </div>

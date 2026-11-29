@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/pYjcXSRUhvYFAs5lft4d2qDEiks.jpg" alt="Blueback poster" width="500" height="750">
         <div>
           <h1>Blueback <span class="year">(2022)</span></h1>
           <p class="meta">Ep 549 · 11 January 2023</p>
-          <p class="credit"><b>dir.</b> Robert Connolly</p><p class="credit">Mia Wasikowska, Eric Bana, Ariel Donoghue</p><p class="genres">Family · Drama · Adventure</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=75725" title="More films with Robert Connolly">Robert Connolly</a></p><p class="credit"><a href="/films?person=76070" title="More films with Mia Wasikowska">Mia Wasikowska</a>, <a href="/films?person=8783" title="More films with Eric Bana">Eric Bana</a>, <a href="/films?person=3014800" title="More films with Ariel Donoghue">Ariel Donoghue</a></p><p class="genres"><a href="/films?genre=10751" title="More Family films">Family</a> · <a href="/films?genre=18" title="More Drama films">Drama</a> · <a href="/films?genre=12" title="More Adventure films">Adventure</a></p>
           <dl class="facts"><dt>Country</dt><dd>Australia</dd><dt>Language</dt><dd>English</dd><dt>Written by</dt><dd>Tim Winton, Robert Connolly</dd><dt>Based on</dt><dd>Blueback</dd><dt>Music</dt><dd>Nigel Westlake</dd><dt>Cinematography</dt><dd>Andrew Commis</dd><dt>Production</dt><dd>HanWay Films, VicScreen, Screenwest</dd></dl>
           <div class="links"><a class="listen" href="/?ep=549&amp;chapter=Blueback">Listen</a><a href="/?ep=549&amp;chapter=Blueback&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt14201576/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Blueback" target="_blank" rel="noopener">RT</a></div>
         </div>

@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/gOnmaxHo0412UVr1QM5Nekv1xPi.jpg" alt="Cocaine Bear poster" width="500" height="750">
         <div>
           <h1>Cocaine Bear <span class="year">(2023)</span></h1>
           <p class="meta">Ep 555 · 25 February 2023</p>
-          <p class="credit"><b>dir.</b> Elizabeth Banks</p><p class="credit">Keri Russell, Alden Ehrenreich, O&#x27;Shea Jackson Jr.</p><p class="genres">Thriller · Comedy · Crime</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=9281" title="More films with Elizabeth Banks">Elizabeth Banks</a></p><p class="credit"><a href="/films?person=41292" title="More films with Keri Russell">Keri Russell</a>, <a href="/films?person=71375" title="More films with Alden Ehrenreich">Alden Ehrenreich</a>, <a href="/films?person=1371398" title="More films with O&#x27;Shea Jackson Jr.">O&#x27;Shea Jackson Jr.</a></p><p class="genres"><a href="/films?genre=53" title="More Thriller films">Thriller</a> · <a href="/films?genre=35" title="More Comedy films">Comedy</a> · <a href="/films?genre=80" title="More Crime films">Crime</a></p>
           <dl class="facts"><dt>Country</dt><dd>United States</dd><dt>Language</dt><dd>English</dd><dt>Written by</dt><dd>Jimmy Warden</dd><dt>Music</dt><dd>Mark Mothersbaugh, Natalie Holt</dd><dt>Cinematography</dt><dd>John Guleserian</dd><dt>Production</dt><dd>Universal Pictures</dd></dl>
           <div class="links"><a class="listen" href="/?ep=555&amp;chapter=Cocaine%20Bear">Listen</a><a href="/?ep=555&amp;chapter=Cocaine%20Bear&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt14209916/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Cocaine%20Bear" target="_blank" rel="noopener">RT</a></div>
         </div>

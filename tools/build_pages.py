@@ -45,6 +45,7 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
 # Fixed pages that belong in the sitemap alongside the film pages.
 STATIC_PAGES = [          # (path, lastmod — None means "newest episode", changefreq, priority)
     ("/", None, "weekly", "1.0"),
+    ("/films", None, "weekly", "0.8"),
     ("/privacy", "2026-04-28", "yearly", "0.3"),
     ("/copyright", "2026-05-08", "yearly", "0.3"),
 ]
@@ -355,6 +356,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -460,13 +463,20 @@ def render(group, people, genres, epdates, tracking, facts):
 
     poster = ('<img src="%s%s" alt="%s poster" width="500" height="750">' % (POSTER, esc(latest["p"]), esc(title))
               if latest.get("p") else '<div class="poster-missing">%s</div>' % esc(title[:1]))
+    # Names and genres open the Film Index filtered to them, as they do on the cards.
+    def plink(pid, name):
+        return '<a href="/films?person=%s" title="More films with %s">%s</a>' % (pid, esc(name), esc(name))
     credits = ""
     if director:
-        credits += '<p class="credit"><b>dir.</b> %s</p>' % esc(director)
-    if cast:
-        credits += '<p class="credit">%s</p>' % esc(", ".join(cast))
-    if gnames:
-        credits += '<p class="genres">%s</p>' % esc(" · ".join(gnames))
+        credits += '<p class="credit"><b>dir.</b> %s</p>' % plink(latest["d"], director)
+    cast_ids = [c for c in latest.get("c", []) if str(c) in people]
+    if cast_ids:
+        credits += '<p class="credit">%s</p>' % ", ".join(plink(c, people[str(c)]) for c in cast_ids)
+    gids = [g for g in latest.get("g", []) if genres.get(str(g))]
+    if gids:
+        credits += '<p class="genres">%s</p>' % " · ".join(
+            '<a href="/films?genre=%s" title="More %s films">%s</a>' % (g, esc(genres[str(g)]), esc(genres[str(g)]))
+            for g in gids)
     wd = facts.get(str(latest.get("i")), {})
     rows = []
     for key, _, label in WD_FIELDS:
@@ -529,10 +539,11 @@ def render(group, people, genres, epdates, tracking, facts):
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         %(poster)s

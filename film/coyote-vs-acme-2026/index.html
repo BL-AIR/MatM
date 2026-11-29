@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/kYDCl2y0VPvhT5eYWbMRInPoB03.jpg" alt="Coyote vs Acme poster" width="500" height="750">
         <div>
           <h1>Coyote vs Acme <span class="year">(2026)</span></h1>
           <p class="meta">Ep 740 · 12 September 2026</p>
-          <p class="credit"><b>dir.</b> Dave Green</p><p class="credit">Will Forte, Lana Condor, John Cena</p><p class="genres">Comedy · Adventure · Family · Animation</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=1101410" title="More films with Dave Green">Dave Green</a></p><p class="credit"><a href="/films?person=62831" title="More films with Will Forte">Will Forte</a>, <a href="/films?person=1452046" title="More films with Lana Condor">Lana Condor</a>, <a href="/films?person=56446" title="More films with John Cena">John Cena</a></p><p class="genres"><a href="/films?genre=35" title="More Comedy films">Comedy</a> · <a href="/films?genre=12" title="More Adventure films">Adventure</a> · <a href="/films?genre=10751" title="More Family films">Family</a> · <a href="/films?genre=16" title="More Animation films">Animation</a></p>
           <dl class="facts"><dt>Country</dt><dd>United States</dd><dt>Language</dt><dd>English</dd><dt>Written by</dt><dd>James Gunn, Samy Burch, Jeremy Slater</dd><dt>Based on</dt><dd>Wile E. Coyote and the Road Runner</dd><dt>Music</dt><dd>Steven Price</dd><dt>Cinematography</dt><dd>Brandon Trost</dd><dt>Editing</dt><dd>Carsten Kurpanek</dd><dt>Production</dt><dd>Warner Animation Group, Warner Bros. Pictures</dd></dl>
           <div class="links"><a class="listen" href="/?ep=740&amp;chapter=Coyote%20vs%20Acme">Listen</a><a href="/?ep=740&amp;chapter=Coyote%20vs%20Acme&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt1756855/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Coyote%20vs%20Acme" target="_blank" rel="noopener">RT</a></div>
         </div>

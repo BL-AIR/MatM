@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/iLE2YOmeboeTDC7GlOp1dzh1VFo.jpg" alt="The Secret Agent poster" width="500" height="750">
         <div>
           <h1>The Secret Agent <span class="year">(2025)</span></h1>
           <p class="meta">Ep 709 · 6 February 2026</p>
-          <p class="credit"><b>dir.</b> Kleber Mendonça Filho</p><p class="credit">Wagner Moura, Alice Carvalho, Gabriel Leone</p><p class="genres">Thriller · Drama · Crime</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=1016214" title="More films with Kleber Mendonça Filho">Kleber Mendonça Filho</a></p><p class="credit"><a href="/films?person=52583" title="More films with Wagner Moura">Wagner Moura</a>, <a href="/films?person=2652283" title="More films with Alice Carvalho">Alice Carvalho</a>, <a href="/films?person=1475555" title="More films with Gabriel Leone">Gabriel Leone</a></p><p class="genres"><a href="/films?genre=53" title="More Thriller films">Thriller</a> · <a href="/films?genre=18" title="More Drama films">Drama</a> · <a href="/films?genre=80" title="More Crime films">Crime</a></p>
           <dl class="facts"><dt>Original title</dt><dd>O Agente Secreto</dd><dt>Country</dt><dd>Netherlands, France, Brazil, Germany</dd><dt>Language</dt><dd>Portuguese, German</dd><dt>Written &amp; directed by</dt><dd>Kleber Mendonça Filho</dd><dt>Editing</dt><dd>Eduardo Serrano</dd><dt>Awards</dt><dd>Golden Globe Award for Best Non-English Language Film, FIPRESCI Prize of the Festival de Cannes, APRECI Award for Best International Premiere</dd></dl>
           <div class="links"><a class="listen" href="/?ep=709&amp;chapter=The%20Secret%20Agent">Listen</a><a href="/?ep=709&amp;chapter=The%20Secret%20Agent&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt27847051/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=The%20Secret%20Agent" target="_blank" rel="noopener">RT</a></div>
         </div>

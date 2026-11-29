@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/yMOWu8rpZPiBI0j8MInBTtNO0vU.jpg" alt="Jules poster" width="500" height="750">
         <div>
           <h1>Jules <span class="year">(2023)</span></h1>
           <p class="meta">Ep 606 · 15 February 2024</p>
-          <p class="credit"><b>dir.</b> Marc Turtletaub</p><p class="credit">Ben Kingsley, Harriet Sansom Harris, Jane Curtin</p><p class="genres">Comedy · Science Fiction · Drama</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=4857" title="More films with Marc Turtletaub">Marc Turtletaub</a></p><p class="credit"><a href="/films?person=2282" title="More films with Ben Kingsley">Ben Kingsley</a>, <a href="/films?person=538" title="More films with Harriet Sansom Harris">Harriet Sansom Harris</a>, <a href="/films?person=58184" title="More films with Jane Curtin">Jane Curtin</a></p><p class="genres"><a href="/films?genre=35" title="More Comedy films">Comedy</a> · <a href="/films?genre=878" title="More Science Fiction films">Science Fiction</a> · <a href="/films?genre=18" title="More Drama films">Drama</a></p>
           <dl class="facts"><dt>Country</dt><dd>United States</dd><dt>Language</dt><dd>English</dd><dt>Written by</dt><dd>Gavin Steckler</dd><dt>Music</dt><dd>Hauschka</dd><dt>Cinematography</dt><dd>Christopher Norr</dd><dt>Editing</dt><dd>Ayelet Gil-Efrat</dd><dt>Production</dt><dd>Big Beach</dd></dl>
           <div class="links"><a class="listen" href="/?ep=606&amp;chapter=Jules">Listen</a><a href="/?ep=606&amp;chapter=Jules&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt15428940/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Jules" target="_blank" rel="noopener">RT</a></div>
         </div>

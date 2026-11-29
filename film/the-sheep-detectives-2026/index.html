@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/iKy5460GdsoknM8ppmGlJbKxAKa.jpg" alt="The Sheep Detectives poster" width="500" height="750">
         <div>
           <h1>The Sheep Detectives <span class="year">(2026)</span></h1>
           <p class="meta">Ep 722 · 9 May 2026</p>
-          <p class="credit"><b>dir.</b> Kyle Balda</p><p class="credit">Hugh Jackman, Nicholas Braun, Nicholas Galitzine</p><p class="genres">Comedy · Mystery · Family</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=8023" title="More films with Kyle Balda">Kyle Balda</a></p><p class="credit"><a href="/films?person=6968" title="More films with Hugh Jackman">Hugh Jackman</a>, <a href="/films?person=85139" title="More films with Nicholas Braun">Nicholas Braun</a>, <a href="/films?person=1425934" title="More films with Nicholas Galitzine">Nicholas Galitzine</a></p><p class="genres"><a href="/films?genre=35" title="More Comedy films">Comedy</a> · <a href="/films?genre=9648" title="More Mystery films">Mystery</a> · <a href="/films?genre=10751" title="More Family films">Family</a></p>
           <dl class="facts"><dt>Country</dt><dd>Ireland, United States, United Kingdom, Germany</dd><dt>Language</dt><dd>English</dd><dt>Written by</dt><dd>Craig Mazin</dd><dt>Based on</dt><dd>Three Bags Full</dd><dt>Music</dt><dd>Heitor Pereira</dd><dt>Editing</dt><dd>Martin Walsh, Paul Machliss</dd><dt>Production</dt><dd>Amazon MGM Studios, Lord Miller Productions, Working Title Films</dd></dl>
           <div class="links"><a class="listen" href="/?ep=722&amp;chapter=The%20Sheep%20Detectives">Listen</a><a href="/?ep=722&amp;chapter=The%20Sheep%20Detectives&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt32565993/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=The%20Sheep%20Detectives" target="_blank" rel="noopener">RT</a></div>
         </div>

@@ -56,6 +56,8 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .meta{font-size:.85rem;color:#8a8a8a;margin:0 0 1.2rem}
 .credit{font-size:.95rem;color:var(--grey);margin:0 0 .35rem}
 .credit b{font-weight:400;color:#8e8e8e}
+.credit a,.genres a{color:inherit;text-decoration:none;border-bottom:1px dotted #444}
+.credit a:hover,.genres a:hover{color:var(--gold-lt);border-bottom-color:var(--gold)}
 .genres{font-size:.8rem;color:#6f6f6f;letter-spacing:.05em;margin:.8rem 0 0}
 .links{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.06em}
 .links a{color:#909090;text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:.35rem .8rem}
@@ -85,17 +87,18 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
+      <li><a href="/films">Films</a></li>
     </ul>
   </nav>
   <main>
-    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; Film review</p>
+    <p class="eyebrow"><a href="/">Madeleine at the Movies</a> &middot; <a href="/films">Film Index</a></p>
     <article>
       <div class="film">
         <img src="https://image.tmdb.org/t/p/w500/4oe6zYFrbVuKT5VFkuKD4WdMQ6G.jpg" alt="Riviera Revenge poster" width="500" height="750">
         <div>
           <h1>Riviera Revenge <span class="year">(2024)</span></h1>
           <p class="meta">Ep 675 · 15 June 2025</p>
-          <p class="credit"><b>dir.</b> Ivan Calbérac</p><p class="credit">André Dussollier, Sabine Azéma, Thierry Lhermitte</p><p class="genres">Comedy</p>
+          <p class="credit"><b>dir.</b> <a href="/films?person=238400" title="More films with Ivan Calbérac">Ivan Calbérac</a></p><p class="credit"><a href="/films?person=18177" title="More films with André Dussollier">André Dussollier</a>, <a href="/films?person=20851" title="More films with Sabine Azéma">Sabine Azéma</a>, <a href="/films?person=21177" title="More films with Thierry Lhermitte">Thierry Lhermitte</a></p><p class="genres"><a href="/films?genre=35" title="More Comedy films">Comedy</a></p>
           <dl class="facts"><dt>Original title</dt><dd>N&#x27;avoue jamais</dd><dt>Country</dt><dd>France</dd><dt>Language</dt><dd>French</dd><dt>Written &amp; directed by</dt><dd>Ivan Calbérac</dd><dt>Cinematography</dt><dd>Philippe Guilbert</dd><dt>Editing</dt><dd>Reynald Bertrand</dd></dl>
           <div class="links"><a class="listen" href="/?ep=675&amp;chapter=Riviera%20Revenge">Listen</a><a href="/?ep=675&amp;chapter=Riviera%20Revenge&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt30442596/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Riviera%20Revenge" target="_blank" rel="noopener">RT</a></div>
         </div>
