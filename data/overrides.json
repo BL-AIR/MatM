@@ -43,5 +43,9 @@
   "A Family":                         { "tmdb": 736146, "note": "pinned 8 Nov 2026 (2021 film) after enrich dropped it to review" },
   "The Innocent":                     { "tmdb": 919573, "note": "Louis Garrel 2023 (L'innocent); 17 Nov refresh drifted to id 1218569" },
 
-  "One Flew Over the Cuckoo's Nest":  { "kind": "nonfilm", "note": "2026 Athenaeum stage production (ep 750), not the 1975 film" }
+  "One Flew Over the Cuckoo's Nest":  { "kind": "nonfilm", "note": "2026 Athenaeum stage production (ep 750), not the 1975 film" },
+
+  "Giant":                            { "tmdb": 1694097, "note": "2026 cinema release of the Lithgow/Hytner stage play (ep 751); search matched the 2026 Pierce Brosnan boxing film" },
+
+  "Chopin":                           { "tmdb": 1299799, "note": "Chopin, a Sonata in Paris (Kwieciński, Eryk Kulm), ep 751; search matched a 2026 US film of the same name" }
 }
