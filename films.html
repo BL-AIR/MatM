@@ -328,6 +328,9 @@
       font-size: 2.4rem;
       font-style: italic;
     }
+    .poster-link { display: block; line-height: 0; }
+    .poster-link:hover .poster, .poster-link:focus-visible .poster { opacity: 0.85; }
+    .poster-link .poster-missing { line-height: 1; text-decoration: none; }
     .card-body { padding: 0.8rem 0.9rem 0.9rem; flex: 1; display: flex; flex-direction: column; }
     .card h2 {
       font-family: 'Playfair Display', serif;
@@ -1318,6 +1321,17 @@
     var el = document.createElement('article');
     el.className = 'card';
 
+    // The poster opens the film's own page (built by tools/build_pages.py),
+    // when it has one.
+    var posterHost = el;
+    if (f.u) {
+      posterHost = document.createElement('a');
+      posterHost.className = 'poster-link';
+      posterHost.href = '/film/' + f.u + '/';
+      posterHost.title = title(f) + ' — full review';
+      el.appendChild(posterHost);
+    }
+
     if (f.p) {
       var img = document.createElement('img');
       img.className = 'poster';
@@ -1328,14 +1342,14 @@
         var ph = document.createElement('div');
         ph.className = 'poster-missing';
         ph.textContent = title(f).charAt(0);
-        el.replaceChild(ph, img);
+        posterHost.replaceChild(ph, img);
       });
-      el.appendChild(img);
+      posterHost.appendChild(img);
     } else {
       var ph = document.createElement('div');
       ph.className = 'poster-missing';
       ph.textContent = title(f).charAt(0);
-      el.appendChild(ph);
+      posterHost.appendChild(ph);
     }
 
     var body = document.createElement('div');

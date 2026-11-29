@@ -40,10 +40,15 @@ jobs:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
         run: python3 tools/enrich.py --repo .
 
+      - name: Build the film pages and sitemap
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+        run: python3 tools/build_pages.py --repo .
+
       - name: Summarise what changed
         id: diff
         run: |
-          if git diff --quiet -- data/films.json data/people.json; then
+          if [ -z "$(git status --porcelain -- data film sitemap.xml)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No change to the film index." >> "$GITHUB_STEP_SUMMARY"
           else
@@ -52,7 +57,9 @@ jobs:
               echo '### Film index changes'
               echo ''
               echo '```'
-              git diff --stat -- data/films.json data/people.json
+              git add -N film
+              git diff --stat -- data/films.json data/people.json sitemap.xml | tail -4
+              echo "film pages changed: $(git status --porcelain -- film | wc -l)"
               echo '```'
               echo ''
               python3 - <<'PY'
@@ -88,13 +95,18 @@ jobs:
           add-paths: |
             data/films.json
             data/people.json
+            data/wikidata.json
+            data/release_years.json
+            film
+            sitemap.xml
           branch: film-index/refresh
           delete-branch: true
           commit-message: Refresh film index data
           title: Refresh film index data
           body: |
             Regenerated `data/films.json` and `data/people.json` from the
-            `EPISODES` array in index.html.
+            `EPISODES` array in index.html, and rebuilt the film pages
+            (`film/<slug>/`) and `sitemap.xml` from them.
 
             Check the diff before merging — a wrong TMDB match looks exactly
             like a right one here. Anything wrong gets an entry in
