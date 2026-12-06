@@ -19,3 +19,6 @@ MatM_Reaper_Template_Setup_v1.1.docx
 # Office lock files and spreadsheets
 ~$*
 *.xlsx
+
+# Files saved from Claude chats
+Claude outputs/
