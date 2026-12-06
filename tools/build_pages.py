@@ -343,6 +343,9 @@ body{margin:0;background:var(--black);color:var(--cream);font-family:'Lato',sans
 nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(12,12,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px}
 .nav-brand{font-family:'Playfair Display',serif;font-size:1.1rem;letter-spacing:.05em;color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:.45rem}
 .nav-brand:hover{color:var(--gold-lt)}
+.nav-left{display:flex;align-items:center;gap:1.4rem}
+.nav-index{white-space:nowrap;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);text-decoration:none;border-left:1px solid var(--border);padding-left:1.4rem}
+.nav-index:hover{color:var(--gold)}
 .nav-links{list-style:none;display:flex;gap:2rem;margin:0;padding:0;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
 .nav-links a{color:var(--grey);text-decoration:none}.nav-links a:hover{color:var(--gold)}
 main{max-width:980px;margin:0 auto;padding:6.5rem 5rem 3rem}
@@ -378,7 +381,7 @@ body.player-open main{padding-bottom:12rem}
 footer{padding:3rem 2rem;text-align:center;border-top:1px solid var(--border);font-size:.78rem;letter-spacing:.08em;color:#555}
 footer a{color:#555}footer a:hover{color:var(--gold)}
 footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
-@media (max-width:760px){.sprocket{display:none}main{padding:5.5rem 1.4rem 2rem}.film{grid-template-columns:1fr}.film img,.film .poster-missing{max-width:240px}.nav-links{gap:1rem}}
+@media (max-width:760px){.sprocket{display:none}main{padding:5.5rem 1.4rem 2rem}.film{grid-template-columns:1fr}.film img,.film .poster-missing{max-width:240px}.nav-links{display:none}nav{padding:0 1.2rem}}
 """
 
 
@@ -573,7 +576,10 @@ def render(group, people, genres, epdates, tracking, facts):
   <div class="sprocket sprocket-left"></div>
   <div class="sprocket sprocket-right"></div>
   <nav>
-    <a class="nav-brand" href="/" title="Madeleine at the Movies"><span aria-hidden="true">&larr;</span> MatM</a>
+    <div class="nav-left">
+      <a class="nav-brand" href="/" title="Madeleine at the Movies"><span aria-hidden="true">&larr;</span> MatM</a>
+      <a class="nav-index" id="nav-index" href="/films" title="Back to the Film Index"><span aria-hidden="true">&larr;</span> Index</a>
+    </div>
     <ul class="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#episodes">Episodes</a></li>
@@ -603,6 +609,17 @@ def render(group, people, genres, epdates, tracking, facts):
     <p class="tmdb">Film details and posters from TMDB; additional details from Wikidata (CC0). This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </footer>
   <script>%(player_js)s</script>
+  <script>
+  (function () {
+    // Arrived from the Film Index? Go back to that view, filters and all.
+    try {
+      var r = new URL(document.referrer);
+      if (r.origin === location.origin && (r.pathname === '/films' || r.pathname === '/films.html')) {
+        document.getElementById('nav-index').href = r.pathname + r.search;
+      }
+    } catch (e) {}
+  })();
+  </script>
 </body>
 </html>
 """ % {
