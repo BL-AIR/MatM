@@ -4395,6 +4395,7 @@
 "Casper Kelly"
 ]
 },
+"1545260": {},
 "1545712": {},
 "1545945": {},
 "1550391": {},
@@ -4453,6 +4454,37 @@
 ],
 "q": "Q141336617"
 },
+"26405": {
+"based": [
+"Wake in Fright"
+],
+"country": [
+"United States",
+"Australia"
+],
+"dop": [
+"Brian West"
+],
+"editor": [
+"Anthony Buckley"
+],
+"lang": [
+"English"
+],
+"music": [
+"John Scott"
+],
+"orig": [
+"Wake in Fright"
+],
+"q": "Q7961003",
+"studio": [
+"Westinghouse Broadcasting"
+],
+"writer": [
+"Evan Jones"
+]
+},
 "269509": {
 "based": [
 "The Canterville Ghost"
@@ -4507,6 +4539,38 @@
 "Josh Friedman"
 ]
 },
+"292011": {
+"awards": [
+"National Board of Review: Top Ten Films"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Yves Bélanger"
+],
+"editor": [
+"Joel Cox"
+],
+"lang": [
+"English"
+],
+"music": [
+"Arturo Sandoval"
+],
+"orig": [
+"Richard Jewell"
+],
+"q": "Q65058737",
+"studio": [
+"Misher Films",
+"Malpaso Productions",
+"Appian Way Productions"
+],
+"writer": [
+"Billy Ray"
+]
+},
 "298618": {
 "based": [
 "Flash"
@@ -4536,6 +4600,88 @@
 ],
 "writer": [
 "Christina Hodson"
+]
+},
+"321974": {
+"country": [
+"United States"
+],
+"dop": [
+"Jenna Rosher",
+"Francesco Carrozzini"
+],
+"editor": [
+"Garret Price"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Janis: Little Girl Blue"
+],
+"q": "Q20856942"
+},
+"330457": {
+"country": [
+"United States"
+],
+"editor": [
+"Jeff Draheim"
+],
+"lang": [
+"English"
+],
+"music": [
+"Christophe Beck",
+"Robert Lopez",
+"Kristen Anderson-Lopez"
+],
+"orig": [
+"Frozen 2"
+],
+"q": "Q24733929",
+"studio": [
+"Walt Disney Animation Studios",
+"Walt Disney Pictures"
+],
+"writer": [
+"Allison Schroeder",
+"Jennifer Lee"
+]
+},
+"331482": {
+"awards": [
+"Academy Award for Best Costume Design"
+],
+"based": [
+"Little Women"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Yorick Le Saux"
+],
+"editor": [
+"Nick Houy"
+],
+"lang": [
+"English"
+],
+"music": [
+"Alexandre Desplat"
+],
+"orig": [
+"Little Women"
+],
+"q": "Q56881140",
+"studio": [
+"Di Novi Pictures",
+"Regency Enterprises",
+"Sony Pictures"
+],
+"writer": [
+"Greta Gerwig"
 ]
 },
 "335977": {
@@ -4778,6 +4924,35 @@
 "Phoebe Waller-Bridge"
 ]
 },
+"377263": {
+"country": [
+"France",
+"Germany"
+],
+"dop": [
+"Pascal Marti"
+],
+"editor": [
+"Laure Gardette"
+],
+"lang": [
+"German",
+"French"
+],
+"music": [
+"Philippe Rombi"
+],
+"orig": [
+"Frantz"
+],
+"q": "Q25395940",
+"studio": [
+"Mandarin et Compagnie - Mandarin Télévision"
+],
+"writer": [
+"François Ozon"
+]
+},
 "393624": {
 "country": [
 "United States",
@@ -4806,6 +4981,38 @@
 "Sara Bernstein"
 ]
 },
+"398978": {
+"awards": [
+"National Board of Review: Top Ten Films",
+"National Board of Review Award for Best Film",
+"APRECI Award for Best International Premiere"
+],
+"based": [
+"I Heard You Paint Houses"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Rodrigo Prieto"
+],
+"editor": [
+"Thelma Schoonmaker"
+],
+"lang": [
+"English"
+],
+"music": [
+"Robbie Robertson"
+],
+"orig": [
+"The Irishman"
+],
+"q": "Q29057443",
+"writer": [
+"Steven Zaillian"
+]
+},
 "399178": {
 "country": [
 "United States",
@@ -4827,6 +5034,32 @@
 ],
 "writer": [
 "Terence Davies"
+]
+},
+"403300": {
+"country": [
+"United States",
+"Germany"
+],
+"dop": [
+"Jörg Widmer"
+],
+"lang": [
+"English"
+],
+"music": [
+"James Newton Howard"
+],
+"orig": [
+"A Hidden Life"
+],
+"q": "Q27555348",
+"studio": [
+"Searchlight Pictures",
+"Babelsberg Studio"
+],
+"writer": [
+"Terrence Malick"
 ]
 },
 "414906": {
@@ -5039,6 +5272,37 @@
 "Steven Craig Zahler"
 ]
 },
+"443791": {
+"country": [
+"United States"
+],
+"dop": [
+"Bojan Bazelli"
+],
+"editor": [
+"Brian Berdan",
+"Todd E. Miller"
+],
+"lang": [
+"English"
+],
+"music": [
+"Marco Beltrami",
+"Brandon Roberts"
+],
+"orig": [
+"Underwater"
+],
+"q": "Q33105130",
+"studio": [
+"Chernin Entertainment",
+"20th Century Studios"
+],
+"writer": [
+"Adam Cozad",
+"Brian Duffield"
+]
+},
 "447273": {
 "based": [
 "Snow White and the Seven Dwarfs",
@@ -5107,6 +5371,40 @@
 "David Magee"
 ]
 },
+"448119": {
+"based": [
+"Doctor Dolittle"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Guillermo Navarro"
+],
+"editor": [
+"Nick Moore",
+"Craig Alpert"
+],
+"lang": [
+"English"
+],
+"music": [
+"Danny Elfman"
+],
+"orig": [
+"The Voyage of Doctor Dolittle"
+],
+"q": "Q38689704",
+"studio": [
+"Team Downey",
+"Universal Pictures"
+],
+"writer": [
+"Stephen Gaghan",
+"Dan Gregor",
+"Doug Mand"
+]
+},
 "453405": {
 "country": [
 "United States"
@@ -5167,6 +5465,65 @@
 "writer": [
 "Elizabeth Banks",
 "Craig Mazin"
+]
+},
+"463257": {
+"country": [
+"United States"
+],
+"dop": [
+"Nigel Bluck"
+],
+"editor": [
+"Kevin Tent",
+"Nat Fuller"
+],
+"lang": [
+"English"
+],
+"orig": [
+"The Peanut Butter Falcon"
+],
+"q": "Q39047194",
+"writer": [
+"Tyler Nilson",
+"Michael Schwartz"
+]
+},
+"464052": {
+"awards": [
+"Kids' Choice Award for Favorite Movie"
+],
+"based": [
+"Wonder Woman"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Matthew Jensen"
+],
+"editor": [
+"Richard Pearson"
+],
+"lang": [
+"English"
+],
+"music": [
+"Hans Zimmer"
+],
+"orig": [
+"Wonder Woman 1984"
+],
+"q": "Q33408623",
+"studio": [
+"DC Studios",
+"Atlas Entertainment",
+"Warner Bros. Pictures"
+],
+"writer": [
+"David Callaham",
+"Patty Jenkins"
 ]
 },
 "466420": {
@@ -5473,6 +5830,26 @@
 "Andrew Knight"
 ]
 },
+"489988": {
+"awards": [
+"Sundance Special Jury Prize Documentary"
+],
+"country": [
+"United States",
+"United Kingdom"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Three Identical Strangers"
+],
+"q": "Q55635808",
+"studio": [
+"Raw TV",
+"CNN Films"
+]
+},
 "49046": {
 "awards": [
 "Academy Award for Best International Feature Film",
@@ -5540,6 +5917,37 @@
 "BBC Film"
 ]
 },
+"491480": {
+"awards": [
+"Alfred P. Sloan Prize",
+"NYICFF Grand Prize"
+],
+"country": [
+"United Kingdom"
+],
+"dop": [
+"Dick Pope"
+],
+"editor": [
+"Valerio Bonelli"
+],
+"lang": [
+"English"
+],
+"music": [
+"Antonio Pinto"
+],
+"orig": [
+"The Boy Who Harnessed the Wind"
+],
+"q": "Q60738660",
+"studio": [
+"Participant"
+],
+"writer": [
+"Chiwetel Ejiofor"
+]
+},
 "492188": {
 "awards": [
 "National Board of Review: Top Ten Films",
@@ -5571,6 +5979,34 @@
 ],
 "writer": [
 "Noah Baumbach"
+]
+},
+"497582": {
+"based": [
+"The Enola Holmes Mysteries"
+],
+"country": [
+"United States",
+"United Kingdom"
+],
+"dop": [
+"Giles Nuttgens"
+],
+"lang": [
+"English"
+],
+"music": [
+"Daniel Pemberton"
+],
+"orig": [
+"Enola Holmes"
+],
+"q": "Q65032692",
+"studio": [
+"Legendary Pictures"
+],
+"writer": [
+"Jack Thorne"
 ]
 },
 "497698": {
@@ -5665,6 +6101,88 @@
 "Ben Wheatley"
 ]
 },
+"499932": {
+"based": [
+"The Devil All the Time"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Lol Crawley"
+],
+"editor": [
+"Sofía Subercaseaux"
+],
+"lang": [
+"English"
+],
+"orig": [
+"The Devil All the Time"
+],
+"q": "Q61927376",
+"writer": [
+"António Campos"
+]
+},
+"500840": {
+"based": [
+"I'm Thinking of Ending Things"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Łukasz Żal"
+],
+"editor": [
+"Robert Frazen"
+],
+"lang": [
+"English"
+],
+"music": [
+"Jay Wadley"
+],
+"orig": [
+"I'm Thinking of Ending Things"
+],
+"q": "Q63226470",
+"studio": [
+"Likely Story"
+],
+"writer": [
+"Charlie Kaufman"
+]
+},
+"501907": {
+"country": [
+"United States"
+],
+"dop": [
+"Jody Lee Lipes"
+],
+"editor": [
+"Anne McCabe"
+],
+"lang": [
+"English"
+],
+"music": [
+"Nate Heller"
+],
+"orig": [
+"A Beautiful Day in the Neighborhood"
+],
+"q": "Q56703347",
+"studio": [
+"Big Beach"
+],
+"writer": [
+"Noah Harpster",
+"Micah Fitzerman-Blue"
+]
+},
 "504585": {
 "country": [
 "Austria",
@@ -5689,6 +6207,47 @@
 ],
 "writer": [
 "Jessica Hausner"
+]
+},
+"504949": {
+"awards": [
+"AACTA Award for Best Costume Design",
+"AACTA Award for Best Production Design",
+"AACTA Award for Best Cinematography"
+],
+"based": [
+"Henry V",
+"Henry IV, Part 2",
+"Henry IV, Part 1"
+],
+"country": [
+"Hungary",
+"United Kingdom",
+"Australia"
+],
+"dop": [
+"Adam Arkapaw"
+],
+"editor": [
+"Peter Sciberras"
+],
+"lang": [
+"English"
+],
+"music": [
+"Nicholas Britell"
+],
+"orig": [
+"The King"
+],
+"q": "Q54801155",
+"studio": [
+"Netflix",
+"Plan B Entertainment"
+],
+"writer": [
+"Joel Edgerton",
+"David Michôd"
 ]
 },
 "505026": {
@@ -5723,6 +6282,37 @@
 ],
 "writer": [
 "Michael Green"
+]
+},
+"505379": {
+"based": [
+"Rebecca"
+],
+"country": [
+"United Kingdom"
+],
+"dop": [
+"Laurie Rose"
+],
+"editor": [
+"Jonathan Amos"
+],
+"lang": [
+"English"
+],
+"music": [
+"Clint Mansell"
+],
+"orig": [
+"Rebecca"
+],
+"q": "Q65091288",
+"studio": [
+"Working Title Films"
+],
+"writer": [
+"Jane Goldman",
+"Joe Shrapnel"
 ]
 },
 "507903": {
@@ -5764,6 +6354,12 @@
 "Ben Lewin"
 ]
 },
+"508687": {
+"country": [
+"Australia"
+],
+"q": "Q117790071"
+},
 "509364": {
 "based": [
 "Preynat child abuse affair"
@@ -5794,6 +6390,67 @@
 ],
 "writer": [
 "François Ozon"
+]
+},
+"509635": {
+"country": [
+"United States"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Alone"
+],
+"q": "Q104242973"
+},
+"510298": {
+"country": [
+"United States"
+],
+"dop": [
+"Rachel Morrison"
+],
+"editor": [
+"Pamela Martin"
+],
+"lang": [
+"English"
+],
+"music": [
+"Jed Kurzel"
+],
+"orig": [
+"Seberg"
+],
+"q": "Q55603330"
+},
+"511322": {
+"country": [
+"United States"
+],
+"dop": [
+"Tobias A. Schliessler"
+],
+"editor": [
+"Virginia Katz"
+],
+"lang": [
+"English"
+],
+"music": [
+"Carter Burwell"
+],
+"orig": [
+"The Good Liar"
+],
+"q": "Q52715530",
+"studio": [
+"Bron Studios",
+"New Line Cinema"
+],
+"writer": [
+"Jeffrey Hatcher"
 ]
 },
 "511809": {
@@ -5855,6 +6512,39 @@
 ],
 "writer": [
 "Rawson Marshall Thurber"
+]
+},
+"515001": {
+"awards": [
+"Academy Award for Best Writing, Adapted Screenplay",
+"National Board of Review: Top Ten Films"
+],
+"based": [
+"Caging Skies"
+],
+"country": [
+"United States",
+"Czech Republic",
+"New Zealand"
+],
+"dop": [
+"Mihai Mălaimare"
+],
+"editor": [
+"Tom Eagles"
+],
+"lang": [
+"English"
+],
+"music": [
+"Michael Giacchino"
+],
+"orig": [
+"Jojo Rabbit"
+],
+"q": "Q54862508",
+"writer": [
+"Taika Waititi"
 ]
 },
 "516729": {
@@ -5946,6 +6636,68 @@
 "Ilja Rautsi"
 ]
 },
+"517468": {
+"country": [
+"Japan",
+"France"
+],
+"dop": [
+"Éric Gautier"
+],
+"editor": [
+"Emmanuel Croset"
+],
+"lang": [
+"Japanese",
+"English",
+"French"
+],
+"music": [
+"Alexei Gennadjewitsch Aigi"
+],
+"orig": [
+"La Vérité"
+],
+"q": "Q64666990",
+"writer": [
+"Hirokazu Kore-eda"
+]
+},
+"517814": {
+"awards": [
+"IFFR audience award",
+"Amanda Award for Best Foreign Feature Film"
+],
+"country": [
+"Lebanon"
+],
+"dop": [
+"Christopher Aoun"
+],
+"lang": [
+"Arabic"
+],
+"music": [
+"Khaled Mouzanar"
+],
+"orig": [
+"كفرناحوم"
+],
+"q": "Q51803319",
+"writer": [
+"Nadine Labaki",
+"Michelle Keserwany"
+]
+},
+"518978": {
+"country": [
+"Australia"
+],
+"q": "Q60737579",
+"writer": [
+"Deb Cox"
+]
+},
 "519010": {
 "awards": [
 "APRECI Award for Best International Premiere",
@@ -5979,6 +6731,51 @@
 "Pedro Almodóvar"
 ]
 },
+"520172": {
+"country": [
+"United States"
+],
+"dop": [
+"John Guleserian"
+],
+"lang": [
+"English"
+],
+"music": [
+"Amie Doherty"
+],
+"orig": [
+"Happiest Season"
+],
+"q": "Q60852007",
+"writer": [
+"Mary Holland"
+]
+},
+"520318": {
+"country": [
+"United States",
+"Portugal"
+],
+"editor": [
+"Alessio Doglione"
+],
+"lang": [
+"English"
+],
+"music": [
+"Paolo Buonvino"
+],
+"orig": [
+"Fatima"
+],
+"q": "Q87134762",
+"writer": [
+"Marco Pontecorvo",
+"Barbara Nicolosi",
+"Valerio D'Annunzio"
+]
+},
 "520663": {
 "based": [
 "The Woman in the Window"
@@ -6010,6 +6807,85 @@
 ],
 "writer": [
 "Tracy Letts"
+]
+},
+"520765": {
+"country": [
+"Australia"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Go!"
+],
+"q": "Q90297034"
+},
+"522212": {
+"based": [
+"Just Mercy"
+],
+"country": [
+"United States"
+],
+"editor": [
+"Nat Sanders"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Just Mercy"
+],
+"q": "Q56419916",
+"writer": [
+"Destin Daniel Cretton"
+]
+},
+"522466": {
+"awards": [
+"AACTA Award for Best Costume Design"
+],
+"country": [
+"Australia"
+],
+"editor": [
+"Jill Bilcock"
+],
+"lang": [
+"English"
+],
+"orig": [
+"High Ground"
+],
+"q": "Q87654420"
+},
+"522627": {
+"country": [
+"United States",
+"United Kingdom"
+],
+"dop": [
+"Alan Stewart"
+],
+"editor": [
+"Paul Machliss"
+],
+"lang": [
+"English"
+],
+"music": [
+"Christopher Benstead"
+],
+"orig": [
+"The Gentlemen"
+],
+"q": "Q60614686",
+"studio": [
+"Miramax"
+],
+"writer": [
+"Guy Ritchie"
 ]
 },
 "522927": {
@@ -6089,6 +6965,27 @@
 "Josh Singer"
 ]
 },
+"523977": {
+"country": [
+"United Kingdom"
+],
+"dop": [
+"Laurie Rose"
+],
+"lang": [
+"English"
+],
+"music": [
+"Hauschka"
+],
+"orig": [
+"Summerland"
+],
+"q": "Q60737844",
+"studio": [
+"British Film Institute"
+]
+},
 "524434": {
 "country": [
 "United States"
@@ -6116,6 +7013,38 @@
 ],
 "writer": [
 "Chloé Zhao"
+]
+},
+"525661": {
+"awards": [
+"Academy Award for Best Makeup and Hairstyling",
+"Producers Guild Stanley Kramer Award"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Barry Ackroyd"
+],
+"editor": [
+"Jon Poll"
+],
+"lang": [
+"English"
+],
+"music": [
+"Theodore Shapiro"
+],
+"orig": [
+"Bombshell"
+],
+"q": "Q58814589",
+"studio": [
+"Denver and Delilah Productions",
+"Bron Studios"
+],
+"writer": [
+"Charles Randolph"
 ]
 },
 "526896": {
@@ -6178,6 +7107,132 @@
 "Bart Freundlich"
 ]
 },
+"528888": {
+"awards": [
+"National Board of Review: Top Ten Films"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Eric Steelberg"
+],
+"lang": [
+"English"
+],
+"music": [
+"Scott Bomar"
+],
+"orig": [
+"Dolemite Is My Name"
+],
+"q": "Q54959170",
+"studio": [
+"Netflix",
+"Davis Entertainment"
+],
+"writer": [
+"Larry Karaszewski",
+"Scott Alexander"
+]
+},
+"530915": {
+"awards": [
+"BAFTA Award for Best Film",
+"Academy Award for Best Visual Effects",
+"Academy Award for Best Cinematography",
+"National Board of Review: Top Ten Films",
+"Golden Globe Award for Best Director",
+"Golden Globe Award for Best Motion Picture – Drama"
+],
+"country": [
+"United States",
+"United Kingdom"
+],
+"dop": [
+"Roger Deakins"
+],
+"editor": [
+"Lee Smith"
+],
+"lang": [
+"English"
+],
+"music": [
+"Thomas Newman"
+],
+"orig": [
+"1917"
+],
+"q": "Q62721520",
+"studio": [
+"Amblin Partners",
+"Neal Street Productions"
+],
+"writer": [
+"Sam Mendes",
+"Krysty Wilson-Cairns"
+]
+},
+"531428": {
+"awards": [
+"Queer Palm",
+"European Film Award for Best Screenwriter",
+"European University Film Award",
+"Dorian Award for LGBTQ Film of the Year"
+],
+"country": [
+"France"
+],
+"dop": [
+"Claire Mathon"
+],
+"editor": [
+"Julien Lacheray"
+],
+"lang": [
+"French"
+],
+"music": [
+"Para One"
+],
+"orig": [
+"Portrait de la jeune fille en feu"
+],
+"q": "Q63246568",
+"studio": [
+"Lilies Films"
+],
+"writer": [
+"Céline Sciamma"
+]
+},
+"531454": {
+"country": [
+"United States"
+],
+"dop": [
+"Danny Cohen"
+],
+"editor": [
+"Greg Hayden"
+],
+"lang": [
+"English",
+"Icelandic"
+],
+"music": [
+"Atli Örvarsson"
+],
+"orig": [
+"Eurovision Song Contest: The Story of Fire Saga"
+],
+"q": "Q67456281",
+"writer": [
+"Will Ferrell",
+"Harper Steele"
+]
+},
 "532408": {
 "based": [
 "The Boogeyman"
@@ -6204,6 +7259,34 @@
 "Mark Heyman",
 "Scott Beck",
 "Akela Cooper"
+]
+},
+"532865": {
+"based": [
+"The Dig"
+],
+"country": [
+"United States",
+"United Kingdom"
+],
+"dop": [
+"Mike Eley"
+],
+"editor": [
+"Jon Harris"
+],
+"lang": [
+"English"
+],
+"orig": [
+"The Dig"
+],
+"q": "Q83952292",
+"studio": [
+"Clerkenwell Films"
+],
+"writer": [
+"Moira Buffini"
 ]
 },
 "533535": {
@@ -6323,6 +7406,59 @@
 "Jim Jarmusch"
 ]
 },
+"536396": {
+"based": [
+"Silent Heart"
+],
+"country": [
+"United States",
+"United Kingdom"
+],
+"dop": [
+"Mike Eley"
+],
+"editor": [
+"Kristina Hetherington"
+],
+"lang": [
+"English"
+],
+"music": [
+"Peter Gregson"
+],
+"orig": [
+"Blackbird"
+],
+"q": "Q60737526",
+"studio": [
+"Millennium Media",
+"SF Studios"
+],
+"writer": [
+"Christian Torpe"
+]
+},
+"536743": {
+"country": [
+"United States"
+],
+"editor": [
+"Pete Beaudreau"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Queen & Slim"
+],
+"q": "Q60683357",
+"studio": [
+"Lionsgate Canada"
+],
+"writer": [
+"Lena Waithe"
+]
+},
 "539892": {
 "country": [
 "Canada",
@@ -6393,6 +7529,18 @@
 "Krysty Wilson-Cairns"
 ]
 },
+"541481": {
+"country": [
+"Australia"
+],
+"lang": [
+"English"
+],
+"orig": [
+"H is for Happiness"
+],
+"q": "Q86501880"
+},
 "543093": {
 "country": [
 "United Kingdom"
@@ -6447,6 +7595,43 @@
 "Rian Johnson"
 ]
 },
+"547016": {
+"awards": [
+"Hugo Award for Best Dramatic Presentation, Long Form"
+],
+"based": [
+"The Old Guard"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Tami Reiker",
+"Barry Ackroyd"
+],
+"editor": [
+"Terilyn A. Shropshire"
+],
+"lang": [
+"English"
+],
+"music": [
+"Hauschka",
+"Dustin O'Halloran"
+],
+"orig": [
+"The Old Guard"
+],
+"q": "Q65065595",
+"studio": [
+"Denver and Delilah Productions",
+"Skydance Media",
+"Netflix"
+],
+"writer": [
+"Greg Rucka"
+]
+},
 "549509": {
 "awards": [
 "Academy Award for Best Actor",
@@ -6496,6 +7681,41 @@
 ],
 "q": "Q64139597"
 },
+"552178": {
+"awards": [
+"Environmental Media Awards"
+],
+"based": [
+"The Lawyer Who Became DuPont's Worst Nightmare"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Edward Lachman"
+],
+"editor": [
+"Affonso Gonçalves"
+],
+"lang": [
+"English"
+],
+"music": [
+"Marcelo Zarvos"
+],
+"orig": [
+"Dark Waters"
+],
+"q": "Q60617937",
+"studio": [
+"Participant",
+"Killer Films",
+"Focus Features"
+],
+"writer": [
+"Matthew Michael Carnahan"
+]
+},
 "553592": {
 "country": [
 "United States"
@@ -6504,6 +7724,24 @@
 "English"
 ],
 "q": "Q56275856"
+},
+"553604": {
+"country": [
+"United States"
+],
+"dop": [
+"Shelly Johnson"
+],
+"lang": [
+"English"
+],
+"music": [
+"Mark Isham"
+],
+"orig": [
+"Honest Thief"
+],
+"q": "Q59238943"
 },
 "554230": {
 "based": [
@@ -6533,6 +7771,52 @@
 "q": "Q99926331",
 "writer": [
 "Maggie Gyllenhaal"
+]
+},
+"555457": {
+"country": [
+"Ireland",
+"United Kingdom"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Four Kids and It"
+],
+"q": "Q56274553"
+},
+"556678": {
+"based": [
+"Emma"
+],
+"country": [
+"United States",
+"United Kingdom"
+],
+"dop": [
+"Christopher Blauvelt"
+],
+"editor": [
+"Nick Emerson"
+],
+"lang": [
+"English"
+],
+"music": [
+"Isobel Waller-Bridge"
+],
+"orig": [
+"Emma."
+],
+"q": "Q65091224",
+"studio": [
+"Working Title Films",
+"Blueprint Pictures",
+"Focus Features"
+],
+"writer": [
+"Eleanor Catton"
 ]
 },
 "556694": {
@@ -6657,6 +7941,28 @@
 "Marcus Gardley"
 ]
 },
+"559401": {
+"country": [
+"France"
+],
+"dop": [
+"Simon Beaufils"
+],
+"editor": [
+"Laurent Sénéchal"
+],
+"lang": [
+"French"
+],
+"orig": [
+"Sibyl"
+],
+"q": "Q63246632",
+"writer": [
+"Arthur Harari",
+"Justine Triet"
+]
+},
 "559713": {
 "country": [
 "United Kingdom"
@@ -6745,6 +8051,31 @@
 "John Collee"
 ]
 },
+"56137": {
+"country": [
+"United Kingdom"
+],
+"dop": [
+"Erwin Hillier"
+],
+"editor": [
+"John Seabourne"
+],
+"lang": [
+"English"
+],
+"music": [
+"Allan Gray"
+],
+"orig": [
+"I Know Where I'm Going!"
+],
+"q": "Q115537",
+"writer": [
+"Emeric Pressburger",
+"Michael Powell"
+]
+},
 "565410": {
 "country": [
 "Germany"
@@ -6753,6 +8084,98 @@
 "Un café sans musique c’est rare à Paris"
 ],
 "q": "Q62057697"
+},
+"566063": {
+"awards": [
+"Sundance Festival Favorite Runner Up"
+],
+"country": [
+"United States"
+],
+"dop": [
+"David Paul Jacobson"
+],
+"editor": [
+"Helen Kearns",
+"Rejh Cabrera"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Ask Dr. Ruth"
+],
+"q": "Q67679510"
+},
+"566232": {
+"country": [
+"United States"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Miles Davis: Birth of the Cool"
+],
+"q": "Q76715464"
+},
+"567797": {
+"awards": [
+"AACTA Award for Best Adapted Screenplay",
+"AACTA Award for Best Cinematography"
+],
+"based": [
+"The Dry"
+],
+"country": [
+"Australia"
+],
+"dop": [
+"Stefan Duscio"
+],
+"lang": [
+"English"
+],
+"music": [
+"Peter Raeburn"
+],
+"orig": [
+"The Dry"
+],
+"q": "Q104374134",
+"writer": [
+"Robert Connolly"
+]
+},
+"568467": {
+"awards": [
+"European Film Award for Best Costume Designer"
+],
+"country": [
+"United States",
+"United Kingdom",
+"Australia"
+],
+"dop": [
+"Stéphane Fontaine"
+],
+"editor": [
+"Chris Wyatt"
+],
+"lang": [
+"English"
+],
+"music": [
+"Hauschka",
+"Dustin O'Halloran"
+],
+"orig": [
+"Ammonite"
+],
+"q": "Q60836025",
+"writer": [
+"Francis Lee"
+]
 },
 "569094": {
 "awards": [
@@ -6783,6 +8206,39 @@
 ]
 },
 "569523": {},
+"570670": {
+"awards": [
+"AACTA Award for Best Editing",
+"AACTA Award for Best Sound",
+"AACTA Award for Best Cinematography"
+],
+"based": [
+"The Invisible Man"
+],
+"country": [
+"United States",
+"Australia"
+],
+"dop": [
+"Stefan Duscio"
+],
+"lang": [
+"English"
+],
+"music": [
+"Benjamin Wallfisch"
+],
+"orig": [
+"The Invisible Man"
+],
+"q": "Q64004122",
+"studio": [
+"Blumhouse Productions"
+],
+"writer": [
+"Leigh Whannell"
+]
+},
 "575089": {
 "country": [
 "People's Republic of China"
@@ -6865,6 +8321,112 @@
 "Erik Jendresen"
 ]
 },
+"575417": {
+"country": [
+"United States"
+],
+"dop": [
+"Philippe Le Sourd"
+],
+"editor": [
+"Sarah Flack"
+],
+"lang": [
+"English"
+],
+"music": [
+"Phoenix"
+],
+"orig": [
+"On the Rocks"
+],
+"q": "Q64787973",
+"studio": [
+"A24",
+"American Zoetrope"
+],
+"writer": [
+"Sofia Coppola"
+]
+},
+"575428": {
+"country": [
+"France",
+"People's Republic of China"
+],
+"dop": [
+"Dong Jingsong"
+],
+"lang": [
+"Wuhan dialect"
+],
+"music": [
+"B6"
+],
+"orig": [
+"南方车站的聚会"
+],
+"q": "Q63213933",
+"studio": [
+"Memento Films Production",
+"Arte France Cinéma"
+],
+"writer": [
+"Diao Yinan"
+]
+},
+"575458": {
+"country": [
+"France",
+"Germany"
+],
+"dop": [
+"Julien Hirsch"
+],
+"editor": [
+"Albertine Lastera"
+],
+"lang": [
+"French"
+],
+"music": [
+"Alexis Rault"
+],
+"orig": [
+"L'Adieu à la nuit"
+],
+"q": "Q61723042",
+"writer": [
+"André Téchiné",
+"Léa Mysius"
+]
+},
+"576017": {
+"awards": [
+"British Academy Film Awards",
+"Grierson Awards",
+"European Film Award for Best Documentary",
+"International Emmy Award for best documentary"
+],
+"country": [
+"United Kingdom",
+"Syria"
+],
+"dop": [
+"Waad al-Kateab"
+],
+"editor": [
+"Simon McMahon",
+"Chloe Lambourne"
+],
+"lang": [
+"Arabic"
+],
+"orig": [
+"For Sama"
+],
+"q": "Q63406121"
+},
 "576845": {
 "country": [
 "United Kingdom"
@@ -6893,6 +8455,41 @@
 "writer": [
 "Edgar Wright",
 "Krysty Wilson-Cairns"
+]
+},
+"576953": {
+"country": [
+"United States"
+],
+"q": "Q128827742",
+"writer": [
+"Wendy Jo Carlton"
+]
+},
+"577922": {
+"country": [
+"United States",
+"United Kingdom"
+],
+"dop": [
+"Hoyte van Hoytema"
+],
+"editor": [
+"Jennifer Lame"
+],
+"lang": [
+"English"
+],
+"music": [
+"Ludwig Göransson"
+],
+"orig": [
+"Tenet"
+],
+"q": "Q63985561",
+"studio": [
+"Syncopy Inc.",
+"Warner Bros. Entertainment"
 ]
 },
 "578701": {
@@ -6999,6 +8596,158 @@
 ],
 "q": "Q65119650"
 },
+"581734": {
+"awards": [
+"Academy Award for Best Picture",
+"Academy Award for Best Director",
+"BAFTA Award for Best Film",
+"Academy Award for Best Actress",
+"Golden Lion",
+"Dallas-Fort Worth Film Critics Association Award for Best Film"
+],
+"based": [
+"Nomadland"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Joshua James Richards"
+],
+"editor": [
+"Chloé Zhao"
+],
+"lang": [
+"English"
+],
+"music": [
+"Ludovico Einaudi"
+],
+"orig": [
+"Nomadland"
+],
+"q": "Q61740820",
+"studio": [
+"Searchlight Pictures"
+],
+"writer": [
+"Chloé Zhao"
+]
+},
+"581859": {
+"awards": [
+"National Board of Review Award for Best Film"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Newton Thomas Sigel"
+],
+"lang": [
+"English"
+],
+"music": [
+"Terence Blanchard"
+],
+"orig": [
+"Da 5 Bloods"
+],
+"q": "Q62277203",
+"studio": [
+"40 Acres & A Mule Filmworks"
+],
+"writer": [
+"Kevin Willmott",
+"Paul De Meo",
+"Danny Bilson"
+]
+},
+"582014": {
+"awards": [
+"Academy Award for Best Writing, Original Screenplay",
+"European Film Award for European Discovery of the Year",
+"San Diego Film Critics Society Award for Best Film"
+],
+"country": [
+"United States",
+"United Kingdom"
+],
+"dop": [
+"Benjamin Kračun"
+],
+"editor": [
+"Frédéric Thoraval"
+],
+"lang": [
+"English"
+],
+"music": [
+"Anthony Willis"
+],
+"orig": [
+"Promising Young Woman"
+],
+"q": "Q62595383",
+"studio": [
+"LuckyChap Entertainment",
+"FilmNation Entertainment"
+],
+"writer": [
+"Emerald Fennell"
+]
+},
+"582881": {
+"country": [
+"France"
+],
+"editor": [
+"Françoise Bernard"
+],
+"lang": [
+"French"
+],
+"music": [
+"Alexis Rault"
+],
+"orig": [
+"Les Hirondelles de Kaboul"
+],
+"q": "Q63986099",
+"writer": [
+"Zabou Breitman",
+"Sébastien Tavel",
+"Patricia Mortagne"
+]
+},
+"582883": {
+"country": [
+"France"
+],
+"dop": [
+"Quentin Dupieux"
+],
+"editor": [
+"Quentin Dupieux"
+],
+"lang": [
+"French"
+],
+"music": [
+"Janko Nilović"
+],
+"orig": [
+"Le Daim"
+],
+"q": "Q47952256",
+"studio": [
+"Umedia",
+"Arte"
+],
+"writer": [
+"Quentin Dupieux"
+]
+},
 "583406": {
 "awards": [
 "Academy Award for Best Supporting Actor",
@@ -7026,6 +8775,101 @@
 "writer": [
 "Shaka King",
 "Will Berson"
+]
+},
+"586742": {
+"awards": [
+"CICFF Professional Jury Award for Best Animated Feature Film"
+],
+"country": [
+"Denmark"
+],
+"lang": [
+"Danish"
+],
+"music": [
+"Kristian Eidnes Andersen"
+],
+"orig": [
+"Drømmebyggerne"
+],
+"q": "Q73481216"
+},
+"586863": {
+"awards": [
+"César Award for Best Film",
+"European Film Award for European Discovery of the Year",
+"Cesar of the public"
+],
+"country": [
+"France"
+],
+"dop": [
+"Julien Poupard"
+],
+"editor": [
+"Flora Volpelière"
+],
+"lang": [
+"French"
+],
+"music": [
+"Kim Chapiron"
+],
+"orig": [
+"Les Misérables"
+],
+"q": "Q63246549",
+"studio": [
+"SRAB Films"
+],
+"writer": [
+"Ladj Ly",
+"Giordano Gederlini",
+"Alexis Manenti"
+]
+},
+"586961": {
+"country": [
+"United States",
+"Argentina"
+],
+"editor": [
+"Lucio Castro"
+],
+"lang": [
+"Spanish"
+],
+"music": [
+"Robert Lombardo"
+],
+"orig": [
+"Fin de siglo"
+],
+"q": "Q63184493",
+"writer": [
+"Lucio Castro"
+]
+},
+"587792": {
+"country": [
+"United States"
+],
+"dop": [
+"Quyen Tran"
+],
+"editor": [
+"Matt Friedman"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Palm Springs"
+],
+"q": "Q65084655",
+"writer": [
+"Andy Siara"
 ]
 },
 "588228": {
@@ -7056,6 +8900,48 @@
 "Zach Dean"
 ]
 },
+"589612": {
+"country": [
+"United States"
+],
+"lang": [
+"English"
+],
+"orig": [
+"A Call to Spy"
+],
+"q": "Q64239786"
+},
+"589982": {
+"country": [
+"Norway",
+"France"
+],
+"dop": [
+"Éric Guichard"
+],
+"editor": [
+"Raphaële Urtin"
+],
+"lang": [
+"French"
+],
+"music": [
+"Armand Amar"
+],
+"orig": [
+"Donne-moi des ailes"
+],
+"q": "Q55596695",
+"studio": [
+"Canopée Production",
+"Radar Films"
+],
+"writer": [
+"Christian Moullec",
+"Matthieu Petit"
+]
+},
 "590304": {
 "country": [
 "Australia"
@@ -7080,6 +8966,7 @@
 "JJ Winlove"
 ]
 },
+"592402": {},
 "592831": {
 "country": [
 "United States"
@@ -7135,6 +9022,72 @@
 "writer": [
 "Seth Reiss",
 "Will Tracy"
+]
+},
+"595975": {
+"country": [
+"France"
+],
+"dop": [
+"Nicolas Bolduc"
+],
+"editor": [
+"Anny Danché",
+"Florent Vassault"
+],
+"lang": [
+"French"
+],
+"music": [
+"Nicolas Bedos",
+"Anne-Sophie Versnaeyen"
+],
+"orig": [
+"La Belle Époque"
+],
+"q": "Q63213666",
+"studio": [
+"Les Films du Kiosque"
+],
+"writer": [
+"Nicolas Bedos"
+]
+},
+"596161": {
+"country": [
+"United States"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Let Him Go"
+],
+"q": "Q63434250",
+"writer": [
+"Thomas Bezucha"
+]
+},
+"597156": {
+"based": [
+"The Boys in the Band"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Bill Pope"
+],
+"lang": [
+"English"
+],
+"orig": [
+"The Boys in the Band"
+],
+"q": "Q63250124",
+"writer": [
+"Mart Crowley",
+"Ned Martel"
 ]
 },
 "598896": {
@@ -7258,6 +9211,30 @@
 "Jane Campion"
 ]
 },
+"601666": {
+"country": [
+"United States"
+],
+"lang": [
+"English"
+],
+"orig": [
+"I Care a Lot"
+],
+"q": "Q66688968"
+},
+"602211": {
+"country": [
+"United States"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Fatman"
+],
+"q": "Q98078172"
+},
 "604298": {
 "country": [
 "United Kingdom"
@@ -7295,6 +9272,65 @@
 "q": "Q89474225",
 "writer": [
 "Megan McDonnell"
+]
+},
+"610643": {
+"country": [
+"Italy",
+"Netherlands",
+"France",
+"Germany"
+],
+"music": [
+"Lele Marchitelli"
+],
+"q": "Q96790752"
+},
+"611213": {
+"based": [
+"The Prom"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Matthew Libatique"
+],
+"lang": [
+"English"
+],
+"music": [
+"Matthew Sklar"
+],
+"orig": [
+"The Prom"
+],
+"q": "Q80177730",
+"writer": [
+"Bob Martin",
+"Chad Beguelin"
+]
+},
+"614587": {
+"country": [
+"Japan"
+],
+"lang": [
+"Japanese"
+],
+"music": [
+"Yūji Ōno"
+],
+"orig": [
+"ルパン ザ サード みねふじこのうそ"
+],
+"q": "Q69991162",
+"studio": [
+"Marza Animation Planet",
+"TMS Entertainment"
+],
+"writer": [
+"Takashi Yamazaki"
 ]
 },
 "614917": {
@@ -7345,6 +9381,21 @@
 "writer": [
 "Baz Luhrmann",
 "Craig Pearce"
+]
+},
+"615115": {
+"country": [
+"United States"
+],
+"lang": [
+"English"
+],
+"orig": [
+"The Secrets We Keep"
+],
+"q": "Q63348177",
+"writer": [
+"Yuval Adler"
 ]
 },
 "615457": {
@@ -7484,11 +9535,68 @@
 "Millennium Films"
 ]
 },
+"617736": {
+"country": [
+"United States",
+"France"
+],
+"q": "Q106574201"
+},
+"617784": {
+"country": [
+"United Kingdom"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Military Wives"
+],
+"q": "Q73543261"
+},
+"618416": {
+"country": [
+"United States",
+"Australia"
+],
+"lang": [
+"English"
+],
+"music": [
+"Marcelo Zarvos"
+],
+"orig": [
+"Penguin Bloom"
+],
+"q": "Q38686109"
+},
+"618585": {
+"country": [
+"Australia"
+],
+"q": "Q85747775"
+},
 "619184": {
 "country": [
 "Australia"
 ],
 "q": "Q127600241"
+},
+"619594": {
+"country": [
+"Canada",
+"Ireland"
+],
+"lang": [
+"English"
+],
+"orig": [
+"My Salinger Year"
+],
+"q": "Q63994418",
+"writer": [
+"Philippe Falardeau"
+]
 },
 "619730": {
 "country": [
@@ -7519,6 +9627,23 @@
 "Shane Van Dyke",
 "Carey Wayne Van Dyke",
 "Katie Silberman"
+]
+},
+"620039": {
+"country": [
+"France"
+],
+"lang": [
+"French"
+],
+"orig": [
+"Le regard de Charles"
+],
+"q": "Q100931010",
+"writer": [
+"Charles Aznavour",
+"Marc di Domenico",
+"Antoine Barraud"
 ]
 },
 "621587": {
@@ -7553,6 +9678,49 @@
 "writer": [
 "Taika Waititi",
 "Iain Morris"
+]
+},
+"621744": {
+"country": [
+"Belgium",
+"Luxembourg",
+"France"
+],
+"lang": [
+"French"
+],
+"orig": [
+"Deux"
+],
+"q": "Q84318956",
+"writer": [
+"Filippo Meneghetti"
+]
+},
+"627463": {
+"country": [
+"United States"
+],
+"dop": [
+"Michael Latham"
+],
+"editor": [
+"Kitty Green"
+],
+"lang": [
+"Mandarin",
+"Spanish",
+"English"
+],
+"music": [
+"Tamar-kali"
+],
+"orig": [
+"The Assistant"
+],
+"q": "Q65064146",
+"writer": [
+"Kitty Green"
 ]
 },
 "631842": {
@@ -7614,6 +9782,7 @@
 "M. Night Shyamalan"
 ]
 },
+"632524": {},
 "632859": {
 "country": [
 "Israel"
@@ -7708,6 +9877,34 @@
 ],
 "writer": [
 "Guy Ritchie"
+]
+},
+"638220": {
+"awards": [
+"CICFF Children's Jury Award for Best Animated Feature Film"
+],
+"country": [
+"Germany"
+],
+"editor": [
+"Ute von Münchow-Pohl",
+"Erik Stappenbeck"
+],
+"lang": [
+"German"
+],
+"music": [
+"Alex Komlew"
+],
+"orig": [
+"Die Heinzels – Rückkehr der Heinzelmännchen"
+],
+"q": "Q42890720",
+"studio": [
+"Akkord Film Produktion"
+],
+"writer": [
+"Jan Strathmann"
 ]
 },
 "639720": {
@@ -7837,6 +10034,42 @@
 "Becky Johnston"
 ]
 },
+"645886": {
+"based": [
+"Unforgiven"
+],
+"country": [
+"Germany",
+"United States"
+],
+"dop": [
+"Guillermo Navarro"
+],
+"editor": [
+"Joe Walker",
+"Stephan Bechinger"
+],
+"lang": [
+"English"
+],
+"music": [
+"David Fleming",
+"Hans Zimmer"
+],
+"orig": [
+"The Unforgivable"
+],
+"q": "Q84366178",
+"studio": [
+"Construction Film",
+"GK Films",
+"Fortis Films"
+],
+"writer": [
+"Peter Craig",
+"Hillary Seitz"
+]
+},
 "646207": {
 "country": [
 "United States"
@@ -7896,6 +10129,18 @@
 ],
 "q": "Q97161756"
 },
+"653598": {
+"country": [
+"United States"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Spree"
+],
+"q": "Q84010760"
+},
 "653610": {
 "country": [
 "United States"
@@ -7907,6 +10152,15 @@
 "Disclosure"
 ],
 "q": "Q84366473"
+},
+"653668": {
+"country": [
+"United States"
+],
+"lang": [
+"English"
+],
+"q": "Q84011065"
 },
 "653708": {
 "country": [
@@ -7938,6 +10192,39 @@
 "writer": [
 "John Hay"
 ]
+},
+"657811": {
+"based": [
+"Lassie Come-Home"
+],
+"country": [
+"Germany"
+],
+"dop": [
+"Martin Schlecht"
+],
+"editor": [
+"Nicole Kortlüke"
+],
+"lang": [
+"German"
+],
+"music": [
+"Enis Rotthoff"
+],
+"orig": [
+"Lassie – Eine abenteuerliche Reise"
+],
+"q": "Q80265844",
+"writer": [
+"Jane Ainscough"
+]
+},
+"658009": {
+"country": [
+"People's Republic of China"
+],
+"q": "Q102036298"
 },
 "659959": {
 "based": [
@@ -8073,6 +10360,64 @@
 "Thierry de Peretti"
 ]
 },
+"661914": {
+"based": [
+"One Night in Miami"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Tami Reiker"
+],
+"editor": [
+"Tariq Anwar"
+],
+"lang": [
+"English"
+],
+"music": [
+"Terence Blanchard"
+],
+"orig": [
+"One Night in Miami..."
+],
+"q": "Q83973479",
+"writer": [
+"Kemp Powers"
+]
+},
+"664035": {
+"country": [
+"United Kingdom",
+"Germany"
+],
+"lang": [
+"English"
+],
+"music": [
+"Enis Rotthoff"
+],
+"orig": [
+"Love Sarah"
+],
+"q": "Q87457919",
+"writer": [
+"Jake Brunger"
+]
+},
+"664280": {
+"country": [
+"United Kingdom"
+],
+"lang": [
+"English"
+],
+"orig": [
+"David Attenborough: A Life on Our Planet"
+],
+"q": "Q100613366"
+},
 "664469": {
 "country": [
 "United States"
@@ -8095,6 +10440,35 @@
 "q": "Q104830968",
 "writer": [
 "David O. Russell"
+]
+},
+"664589": {
+"awards": [
+"Austrian Film Award for Best Feature Film"
+],
+"country": [
+"Austria",
+"Germany"
+],
+"dop": [
+"Timm Kröger"
+],
+"editor": [
+"Hannes Bruun"
+],
+"lang": [
+"German"
+],
+"music": [
+"Peter Kutin"
+],
+"orig": [
+"The Trouble with Being Born"
+],
+"q": "Q84401074",
+"writer": [
+"Roderick Warich",
+"Sandra Wollner"
 ]
 },
 "666277": {
@@ -8206,6 +10580,15 @@
 "Asghar Farhadi"
 ]
 },
+"673737": {
+"country": [
+"United Kingdom"
+],
+"orig": [
+"A Gift from Bob"
+],
+"q": "Q97515748"
+},
 "674324": {
 "awards": [
 "Golden Globe Award for Best Motion Picture – Musical or Comedy"
@@ -8271,6 +10654,22 @@
 ],
 "q": "Q99937572"
 },
+"682110": {
+"awards": [
+"Academy Award for Best Documentary Feature Film",
+"Grierson Awards"
+],
+"country": [
+"South Africa"
+],
+"lang": [
+"English"
+],
+"orig": [
+"My Octopus Teacher"
+],
+"q": "Q99372651"
+},
 "687163": {
 "based": [
 "Project Hail Mary"
@@ -8297,6 +10696,18 @@
 "writer": [
 "Drew Goddard"
 ]
+},
+"688258": {
+"country": [
+"Australia"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Occupation: Rainfall"
+],
+"q": "Q104879905"
 },
 "696506": {
 "based": [
@@ -8441,6 +10852,7 @@
 "Frances O'Connor"
 ]
 },
+"710741": {},
 "711963": {
 "country": [
 "New Zealand"
@@ -8570,6 +10982,23 @@
 "Dana Stevens"
 ]
 },
+"725234": {
+"country": [
+"Denmark"
+],
+"lang": [
+"Danish",
+"English",
+"Italian"
+],
+"orig": [
+"Madklubben"
+],
+"q": "Q98131702",
+"writer": [
+"Anne-Marie Olesen"
+]
+},
 "727002": {
 "country": [
 "Hungary"
@@ -8608,6 +11037,18 @@
 "Cassandro"
 ],
 "q": "Q115631881"
+},
+"730009": {
+"country": [
+"United States"
+],
+"lang": [
+"English"
+],
+"orig": [
+"The Bee Gees: How Can You Mend a Broken Heart"
+],
+"q": "Q102419584"
 },
 "730047": {
 "based": [
@@ -9687,6 +12128,12 @@
 "New Zealand"
 ],
 "q": "Q108084983"
+},
+"791560": {
+"country": [
+"Australia"
+],
+"q": "Q127600243"
 },
 "792293": {
 "based": [
