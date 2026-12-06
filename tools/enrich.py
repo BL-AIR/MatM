@@ -33,6 +33,9 @@ CAST_DEPTH = 3          # top-billed cast kept per film
 DIRECTOR_DEPTH = 1      # directors kept per film
 SIM_THRESHOLD = 0.92    # below this, a match is flagged for human review
 YEAR_TOLERANCE = 1
+WIDE_TOLERANCE = 2      # second try, only when nothing is within YEAR_TOLERANCE: the
+                        # archive episodes carry reconstructed dates, and a festival
+                        # premiere can sit a year before the Australian release
 
 # Titles that are not films at all. Mirrors the SKIP lists in index.html.
 SKIP_EXACT = {
@@ -225,12 +228,18 @@ def lookup(item, overrides):
 
     candidates = ([m for m in results if norm(m["title"]) == norm(query)]
                   if single_word else results)
-    match = next(
-        (m for m in candidates
-         if m.get("release_date")
-         and abs(int(m["release_date"][:4]) - year) <= YEAR_TOLERANCE),
-        None,
-    )
+    def within(tol):
+        return next(
+            (m for m in candidates
+             if m.get("release_date")
+             and abs(int(m["release_date"][:4]) - year) <= tol),
+            None,
+        )
+    match = within(YEAR_TOLERANCE)
+    if not match:
+        match = within(WIDE_TOLERANCE)
+        if match:
+            rec["wide"] = True               # reported at the end of the run
     if not match:
         rec["s"] = "nomatch"
         return rec
@@ -348,6 +357,12 @@ def main():
     for rec in records:
         if "_imdb_override" in rec:
             rec["m"] = rec.pop("_imdb_override")
+
+    wide = [r for r in records if r.pop("wide", False)]
+    if wide:
+        print("matched on the wider ±%d year window (check these):" % WIDE_TOLERANCE)
+        for r in wide:
+            print("  ep %d  %s  →  TMDB %s" % (r["e"], r["t"], r["i"]))
 
     films = [r for r in records if r["s"] == "ok"]
     held = [r for r in records if r["s"] != "ok"]

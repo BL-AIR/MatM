@@ -28,6 +28,7 @@
   "The Pursuit of Love":              { "kind": "tv" },
   "This is Going to Hurt":            { "kind": "tv", "note": "BBC series" },
   "Unforgiven":                       { "kind": "tv" },
+  "Happy Valley":                     { "kind": "tv", "note": "BBC series (ep 553); the only film of this name on TMDB is a 2021 Hong Kong short" },
 
   "The Chair":                        { "kind": "tv", "note": "Netflix series with Sandra Oh; TMDB search wrongly matched a 2022 horror film of the same name" },
   "Vigil":                            { "kind": "tv", "note": "BBC series; TMDB search wrongly matched a 2022 short" },
@@ -47,5 +48,9 @@
 
   "Giant":                            { "tmdb": 1694097, "note": "2026 cinema release of the Lithgow/Hytner stage play (ep 751); search matched the 2026 Pierce Brosnan boxing film" },
 
-  "Chopin":                           { "tmdb": 1299799, "note": "Chopin, a Sonata in Paris (Kwieciński, Eryk Kulm), ep 751; search matched a 2026 US film of the same name" }
+  "Chopin":                           { "tmdb": 1299799, "note": "Chopin, a Sonata in Paris (Kwieciński, Eryk Kulm), ep 751; search matched a 2026 US film of the same name" },
+  "Vanya":                            { "kind": "nonfilm", "note": "National Theatre Live, Andrew Scott (ep 608); the ±2 year window otherwise finds a 2026 Kannada film" },
+  "Fidelio":                          { "kind": "nonfilm", "note": "Beethoven's opera on screen (ep 664); the ±2 year window otherwise finds a 2023 Portuguese short" },
+  "My Brother's Band":                { "tmdb": 1000866, "note": "Australian title of En fanfare / The Marching Band (ep 706)" },
+  "Long Legs":                        { "tmdb": 1226578, "title": "Longlegs", "note": "Osgood Perkins, 2024 (ep 628); the search otherwise finds a 2022 short" }
 }
