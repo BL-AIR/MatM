@@ -364,6 +364,9 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .links a:hover{border-color:var(--gold);color:var(--gold-lt)}
 .links a.listen{border-color:rgba(201,168,76,.5);color:var(--gold)}
 .links a.out{border-color:transparent;color:#707070;padding:.35rem .4rem}
+.review .when a.play{color:var(--gold);text-decoration:none;margin-left:.6rem}
+body.player-open main{padding-bottom:12rem}
+@media (max-width:900px){.player-caption{padding:.5rem 1rem}.player-controls{gap:.7rem;padding:.6rem 1rem}.player-meta{display:none}}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;margin:1.1rem 0 0;font-size:.85rem}
 .facts dt{color:#7a7a7a;letter-spacing:.04em}.facts dd{margin:0;color:var(--grey)}
 .review{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
@@ -377,6 +380,39 @@ footer a{color:#555}footer a:hover{color:var(--gold)}
 footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
 @media (max-width:760px){.sprocket{display:none}main{padding:5.5rem 1.4rem 2rem}.film{grid-template-columns:1fr}.film img,.film .poster-missing{max-width:240px}.nav-links{gap:1rem}}
 """
+
+
+def play_attrs(f, title):
+    """What the page's player needs to play this review: episode, chapter and title."""
+    return ' data-ep="%d" data-ch="%s" data-t="%s"' % (f["e"], esc(f.get("ch") or f["t"]), esc(title))
+
+
+# The film pages use the Film Index's own player, lifted from films.html at build
+# time, so the two always look and behave the same. Listen and Feedback keep their
+# /?ep= links, so without JavaScript they still go to the home page player.
+PLAYER = {"css": "", "html": "", "js": ""}
+
+
+def player_parts(src):
+    def between(a, b):
+        i = src.index(a); j = src.index(b, i)
+        return src[i:j]
+    css = between("/* ── Audio Player", ".episode-card {")
+    html_ = between("<!-- Feedback Modal -->", "<footer>")
+    js = between("// ---------------------------------------------------------------- player",
+                 "// ---------------------------------------------------------------- render")
+    glue = """
+  function title(f) { return f.n || f.t; }
+  function chapterParam(f) { return f.ch || f.t; }
+  wirePlayer();
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-ep]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    playFilm({ e: +a.dataset.ep, t: a.dataset.t, ch: a.dataset.ch }, a.dataset.feedback === '1');
+  });
+"""
+    return {"css": css, "html": html_, "js": "(function () {\n  'use strict';\n" + js + glue + "})();"}
 
 
 def head_block(head_src):
@@ -430,14 +466,16 @@ def render(group, people, genres, epdates, tracking, facts):
         ep = f["e"]
         d = epdates.get(str(ep), "")
         listen = "/?ep=%d&chapter=%s" % (ep, urllib.parse.quote(f.get("ch") or f["t"]))
+        pdata = play_attrs(f, title)
         paras = paragraphs(f.get("_text", ""))
         heading = "Madeleine&rsquo;s review" if len(group) == 1 else "Review &middot; Episode %d" % ep
         body = "".join('<p class="t">%s</p>' % esc(p) for p in paras) if paras else \
             '<p class="none">A transcript of this review isn&rsquo;t available yet &mdash; ' \
-            '<a href="%s" style="color:var(--gold)">listen to it here</a>.</p>' % esc(listen)
+            '<a href="%s" style="color:var(--gold)"%s>listen to it here</a>.</p>' % (esc(listen), pdata)
+        play = ' <a class="play" href="%s"%s>&#9654; Listen</a>' % (esc(listen), pdata) if len(group) > 1 else ""
         reviews_html.append(
-            '<section class="review"><h2>%s</h2><p class="when">Episode %d%s &middot; Golden Days Radio 95.7FM</p>%s</section>'
-            % (heading, ep, " &middot; " + esc(d) if d else "", body))
+            '<section class="review"><h2>%s</h2><p class="when">Episode %d%s &middot; Golden Days Radio 95.7FM%s</p>%s</section>'
+            % (heading, ep, " &middot; " + esc(d) if d else "", play, body))
         r = {"@type": "Review", "itemReviewed": ld_movie,
              "author": {"@type": "Person", "name": "Madeleine Swain"},
              "publisher": {"@type": "Organization", "name": "Madeleine at the Movies", "url": SITE + "/"},
@@ -454,8 +492,8 @@ def render(group, people, genres, epdates, tracking, facts):
 
     f0 = group[0]
     listen0 = "/?ep=%d&chapter=%s" % (f0["e"], urllib.parse.quote(f0.get("ch") or f0["t"]))
-    links = ['<a class="listen" href="%s">Listen</a>' % esc(listen0),
-             '<a href="%s&amp;feedback=1">Feedback</a>' % esc(listen0)]
+    links = ['<a class="listen" href="%s"%s>Listen</a>' % (esc(listen0), play_attrs(f0, title)),
+             '<a href="%s&amp;feedback=1"%s data-feedback="1">Feedback</a>' % (esc(listen0), play_attrs(f0, title))]
     if latest.get("m"):
         links.append('<a class="out" href="https://www.imdb.com/title/%s/" target="_blank" rel="noopener">IMDb</a>' % esc(latest["m"]))
     links.append('<a class="out" href="https://www.rottentomatoes.com/search?search=%s" target="_blank" rel="noopener">RT</a>'
@@ -528,7 +566,7 @@ def render(group, people, genres, epdates, tracking, facts):
   <meta property="og:site_name" content="Madeleine at the Movies" />
   <meta property="og:locale" content="en_AU" />
   <link rel="stylesheet" href="/fonts/fonts.css" />
-  <style>%(css)s</style>
+  <style>%(css)s%(player_css)s</style>
   <script type="application/ld+json">%(ld)s</script>
 </head>
 <body>
@@ -559,10 +597,12 @@ def render(group, people, genres, epdates, tracking, facts):
       <p class="note">Transcribed automatically from the broadcast, so the odd word may be misheard.</p>
     </article>
   </main>
+%(player_html)s
   <footer>
     <p><a href="/copyright">&copy; %(cy)s</a> Madeleine at the Movies &nbsp;&middot;&nbsp; <a href="/">matm.com.au</a> &nbsp;&middot;&nbsp; Golden Days Radio &nbsp;&middot;&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/privacy#cookies" data-cookie-settings>Cookie settings</a></p>
     <p class="tmdb">Film details and posters from TMDB; additional details from Wikidata (CC0). This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </footer>
+  <script>%(player_js)s</script>
 </body>
 </html>
 """ % {
@@ -573,6 +613,7 @@ def render(group, people, genres, epdates, tracking, facts):
         "css": PAGE_CSS, "ld": json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
         "poster": poster, "eps": esc(eps), "credits": credits, "details": details, "links": "".join(links),
         "reviews": "".join(reviews_html), "cy": CY,
+        "player_css": PLAYER["css"], "player_html": PLAYER["html"], "player_js": PLAYER["js"],
     }
 
 
@@ -589,7 +630,9 @@ def main():
     data = json.loads(films_path.read_text(encoding="utf-8"))
     people = json.loads((repo / "data/people.json").read_text(encoding="utf-8"))
     genres, epdates = data.get("genres", {}), data.get("episodes", {})
-    tracking = head_block((repo / "films.html").read_text(encoding="utf-8"))
+    films_src = (repo / "films.html").read_text(encoding="utf-8")
+    tracking = head_block(films_src)
+    PLAYER.update(player_parts(films_src))
 
     try:
         embargoes = json.loads(fetch_text(EMBARGO_URL, 10) or "{}")
