@@ -408,6 +408,18 @@ def main():
 
     verify(films, people, episodes)
 
+    # Keep each film's page address once it exists. The slug carries the year of
+    # the episode, so correcting an episode date (or a title) would otherwise move
+    # a page that search engines have already indexed.
+    try:
+        old = json.loads((data / "films.json").read_text(encoding="utf-8")).get("films", [])
+        old_u = {f["i"]: f["u"] for f in old if f.get("i") and f.get("u")}
+    except (OSError, ValueError):
+        old_u = {}
+    for f in films:
+        if f.get("i") in old_u:
+            f["u"] = old_u[f["i"]]
+
     (data / "films.json").write_text(
         json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (data / "people.json").write_text(

@@ -651,7 +651,17 @@ def main():
     by_id, slug_owner = {}, {}
     for f in films:
         by_id.setdefault(f.get("i") or ("%s|%s" % (f["t"], f.get("y"))), []).append(f)
+    # A film that already has a page keeps its address (enrich.py carries "u"
+    # forward); only new films get a slug made for them, after those are reserved.
     for key, group in by_id.items():
+        kept = next((f["u"] for f in group if f.get("u")), None)
+        if kept:
+            slug_owner[kept] = key
+            for f in group:
+                f["u"] = kept
+    for key, group in by_id.items():
+        if any(f.get("u") for f in group):
+            continue
         group.sort(key=lambda f: -f["e"])
         base = "%s-%s" % (slugify(group[0].get("n") or group[0]["t"]), group[0].get("y") or "")
         base = base.strip("-")
