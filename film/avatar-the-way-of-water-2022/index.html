@@ -64,6 +64,9 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .links a:hover{border-color:var(--gold);color:var(--gold-lt)}
 .links a.listen{border-color:rgba(201,168,76,.5);color:var(--gold)}
 .links a.out{border-color:transparent;color:#707070;padding:.35rem .4rem}
+.review .when a.play{color:var(--gold);text-decoration:none;margin-left:.6rem}
+body.player-open main{padding-bottom:12rem}
+@media (max-width:900px){.player-caption{padding:.5rem 1rem}.player-controls{gap:.7rem;padding:.6rem 1rem}.player-meta{display:none}}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;margin:1.1rem 0 0;font-size:.85rem}
 .facts dt{color:#7a7a7a;letter-spacing:.04em}.facts dd{margin:0;color:var(--grey)}
 .review{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
@@ -76,7 +79,234 @@ footer{padding:3rem 2rem;text-align:center;border-top:1px solid var(--border);fo
 footer a{color:#555}footer a:hover{color:var(--gold)}
 footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
 @media (max-width:760px){.sprocket{display:none}main{padding:5.5rem 1.4rem 2rem}.film{grid-template-columns:1fr}.film img,.film .poster-missing{max-width:240px}.nav-links{gap:1rem}}
-</style>
+/* ── Audio Player ─────────────────────────────────── */
+    #matm-player {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(12, 12, 12, 0.98);
+      border-top: 1px solid var(--gold);
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    #matm-player.active { transform: translateY(0); }
+
+    .player-caption {
+      padding: 0.5rem 4rem;
+      font-size: 1.05rem;
+      color: var(--cream);
+      font-style: normal;
+      min-height: 2.2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: var(--dark);
+      line-height: 1.5;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 0.75rem 2rem;
+    }
+
+    .player-meta {
+      min-width: 140px;
+    }
+
+    .player-episode {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    .player-films {
+      font-size: 0.75rem;
+      color: var(--grey);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+
+    .player-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 0.95rem;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .player-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    #player-play {
+      border-color: var(--gold);
+      color: var(--gold);
+      width: 2.6rem;
+      height: 2.6rem;
+      font-size: 1.1rem;
+    }
+
+    .player-progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .player-progress {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .player-progress-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      width: 0%;
+      pointer-events: none;
+      transition: width 0.25s linear;
+    }
+
+    .player-time {
+      font-size: 0.68rem;
+      color: var(--grey);
+      letter-spacing: 0.06em;
+    }
+
+    .player-close {
+      background: none;
+      border: none;
+      color: var(--grey);
+      cursor: pointer;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.5rem;
+      transition: color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .player-close:hover { color: var(--gold); }
+
+    /* ── Feedback Button ──────────────────────────────── */
+    #player-feedback {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    /* ── Feedback Modal ───────────────────────────────── */
+    #feedback-modal {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      width: min(380px, 90vw);
+      z-index: 300;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.6);
+    }
+    #feedback-modal.open { display: block; }
+    .feedback-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1rem;
+      margin: 0 0 0.2rem;
+    }
+    .feedback-context {
+      font-size: 0.7rem;
+      color: var(--grey);
+      margin: 0 0 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .feedback-field {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      border-radius: 4px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.65rem;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    .feedback-field:focus { outline: none; border-color: var(--gold); }
+    .feedback-field::placeholder { color: var(--grey); opacity: 1; }
+    textarea.feedback-field { resize: vertical; min-height: 80px; }
+    .feedback-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: flex-end;
+      margin-top: 0.25rem;
+    }
+    .feedback-submit {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .feedback-submit:hover { opacity: 0.85; }
+    .feedback-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .feedback-cancel {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--grey);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .feedback-cancel:hover { border-color: var(--gold); color: var(--gold); }
+    .feedback-status {
+      font-size: 0.78rem;
+      margin-top: 0.6rem;
+      text-align: center;
+      display: none;
+    }
+
+    #player-prev-chapter,
+    #player-next-chapter {
+      font-size: 0.68rem;
+      width: auto;
+      padding: 0 0.75rem;
+      border-radius: 2rem;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      display: none;
+    }
+
+    </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Review", "itemReviewed": {"@type": "Movie", "name": "Avatar: The Way of Water", "dateCreated": "2022", "director": {"@type": "Person", "name": "James Cameron"}, "actor": [{"@type": "Person", "name": "Sam Worthington"}, {"@type": "Person", "name": "Zoe Saldaña"}, {"@type": "Person", "name": "Sigourney Weaver"}], "image": "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg", "sameAs": ["https://www.imdb.com/title/tt1630029/", "https://www.wikidata.org/wiki/Q3604746"], "genre": ["Action", "Adventure", "Science Fiction"], "countryOfOrigin": [{"@type": "Country", "name": "United States"}], "inLanguage": "Na'vi", "author": [{"@type": "Person", "name": "James Cameron"}, {"@type": "Person", "name": "Josh Friedman"}, {"@type": "Person", "name": "Rick Jaffa"}, {"@type": "Person", "name": "Amanda Silver"}], "musicBy": [{"@type": "Person", "name": "Simon Franglen"}], "productionCompany": [{"@type": "Organization", "name": "20th Century Studios"}, {"@type": "Organization", "name": "TSG Entertainment"}, {"@type": "Organization", "name": "Lightstorm Entertainment"}], "award": ["Academy Award for Best Visual Effects"]}, "author": {"@type": "Person", "name": "Madeleine Swain"}, "publisher": {"@type": "Organization", "name": "Madeleine at the Movies", "url": "https://matm.com.au/"}, "url": "https://matm.com.au/film/avatar-the-way-of-water-2022/", "name": "Avatar: The Way of Water review — MatM, Madeleine at the Movies (episode 546)", "keywords": "Avatar: The Way of Water review, Avatar: The Way of Water, MatM, Madeleine at the Movies, Madeleine Swain, film review, Golden Days Radio, James Cameron", "datePublished": "2022-12-25", "reviewBody": "13 years ago, writer director James Cameron went into the history books by making the biggest box office film of all time, when Avatar broke the record he himself had set, back in 1997 with Titanic. He has since seen Avengers Endgame take the number 2 spot, but still being the man behind the 1st and 3rd all-time most successful movies is quite some calling card. When Avatar was released, it was made clear that it would only be the 1st in a series of movies, but it has taken over a decade for the 1st sequel to arrive, purportedly because Cameron was waiting for the technology to catch up with his visions for the film. And then, of course, there was the pandemic, which also delayed our return to Pandora. But the technology did finally catch up, and we've changed the way we are dealing with the pandemic. And so Avatar, the way of water is now in our cinemas. And it has to be said that for anyone who has been following Cameron's career over the last decade or so, using the ocean as a main location seems like an absolutely logical step. This is the man remember who 10 years ago, dived to the deepest spot ever reached by someone in a solo sub, when he descended nearly 7 miles into the Mariana trench. His long fascination with exploring the underwater underwater world is well documented, and in Avatar, the way of water, he gets to indulge this fascination to his heart's content. The film is set some years after the end of the 1st one, still played by Sam Worthington, Jake Sully, the paraplegic marine who spent much of the 1st film in his avatar body, living among the blueskinned 10 foot tall native beings on a far flung planet called Pandora. has now fully crossed over to be in his avatar form full-time. He has turned his back on his fellow humans, and is living with his Navy partner, Natiri, and their 4 children. When humans return to the planet more intent than ever on colonising it and consuming its natural resources, Jake finds himself pursued by his old enemy, Quaritch, a marine commander who, having been killed by Natiri in the 1st film in his human form, has now returned also as an avatar, hell bent on revenge. Eventually, Jake and his family are forced to escape by leaving the navy and seeking sanctuary with the Metakai Ina reef people, who spend almost as much time under the sea as they do above it. Jake and family struggle to fit in with their children finding it particularly hard to adapt and deal with the challenges of any young people in their teens. Are you still with me? Basically, it still dances with wolves in space, but this time with added extended families and underwater Pandora clans who are suspicious of Jake's motives. And it all ends up in a mighty big showdown with the humans and their firepower facing off against Jake and his allies. So what's the verdict? For me, it's pretty much the same response I had to the 1st one over a decade ago in that the storyline didn't especially enthral me, and I'm still bizarrely distracted by the lack of movement in the avatars upper lips, particularly Sam Worthington's, although I suspect that that has something to do with the motion capture and the way Worthington speaks when he's doing an American accents. However, also just like the 1st one, I was riveted by the visuals, which yet again are absolutely extraordinary. Perhaps the most impressive thing is when the screen is full of avatars, but there is also one human actor in their midst. Jack Champion plays a character called Spider, a boy who was born on Pandora, and couldn't be transported back to earth when the bulk of the would be colonisers left, as he was too young to travel via cryostasis. The integration of real and computer generated is unbelievably seamless. In fact, it is so mesmerising that sometimes you may, like me, forget to actually follow the plot, such as it is. But instead you just get lost in gazing in wonder at the extraordinary detail of the cinematography, thinking, how on earth did they do that? For this reason alone, Avatar, the way of water is worth seeing, and it's worth seeing on the big screen. But do be prepared if you do go, it's over 3 hours long. Avatar, the way of water is rated M, runs for 192 minutes, and is screening everywhere now."}</script>
 </head>
 <body>
@@ -100,16 +330,299 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
           <p class="meta">Ep 546 · 25 December 2022</p>
           <p class="credit"><b>dir.</b> <a href="/films?person=2710" title="More films with James Cameron">James Cameron</a></p><p class="credit"><a href="/films?person=65731" title="More films with Sam Worthington">Sam Worthington</a>, <a href="/films?person=8691" title="More films with Zoe Saldaña">Zoe Saldaña</a>, <a href="/films?person=10205" title="More films with Sigourney Weaver">Sigourney Weaver</a></p><p class="genres"><a href="/films?genre=28" title="More Action films">Action</a> · <a href="/films?genre=12" title="More Adventure films">Adventure</a> · <a href="/films?genre=878" title="More Science Fiction films">Science Fiction</a></p>
           <dl class="facts"><dt>Country</dt><dd>United States</dd><dt>Language</dt><dd>Na&#x27;vi, English</dd><dt>Written by</dt><dd>James Cameron, Josh Friedman, Rick Jaffa, Amanda Silver</dd><dt>Music</dt><dd>Simon Franglen</dd><dt>Cinematography</dt><dd>Russell Carpenter</dd><dt>Editing</dt><dd>Stephen E. Rivkin, David Brenner, James Cameron</dd><dt>Production</dt><dd>20th Century Studios, TSG Entertainment, Lightstorm Entertainment</dd><dt>Awards</dt><dd>Academy Award for Best Visual Effects</dd></dl>
-          <div class="links"><a class="listen" href="/?ep=546&amp;chapter=Avatar%3A%20The%20Way%20of%20Water">Listen</a><a href="/?ep=546&amp;chapter=Avatar%3A%20The%20Way%20of%20Water&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt1630029/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Avatar%3A%20The%20Way%20of%20Water" target="_blank" rel="noopener">RT</a></div>
+          <div class="links"><a class="listen" href="/?ep=546&amp;chapter=Avatar%3A%20The%20Way%20of%20Water" data-ep="546" data-ch="Avatar: The Way of Water" data-t="Avatar: The Way of Water">Listen</a><a href="/?ep=546&amp;chapter=Avatar%3A%20The%20Way%20of%20Water&amp;feedback=1" data-ep="546" data-ch="Avatar: The Way of Water" data-t="Avatar: The Way of Water" data-feedback="1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt1630029/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Avatar%3A%20The%20Way%20of%20Water" target="_blank" rel="noopener">RT</a></div>
         </div>
       </div>
       <section class="review"><h2>Madeleine&rsquo;s review</h2><p class="when">Episode 546 &middot; 25 December 2022 &middot; Golden Days Radio 95.7FM</p><p class="t">13 years ago, writer director James Cameron went into the history books by making the biggest box office film of all time, when Avatar broke the record he himself had set, back in 1997 with Titanic. He has since seen Avengers Endgame take the number 2 spot, but still being the man behind the 1st and 3rd all-time most successful movies is quite some calling card. When Avatar was released, it was made clear that it would only be the 1st in a series of movies, but it has taken over a decade for the 1st sequel to arrive, purportedly because Cameron was waiting for the technology to catch up with his visions for the film.</p><p class="t">And then, of course, there was the pandemic, which also delayed our return to Pandora. But the technology did finally catch up, and we&#x27;ve changed the way we are dealing with the pandemic. And so Avatar, the way of water is now in our cinemas.</p><p class="t">And it has to be said that for anyone who has been following Cameron&#x27;s career over the last decade or so, using the ocean as a main location seems like an absolutely logical step. This is the man remember who 10 years ago, dived to the deepest spot ever reached by someone in a solo sub, when he descended nearly 7 miles into the Mariana trench. His long fascination with exploring the underwater underwater world is well documented, and in Avatar, the way of water, he gets to indulge this fascination to his heart&#x27;s content.</p><p class="t">The film is set some years after the end of the 1st one, still played by Sam Worthington, Jake Sully, the paraplegic marine who spent much of the 1st film in his avatar body, living among the blueskinned 10 foot tall native beings on a far flung planet called Pandora. has now fully crossed over to be in his avatar form full-time. He has turned his back on his fellow humans, and is living with his Navy partner, Natiri, and their 4 children. When humans return to the planet more intent than ever on colonising it and consuming its natural resources, Jake finds himself pursued by his old enemy, Quaritch, a marine commander who, having been killed by Natiri in the 1st film in his human form, has now returned also as an avatar, hell bent on revenge.</p><p class="t">Eventually, Jake and his family are forced to escape by leaving the navy and seeking sanctuary with the Metakai Ina reef people, who spend almost as much time under the sea as they do above it. Jake and family struggle to fit in with their children finding it particularly hard to adapt and deal with the challenges of any young people in their teens. Are you still with me?</p><p class="t">Basically, it still dances with wolves in space, but this time with added extended families and underwater Pandora clans who are suspicious of Jake&#x27;s motives. And it all ends up in a mighty big showdown with the humans and their firepower facing off against Jake and his allies. So what&#x27;s the verdict?</p><p class="t">For me, it&#x27;s pretty much the same response I had to the 1st one over a decade ago in that the storyline didn&#x27;t especially enthral me, and I&#x27;m still bizarrely distracted by the lack of movement in the avatars upper lips, particularly Sam Worthington&#x27;s, although I suspect that that has something to do with the motion capture and the way Worthington speaks when he&#x27;s doing an American accents. However, also just like the 1st one, I was riveted by the visuals, which yet again are absolutely extraordinary. Perhaps the most impressive thing is when the screen is full of avatars, but there is also one human actor in their midst.</p><p class="t">Jack Champion plays a character called Spider, a boy who was born on Pandora, and couldn&#x27;t be transported back to earth when the bulk of the would be colonisers left, as he was too young to travel via cryostasis. The integration of real and computer generated is unbelievably seamless. In fact, it is so mesmerising that sometimes you may, like me, forget to actually follow the plot, such as it is.</p><p class="t">But instead you just get lost in gazing in wonder at the extraordinary detail of the cinematography, thinking, how on earth did they do that? For this reason alone, Avatar, the way of water is worth seeing, and it&#x27;s worth seeing on the big screen. But do be prepared if you do go, it&#x27;s over 3 hours long.</p><p class="t">Avatar, the way of water is rated M, runs for 192 minutes, and is screening everywhere now.</p></section>
       <p class="note">Transcribed automatically from the broadcast, so the odd word may be misheard.</p>
     </article>
   </main>
+<!-- Feedback Modal -->
+  <div id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+    <p class="feedback-title" id="feedback-title">Leave Feedback</p>
+    <p class="feedback-context" id="feedback-context"></p>
+    <form id="feedback-form" novalidate>
+      <!-- Web3Forms: replace access_key value with key from web3forms.com (registered to blair@prahran.press) -->
+      <input type="hidden" name="access_key"  value="8c3825db-dbdc-43c2-968e-9c34c3206bd2">
+      <input type="hidden" name="from_name"   value="MATM Listener Feedback">
+      <input type="hidden" name="subject"     id="fb-subject">
+      <input type="hidden" name="episode"     id="fb-episode">
+      <input type="hidden" name="film_review" id="fb-chapter">
+      <input type="hidden" name="time_marker" id="fb-time">
+      <!-- Honeypot — leave empty; bots fill it and submissions are rejected -->
+      <input type="checkbox" name="botcheck" style="display:none">
+      <input  class="feedback-field" type="text"  name="first_name" placeholder="First name"    required>
+      <input  class="feedback-field" type="email" name="email"      placeholder="Email address" required>
+      <textarea class="feedback-field"            name="feedback"   placeholder="Your feedback…" required></textarea>
+      <div class="feedback-actions">
+        <button type="button" class="feedback-cancel" id="feedback-cancel">Cancel</button>
+        <button type="submit" class="feedback-submit" id="feedback-submit">Send</button>
+      </div>
+      <p class="feedback-status" id="feedback-status"></p>
+    </form>
+  </div>
+
+  <!-- Audio Player -->
+  <div id="matm-player">
+    <div class="player-caption" id="player-caption"></div>
+    <div class="player-controls">
+      <div class="player-meta">
+        <p class="player-episode" id="player-episode"></p>
+        <p class="player-films" id="player-films"></p>
+      </div>
+      <button class="player-btn" id="player-feedback" title="Leave feedback">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </button>
+      <button class="player-btn" id="player-back" title="Back 10 seconds">&#8634;</button>
+      <button class="player-btn" id="player-play" title="Play / Pause">&#9654;</button>
+      <div class="player-progress-wrap">
+        <div class="player-progress" id="player-progress">
+          <div class="player-progress-fill" id="player-progress-fill"></div>
+        </div>
+        <span class="player-time" id="player-time">0:00 / 0:00</span>
+      </div>
+      <audio id="player-audio"></audio>
+      <button class="player-close" id="player-close">&#10005; Close</button>
+    </div>
+  </div>
+
+  
   <footer>
     <p><a href="/copyright">&copy; 2026</a> Madeleine at the Movies &nbsp;&middot;&nbsp; <a href="/">matm.com.au</a> &nbsp;&middot;&nbsp; Golden Days Radio &nbsp;&middot;&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/privacy#cookies" data-cookie-settings>Cookie settings</a></p>
     <p class="tmdb">Film details and posters from TMDB; additional details from Wikidata (CC0). This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </footer>
+  <script>(function () {
+  'use strict';
+// ---------------------------------------------------------------- player
+  // A compact version of the player on the home page, so that listening and
+  // leaving feedback never navigate away from a filtered view. Same audio,
+  // same chapter VTTs, same feedback form and Web3Forms key.
+  var R2 = 'https://pub-fca72aca0d2a44489ca717888abac149.r2.dev';
+  var audioEl, playBtn, progressFill, timeEl, captionEl, playerEl;
+  var chapters = [], cues = [], current = null, currentChapter = null;
+
+  function pad4(n) { return String(n).padStart(4, '0'); }
+
+  function fmt(sec) {
+    if (!isFinite(sec)) return '0:00';
+    var m = Math.floor(sec / 60), s2 = Math.floor(sec % 60);
+    return m + ':' + (s2 < 10 ? '0' : '') + s2;
+  }
+
+  function parseVTT(text) {
+    var out = [];
+    text.split(/\r?\n\r?\n/).forEach(function (block) {
+      var lines = block.split(/\r?\n/).filter(Boolean);
+      var timeLine = lines.find(function (l) { return l.indexOf('-->') > -1; });
+      if (!timeLine) return;
+      var body = lines.slice(lines.indexOf(timeLine) + 1).join(' ').trim();
+      if (!body) return;
+      var parts = timeLine.split('-->');
+      out.push({ start: toSeconds(parts[0]), end: toSeconds(parts[1]), text: body });
+    });
+    return out;
+  }
+
+  function toSeconds(stamp) {
+    var bits = stamp.trim().split(':').map(parseFloat);
+    if (bits.length === 3) return bits[0] * 3600 + bits[1] * 60 + bits[2];
+    if (bits.length === 2) return bits[0] * 60 + bits[1];
+    return bits[0] || 0;
+  }
+
+  async function playFilm(f, openFeedback) {
+    var base = R2 + '/MatM_' + pad4(f.e);
+    var sameEpisode = current && current.e === f.e;
+    current = f;
+    currentChapter = chapterParam(f);
+
+    document.getElementById('player-episode').textContent = 'Ep ' + f.e;
+    document.getElementById('player-films').textContent = title(f);
+    playerEl.classList.add('active');
+    document.body.classList.add('player-open');
+
+    if (!sameEpisode) {
+      chapters = []; cues = [];
+      captionEl.textContent = '';
+      audioEl.innerHTML = '';
+      [['audio/webm; codecs=opus', '.webm'], ['audio/mp4', '.m4a']].forEach(function (pair) {
+        var src = document.createElement('source');
+        src.src = base + pair[1];
+        src.type = pair[0];
+        audioEl.appendChild(src);
+      });
+      audioEl.load();
+
+      try {
+        var rc = await fetch(base + '.vtt');
+        if (rc.ok) cues = parseVTT(await rc.text());
+      } catch (e) { /* captions are optional */ }
+      try {
+        var rr = await fetch(base + '.chapters.vtt');
+        if (rr.ok) chapters = parseVTT(await rr.text());
+      } catch (e) { /* so are chapters */ }
+    }
+
+    seekToChapter(currentChapter, function () {
+      if (openFeedback) openFeedbackModal();
+      else audioEl.play().catch(function () {});
+    });
+
+    if (window.gtag) {
+      gtag('event', 'film_index_play', { episode_number: f.e, film_title: title(f) });
+    }
+  }
+
+  function seekToChapter(name, done) {
+    var target = chapters.find(function (c) {
+      return c.text.toLowerCase().trim() === String(name).toLowerCase().trim();
+    });
+    var to = target ? target.start : 0;
+
+    function trySeek(triesLeft) {
+      if (!to) return;
+      audioEl.currentTime = to;
+      if (Math.abs(audioEl.currentTime - to) < 1) return;   // landed
+      // Seeks are clamped to 0 while the target sits outside the seekable
+      // range — a slow connection, or a host not honouring range requests.
+      // Keep trying quietly as more audio arrives.
+      if (triesLeft > 0) setTimeout(function () { trySeek(triesLeft - 1); }, 400);
+    }
+
+    function go() {
+      trySeek(12);
+      // The listener's action never waits on the seek: play, or open the
+      // feedback form, straight away.
+      if (done) done();
+    }
+
+    if (audioEl.readyState >= 1) go();
+    else audioEl.addEventListener('loadedmetadata', go, { once: true });
+  }
+
+  function activeChapterTitle() {
+    if (!chapters.length) return currentChapter || (current ? title(current) : '—');
+    var cur = audioEl.currentTime;
+    var found = chapters.slice().reverse().find(function (c) { return cur >= c.start; });
+    return found ? found.text : (currentChapter || '—');
+  }
+
+  function openFeedbackModal() {
+    if (!current) return;
+    var ep = 'Ep ' + current.e;
+    var ch = activeChapterTitle();
+    var t  = fmt(audioEl.currentTime);
+    document.getElementById('fb-episode').value = ep;
+    document.getElementById('fb-chapter').value = ch;
+    document.getElementById('fb-time').value    = t;
+    document.getElementById('fb-subject').value = 'MatM Feedback: ' + ch;
+    document.getElementById('feedback-context').textContent = ep + '  ·  ' + ch + '  ·  ' + t;
+    document.getElementById('feedback-modal').classList.add('open');
+    document.getElementById('feedback-form').querySelector('[name="first_name"]').focus();
+  }
+
+  function closeFeedbackModal() {
+    var modal = document.getElementById('feedback-modal');
+    modal.classList.remove('open');
+    document.getElementById('feedback-form').reset();
+    var st = document.getElementById('feedback-status');
+    st.style.display = 'none';
+    st.textContent = '';
+    var submit = document.getElementById('feedback-submit');
+    submit.disabled = false;
+    submit.textContent = 'Send';
+  }
+
+  function wirePlayer() {
+    audioEl      = document.getElementById('player-audio');
+    playBtn      = document.getElementById('player-play');
+    progressFill = document.getElementById('player-progress-fill');
+    timeEl       = document.getElementById('player-time');
+    captionEl    = document.getElementById('player-caption');
+    playerEl     = document.getElementById('matm-player');
+
+    playBtn.addEventListener('click', function () {
+      if (audioEl.paused) audioEl.play().catch(function () {});
+      else audioEl.pause();
+    });
+    audioEl.addEventListener('play',  function () { playBtn.textContent = '\u23F8'; });
+    audioEl.addEventListener('pause', function () { playBtn.textContent = '\u25B6'; });
+
+    document.getElementById('player-back').addEventListener('click', function () {
+      audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
+    });
+
+    document.getElementById('player-close').addEventListener('click', function () {
+      audioEl.pause();
+      playerEl.classList.remove('active');
+      document.body.classList.remove('player-open');
+    });
+
+    document.getElementById('player-progress').addEventListener('click', function (e) {
+      var r = this.getBoundingClientRect();
+      if (isFinite(audioEl.duration)) {
+        audioEl.currentTime = ((e.clientX - r.left) / r.width) * audioEl.duration;
+      }
+    });
+
+    audioEl.addEventListener('timeupdate', function () {
+      var cur = audioEl.currentTime, dur = audioEl.duration || 0;
+      progressFill.style.width = dur ? (cur / dur * 100) + '%' : '0%';
+      timeEl.textContent = fmt(cur) + ' / ' + fmt(dur);
+      if (cues.length) {
+        var line = cues.slice().reverse().find(function (c) { return cur >= c.start && cur <= c.end; });
+        captionEl.textContent = line ? line.text : '';
+      }
+    });
+
+    document.getElementById('player-feedback').addEventListener('click', openFeedbackModal);
+    document.getElementById('feedback-cancel').addEventListener('click', closeFeedbackModal);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeFeedbackModal();
+    });
+
+    document.getElementById('feedback-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var submit = document.getElementById('feedback-submit');
+      var status = document.getElementById('feedback-status');
+      submit.disabled = true;
+      submit.textContent = 'Sending…';
+      try {
+        var payload = {};
+        new FormData(e.target).forEach(function (v, k) { payload[k] = v; });
+        var res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          status.textContent = 'Thank you — your feedback has been sent.';
+          status.style.color = 'var(--gold)';
+          status.style.display = 'block';
+          setTimeout(closeFeedbackModal, 2200);
+        } else { throw new Error('bad response'); }
+      } catch (err) {
+        status.textContent = 'Something went wrong. Please try again.';
+        status.style.color = '#ff6666';
+        status.style.display = 'block';
+        submit.disabled = false;
+        submit.textContent = 'Send';
+      }
+    });
+  }
+
+  
+  function title(f) { return f.n || f.t; }
+  function chapterParam(f) { return f.ch || f.t; }
+  wirePlayer();
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-ep]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    playFilm({ e: +a.dataset.ep, t: a.dataset.t, ch: a.dataset.ch }, a.dataset.feedback === '1');
+  });
+})();</script>
 </body>
 </html>
