@@ -64,6 +64,9 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .links a:hover{border-color:var(--gold);color:var(--gold-lt)}
 .links a.listen{border-color:rgba(201,168,76,.5);color:var(--gold)}
 .links a.out{border-color:transparent;color:#707070;padding:.35rem .4rem}
+.review .when a.play{color:var(--gold);text-decoration:none;margin-left:.6rem}
+body.player-open main{padding-bottom:12rem}
+@media (max-width:900px){.player-caption{padding:.5rem 1rem}.player-controls{gap:.7rem;padding:.6rem 1rem}.player-meta{display:none}}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;margin:1.1rem 0 0;font-size:.85rem}
 .facts dt{color:#7a7a7a;letter-spacing:.04em}.facts dd{margin:0;color:var(--grey)}
 .review{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
@@ -76,7 +79,234 @@ footer{padding:3rem 2rem;text-align:center;border-top:1px solid var(--border);fo
 footer a{color:#555}footer a:hover{color:var(--gold)}
 footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
 @media (max-width:760px){.sprocket{display:none}main{padding:5.5rem 1.4rem 2rem}.film{grid-template-columns:1fr}.film img,.film .poster-missing{max-width:240px}.nav-links{gap:1rem}}
-</style>
+/* ── Audio Player ─────────────────────────────────── */
+    #matm-player {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(12, 12, 12, 0.98);
+      border-top: 1px solid var(--gold);
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    #matm-player.active { transform: translateY(0); }
+
+    .player-caption {
+      padding: 0.5rem 4rem;
+      font-size: 1.05rem;
+      color: var(--cream);
+      font-style: normal;
+      min-height: 2.2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: var(--dark);
+      line-height: 1.5;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 0.75rem 2rem;
+    }
+
+    .player-meta {
+      min-width: 140px;
+    }
+
+    .player-episode {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    .player-films {
+      font-size: 0.75rem;
+      color: var(--grey);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+
+    .player-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 0.95rem;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .player-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    #player-play {
+      border-color: var(--gold);
+      color: var(--gold);
+      width: 2.6rem;
+      height: 2.6rem;
+      font-size: 1.1rem;
+    }
+
+    .player-progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .player-progress {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .player-progress-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      width: 0%;
+      pointer-events: none;
+      transition: width 0.25s linear;
+    }
+
+    .player-time {
+      font-size: 0.68rem;
+      color: var(--grey);
+      letter-spacing: 0.06em;
+    }
+
+    .player-close {
+      background: none;
+      border: none;
+      color: var(--grey);
+      cursor: pointer;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.5rem;
+      transition: color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .player-close:hover { color: var(--gold); }
+
+    /* ── Feedback Button ──────────────────────────────── */
+    #player-feedback {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    /* ── Feedback Modal ───────────────────────────────── */
+    #feedback-modal {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      width: min(380px, 90vw);
+      z-index: 300;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.6);
+    }
+    #feedback-modal.open { display: block; }
+    .feedback-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1rem;
+      margin: 0 0 0.2rem;
+    }
+    .feedback-context {
+      font-size: 0.7rem;
+      color: var(--grey);
+      margin: 0 0 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .feedback-field {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      border-radius: 4px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.65rem;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    .feedback-field:focus { outline: none; border-color: var(--gold); }
+    .feedback-field::placeholder { color: var(--grey); opacity: 1; }
+    textarea.feedback-field { resize: vertical; min-height: 80px; }
+    .feedback-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: flex-end;
+      margin-top: 0.25rem;
+    }
+    .feedback-submit {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .feedback-submit:hover { opacity: 0.85; }
+    .feedback-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .feedback-cancel {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--grey);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .feedback-cancel:hover { border-color: var(--gold); color: var(--gold); }
+    .feedback-status {
+      font-size: 0.78rem;
+      margin-top: 0.6rem;
+      text-align: center;
+      display: none;
+    }
+
+    #player-prev-chapter,
+    #player-next-chapter {
+      font-size: 0.68rem;
+      width: auto;
+      padding: 0 0.75rem;
+      border-radius: 2rem;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      display: none;
+    }
+
+    </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Review", "itemReviewed": {"@type": "Movie", "name": "Prime Minister", "dateCreated": "2025", "director": {"@type": "Person", "name": "Michelle Walshe"}, "actor": [{"@type": "Person", "name": "Jacinda Ardern"}], "image": "https://image.tmdb.org/t/p/w500/uJvaZaq4OxoNVjqoyjLd19qP7PG.jpg", "sameAs": ["https://www.imdb.com/title/tt34965625/", "https://www.wikidata.org/wiki/Q131978272"], "genre": ["Documentary"], "countryOfOrigin": [{"@type": "Country", "name": "United States"}]}, "author": {"@type": "Person", "name": "Madeleine Swain"}, "publisher": {"@type": "Organization", "name": "Madeleine at the Movies", "url": "https://matm.com.au/"}, "url": "https://matm.com.au/film/prime-minister-2025/", "name": "Prime Minister review — MatM, Madeleine at the Movies (episode 696)", "keywords": "Prime Minister review, Prime Minister, MatM, Madeleine at the Movies, Madeleine Swain, film review, Golden Days Radio, Michelle Walshe", "datePublished": "2025-11-09", "reviewBody": "Prime Minister is a new documentary covering the life and time in that eponymous office of former New Zealand leader, Jacinder Adern. And it's been promoted as a revealing what's an all footage never seen before sort of affair. And it is that to a degree. Written and directed by Lindsay Ertz, and Michelle Walsh, it covers an extended period from 2017 to today, beginning when Ardern was unexpectedly thrust into the top job in New Zealand politics, following the sudden resignation of Bill English, paving their way for Ardern as his deputy, to go into a general election a few weeks later and turn an expected drubbing into a narrow win. Created as part of a politician's diary project. The documentary features plenty of intimate footage shot by Arderne's partner and now husband Clark Gayford. It covers many of the significant moments of Arderne's tenure, giving birth to daughter Niamh, and becoming only the 2nd female leader after Benazir Butto, to have a baby while leading a country. And then some other notable milestones, the horrific massacres of Muslim worshippers in Christchurch in 2019, and the sweeping gun restriction laws introduced soon after. The Wakari volcano eruption later that same year. And then the biggest challenge of her career, the COVID 19 pandemic. All of this is explored with plenty of scenes of her private responses to the events. We see I'd done at work, at home, emotional, breastfeeding, playing with her daughter, and so on. And it's all fascinating stuff. And I done his great talent, articulate, intuitive, and always engaging. But in the end, it's perhaps not quite as revealing as the filmmaker set out to be. First, this is because what we see writ large, are Adern's progressive politics, which were always apparent, and indeed the reason for her popularity in the 1st place. And I'm happy to admit it's a political stance that largely aligns with my own. She was a leader who talked often about the importance of kindness, compassion, and empathy, and these characteristics are emphasised in the documentary continually. She was also a leader unafraid to show those emotions personally, to be seen to cry on occasion. So to see her behaving in such a fashion in the film isn't exactly groundbreaking. Although, like looking at before and after pictures of Barrack Obama's presidency and how a young and fresh faced leader was so clearly aged by their time in office, the changes in Arderne's face from the beginning of her prime ministership to the end are marked. And having the weight of leadership on your shoulders genuinely must be almost unbearable at times, and there's an interesting contrast to see her now with that weight lifted and her face easing again into a relaxed, youthful state. I mean, she is still only 45. And also, although I wouldn't use the word hagiography in this instance, and despite my admiration for both Adern and her policies, it's hard not to see the film a fairly one-sided documentary. Even during her darkest times, when the New Zealand parliament, the beehive was besieged by anti-vaxxers, and those fiercely resistant to the strict lockdowns imposed during COVID, and Arderne's popularity dropped significantly leading to her 2023 resignation. The footage is carefully curated. So that it's juxtaposed with voiceovers from apparently ordinary New Zealanders siding with Arderne and opposing the protesters. There is little mention of her struggles to successfully address some of her stated major goals, including climate change, child poverty, and of course, that seemingly ubiquitous issue globally, the cost of living crisis. And these were arguably just as much the cause of the rise in the number for detractors as her Daniel Andrews like COVID response. As I said, I'm on the same page as I'd done, and I still find much to admire about her, her policies and her goals in life. But Prime Minister is so gentle on her that I doubt it will convince people on either side of politics to change their mind about her in any way. Though hopefully it will at least give any viewer who has never taken on an important leadership role, more of an idea of just how on the money Shakespeare was in Henry IV when he wrote, Heavy is the head that wears the crown. Prime Minister is rated PG, runs for 103 minutes, and is screening selected cinemas now. And last week, I also caught a couple of screenings in the British Film Festival, which kicked off on Wednesday at Palace Cinemas throughout Australia."}</script>
 </head>
 <body>
@@ -100,16 +330,299 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
           <p class="meta">Ep 696 · 9 November 2025</p>
           <p class="credit"><b>dir.</b> <a href="/films?person=1656537" title="More films with Michelle Walshe">Michelle Walshe</a></p><p class="credit"><a href="/films?person=3460709" title="More films with Jacinda Ardern">Jacinda Ardern</a></p><p class="genres"><a href="/films?genre=99" title="More Documentary films">Documentary</a></p>
           <dl class="facts"><dt>Country</dt><dd>United States</dd></dl>
-          <div class="links"><a class="listen" href="/?ep=696&amp;chapter=Prime%20Minister">Listen</a><a href="/?ep=696&amp;chapter=Prime%20Minister&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt34965625/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Prime%20Minister" target="_blank" rel="noopener">RT</a></div>
+          <div class="links"><a class="listen" href="/?ep=696&amp;chapter=Prime%20Minister" data-ep="696" data-ch="Prime Minister" data-t="Prime Minister">Listen</a><a href="/?ep=696&amp;chapter=Prime%20Minister&amp;feedback=1" data-ep="696" data-ch="Prime Minister" data-t="Prime Minister" data-feedback="1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt34965625/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Prime%20Minister" target="_blank" rel="noopener">RT</a></div>
         </div>
       </div>
       <section class="review"><h2>Madeleine&rsquo;s review</h2><p class="when">Episode 696 &middot; 9 November 2025 &middot; Golden Days Radio 95.7FM</p><p class="t">Prime Minister is a new documentary covering the life and time in that eponymous office of former New Zealand leader, Jacinder Adern. And it&#x27;s been promoted as a revealing what&#x27;s an all footage never seen before sort of affair. And it is that to a degree.</p><p class="t">Written and directed by Lindsay Ertz, and Michelle Walsh, it covers an extended period from 2017 to today, beginning when Ardern was unexpectedly thrust into the top job in New Zealand politics, following the sudden resignation of Bill English, paving their way for Ardern as his deputy, to go into a general election a few weeks later and turn an expected drubbing into a narrow win. Created as part of a politician&#x27;s diary project. The documentary features plenty of intimate footage shot by Arderne&#x27;s partner and now husband Clark Gayford.</p><p class="t">It covers many of the significant moments of Arderne&#x27;s tenure, giving birth to daughter Niamh, and becoming only the 2nd female leader after Benazir Butto, to have a baby while leading a country. And then some other notable milestones, the horrific massacres of Muslim worshippers in Christchurch in 2019, and the sweeping gun restriction laws introduced soon after. The Wakari volcano eruption later that same year.</p><p class="t">And then the biggest challenge of her career, the COVID 19 pandemic. All of this is explored with plenty of scenes of her private responses to the events. We see I&#x27;d done at work, at home, emotional, breastfeeding, playing with her daughter, and so on.</p><p class="t">And it&#x27;s all fascinating stuff. And I done his great talent, articulate, intuitive, and always engaging. But in the end, it&#x27;s perhaps not quite as revealing as the filmmaker set out to be.</p><p class="t">First, this is because what we see writ large, are Adern&#x27;s progressive politics, which were always apparent, and indeed the reason for her popularity in the 1st place. And I&#x27;m happy to admit it&#x27;s a political stance that largely aligns with my own. She was a leader who talked often about the importance of kindness, compassion, and empathy, and these characteristics are emphasised in the documentary continually.</p><p class="t">She was also a leader unafraid to show those emotions personally, to be seen to cry on occasion. So to see her behaving in such a fashion in the film isn&#x27;t exactly groundbreaking. Although, like looking at before and after pictures of Barrack Obama&#x27;s presidency and how a young and fresh faced leader was so clearly aged by their time in office, the changes in Arderne&#x27;s face from the beginning of her prime ministership to the end are marked.</p><p class="t">And having the weight of leadership on your shoulders genuinely must be almost unbearable at times, and there&#x27;s an interesting contrast to see her now with that weight lifted and her face easing again into a relaxed, youthful state. I mean, she is still only 45. And also, although I wouldn&#x27;t use the word hagiography in this instance, and despite my admiration for both Adern and her policies, it&#x27;s hard not to see the film a fairly one-sided documentary.</p><p class="t">Even during her darkest times, when the New Zealand parliament, the beehive was besieged by anti-vaxxers, and those fiercely resistant to the strict lockdowns imposed during COVID, and Arderne&#x27;s popularity dropped significantly leading to her 2023 resignation. The footage is carefully curated. So that it&#x27;s juxtaposed with voiceovers from apparently ordinary New Zealanders siding with Arderne and opposing the protesters.</p><p class="t">There is little mention of her struggles to successfully address some of her stated major goals, including climate change, child poverty, and of course, that seemingly ubiquitous issue globally, the cost of living crisis. And these were arguably just as much the cause of the rise in the number for detractors as her Daniel Andrews like COVID response. As I said, I&#x27;m on the same page as I&#x27;d done, and I still find much to admire about her, her policies and her goals in life.</p><p class="t">But Prime Minister is so gentle on her that I doubt it will convince people on either side of politics to change their mind about her in any way. Though hopefully it will at least give any viewer who has never taken on an important leadership role, more of an idea of just how on the money Shakespeare was in Henry IV when he wrote, Heavy is the head that wears the crown. Prime Minister is rated PG, runs for 103 minutes, and is screening selected cinemas now.</p><p class="t">And last week, I also caught a couple of screenings in the British Film Festival, which kicked off on Wednesday at Palace Cinemas throughout Australia.</p></section>
       <p class="note">Transcribed automatically from the broadcast, so the odd word may be misheard.</p>
     </article>
   </main>
+<!-- Feedback Modal -->
+  <div id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+    <p class="feedback-title" id="feedback-title">Leave Feedback</p>
+    <p class="feedback-context" id="feedback-context"></p>
+    <form id="feedback-form" novalidate>
+      <!-- Web3Forms: replace access_key value with key from web3forms.com (registered to blair@prahran.press) -->
+      <input type="hidden" name="access_key"  value="8c3825db-dbdc-43c2-968e-9c34c3206bd2">
+      <input type="hidden" name="from_name"   value="MATM Listener Feedback">
+      <input type="hidden" name="subject"     id="fb-subject">
+      <input type="hidden" name="episode"     id="fb-episode">
+      <input type="hidden" name="film_review" id="fb-chapter">
+      <input type="hidden" name="time_marker" id="fb-time">
+      <!-- Honeypot — leave empty; bots fill it and submissions are rejected -->
+      <input type="checkbox" name="botcheck" style="display:none">
+      <input  class="feedback-field" type="text"  name="first_name" placeholder="First name"    required>
+      <input  class="feedback-field" type="email" name="email"      placeholder="Email address" required>
+      <textarea class="feedback-field"            name="feedback"   placeholder="Your feedback…" required></textarea>
+      <div class="feedback-actions">
+        <button type="button" class="feedback-cancel" id="feedback-cancel">Cancel</button>
+        <button type="submit" class="feedback-submit" id="feedback-submit">Send</button>
+      </div>
+      <p class="feedback-status" id="feedback-status"></p>
+    </form>
+  </div>
+
+  <!-- Audio Player -->
+  <div id="matm-player">
+    <div class="player-caption" id="player-caption"></div>
+    <div class="player-controls">
+      <div class="player-meta">
+        <p class="player-episode" id="player-episode"></p>
+        <p class="player-films" id="player-films"></p>
+      </div>
+      <button class="player-btn" id="player-feedback" title="Leave feedback">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </button>
+      <button class="player-btn" id="player-back" title="Back 10 seconds">&#8634;</button>
+      <button class="player-btn" id="player-play" title="Play / Pause">&#9654;</button>
+      <div class="player-progress-wrap">
+        <div class="player-progress" id="player-progress">
+          <div class="player-progress-fill" id="player-progress-fill"></div>
+        </div>
+        <span class="player-time" id="player-time">0:00 / 0:00</span>
+      </div>
+      <audio id="player-audio"></audio>
+      <button class="player-close" id="player-close">&#10005; Close</button>
+    </div>
+  </div>
+
+  
   <footer>
     <p><a href="/copyright">&copy; 2026</a> Madeleine at the Movies &nbsp;&middot;&nbsp; <a href="/">matm.com.au</a> &nbsp;&middot;&nbsp; Golden Days Radio &nbsp;&middot;&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/privacy#cookies" data-cookie-settings>Cookie settings</a></p>
     <p class="tmdb">Film details and posters from TMDB; additional details from Wikidata (CC0). This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </footer>
+  <script>(function () {
+  'use strict';
+// ---------------------------------------------------------------- player
+  // A compact version of the player on the home page, so that listening and
+  // leaving feedback never navigate away from a filtered view. Same audio,
+  // same chapter VTTs, same feedback form and Web3Forms key.
+  var R2 = 'https://pub-fca72aca0d2a44489ca717888abac149.r2.dev';
+  var audioEl, playBtn, progressFill, timeEl, captionEl, playerEl;
+  var chapters = [], cues = [], current = null, currentChapter = null;
+
+  function pad4(n) { return String(n).padStart(4, '0'); }
+
+  function fmt(sec) {
+    if (!isFinite(sec)) return '0:00';
+    var m = Math.floor(sec / 60), s2 = Math.floor(sec % 60);
+    return m + ':' + (s2 < 10 ? '0' : '') + s2;
+  }
+
+  function parseVTT(text) {
+    var out = [];
+    text.split(/\r?\n\r?\n/).forEach(function (block) {
+      var lines = block.split(/\r?\n/).filter(Boolean);
+      var timeLine = lines.find(function (l) { return l.indexOf('-->') > -1; });
+      if (!timeLine) return;
+      var body = lines.slice(lines.indexOf(timeLine) + 1).join(' ').trim();
+      if (!body) return;
+      var parts = timeLine.split('-->');
+      out.push({ start: toSeconds(parts[0]), end: toSeconds(parts[1]), text: body });
+    });
+    return out;
+  }
+
+  function toSeconds(stamp) {
+    var bits = stamp.trim().split(':').map(parseFloat);
+    if (bits.length === 3) return bits[0] * 3600 + bits[1] * 60 + bits[2];
+    if (bits.length === 2) return bits[0] * 60 + bits[1];
+    return bits[0] || 0;
+  }
+
+  async function playFilm(f, openFeedback) {
+    var base = R2 + '/MatM_' + pad4(f.e);
+    var sameEpisode = current && current.e === f.e;
+    current = f;
+    currentChapter = chapterParam(f);
+
+    document.getElementById('player-episode').textContent = 'Ep ' + f.e;
+    document.getElementById('player-films').textContent = title(f);
+    playerEl.classList.add('active');
+    document.body.classList.add('player-open');
+
+    if (!sameEpisode) {
+      chapters = []; cues = [];
+      captionEl.textContent = '';
+      audioEl.innerHTML = '';
+      [['audio/webm; codecs=opus', '.webm'], ['audio/mp4', '.m4a']].forEach(function (pair) {
+        var src = document.createElement('source');
+        src.src = base + pair[1];
+        src.type = pair[0];
+        audioEl.appendChild(src);
+      });
+      audioEl.load();
+
+      try {
+        var rc = await fetch(base + '.vtt');
+        if (rc.ok) cues = parseVTT(await rc.text());
+      } catch (e) { /* captions are optional */ }
+      try {
+        var rr = await fetch(base + '.chapters.vtt');
+        if (rr.ok) chapters = parseVTT(await rr.text());
+      } catch (e) { /* so are chapters */ }
+    }
+
+    seekToChapter(currentChapter, function () {
+      if (openFeedback) openFeedbackModal();
+      else audioEl.play().catch(function () {});
+    });
+
+    if (window.gtag) {
+      gtag('event', 'film_index_play', { episode_number: f.e, film_title: title(f) });
+    }
+  }
+
+  function seekToChapter(name, done) {
+    var target = chapters.find(function (c) {
+      return c.text.toLowerCase().trim() === String(name).toLowerCase().trim();
+    });
+    var to = target ? target.start : 0;
+
+    function trySeek(triesLeft) {
+      if (!to) return;
+      audioEl.currentTime = to;
+      if (Math.abs(audioEl.currentTime - to) < 1) return;   // landed
+      // Seeks are clamped to 0 while the target sits outside the seekable
+      // range — a slow connection, or a host not honouring range requests.
+      // Keep trying quietly as more audio arrives.
+      if (triesLeft > 0) setTimeout(function () { trySeek(triesLeft - 1); }, 400);
+    }
+
+    function go() {
+      trySeek(12);
+      // The listener's action never waits on the seek: play, or open the
+      // feedback form, straight away.
+      if (done) done();
+    }
+
+    if (audioEl.readyState >= 1) go();
+    else audioEl.addEventListener('loadedmetadata', go, { once: true });
+  }
+
+  function activeChapterTitle() {
+    if (!chapters.length) return currentChapter || (current ? title(current) : '—');
+    var cur = audioEl.currentTime;
+    var found = chapters.slice().reverse().find(function (c) { return cur >= c.start; });
+    return found ? found.text : (currentChapter || '—');
+  }
+
+  function openFeedbackModal() {
+    if (!current) return;
+    var ep = 'Ep ' + current.e;
+    var ch = activeChapterTitle();
+    var t  = fmt(audioEl.currentTime);
+    document.getElementById('fb-episode').value = ep;
+    document.getElementById('fb-chapter').value = ch;
+    document.getElementById('fb-time').value    = t;
+    document.getElementById('fb-subject').value = 'MatM Feedback: ' + ch;
+    document.getElementById('feedback-context').textContent = ep + '  ·  ' + ch + '  ·  ' + t;
+    document.getElementById('feedback-modal').classList.add('open');
+    document.getElementById('feedback-form').querySelector('[name="first_name"]').focus();
+  }
+
+  function closeFeedbackModal() {
+    var modal = document.getElementById('feedback-modal');
+    modal.classList.remove('open');
+    document.getElementById('feedback-form').reset();
+    var st = document.getElementById('feedback-status');
+    st.style.display = 'none';
+    st.textContent = '';
+    var submit = document.getElementById('feedback-submit');
+    submit.disabled = false;
+    submit.textContent = 'Send';
+  }
+
+  function wirePlayer() {
+    audioEl      = document.getElementById('player-audio');
+    playBtn      = document.getElementById('player-play');
+    progressFill = document.getElementById('player-progress-fill');
+    timeEl       = document.getElementById('player-time');
+    captionEl    = document.getElementById('player-caption');
+    playerEl     = document.getElementById('matm-player');
+
+    playBtn.addEventListener('click', function () {
+      if (audioEl.paused) audioEl.play().catch(function () {});
+      else audioEl.pause();
+    });
+    audioEl.addEventListener('play',  function () { playBtn.textContent = '\u23F8'; });
+    audioEl.addEventListener('pause', function () { playBtn.textContent = '\u25B6'; });
+
+    document.getElementById('player-back').addEventListener('click', function () {
+      audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
+    });
+
+    document.getElementById('player-close').addEventListener('click', function () {
+      audioEl.pause();
+      playerEl.classList.remove('active');
+      document.body.classList.remove('player-open');
+    });
+
+    document.getElementById('player-progress').addEventListener('click', function (e) {
+      var r = this.getBoundingClientRect();
+      if (isFinite(audioEl.duration)) {
+        audioEl.currentTime = ((e.clientX - r.left) / r.width) * audioEl.duration;
+      }
+    });
+
+    audioEl.addEventListener('timeupdate', function () {
+      var cur = audioEl.currentTime, dur = audioEl.duration || 0;
+      progressFill.style.width = dur ? (cur / dur * 100) + '%' : '0%';
+      timeEl.textContent = fmt(cur) + ' / ' + fmt(dur);
+      if (cues.length) {
+        var line = cues.slice().reverse().find(function (c) { return cur >= c.start && cur <= c.end; });
+        captionEl.textContent = line ? line.text : '';
+      }
+    });
+
+    document.getElementById('player-feedback').addEventListener('click', openFeedbackModal);
+    document.getElementById('feedback-cancel').addEventListener('click', closeFeedbackModal);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeFeedbackModal();
+    });
+
+    document.getElementById('feedback-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var submit = document.getElementById('feedback-submit');
+      var status = document.getElementById('feedback-status');
+      submit.disabled = true;
+      submit.textContent = 'Sending…';
+      try {
+        var payload = {};
+        new FormData(e.target).forEach(function (v, k) { payload[k] = v; });
+        var res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          status.textContent = 'Thank you — your feedback has been sent.';
+          status.style.color = 'var(--gold)';
+          status.style.display = 'block';
+          setTimeout(closeFeedbackModal, 2200);
+        } else { throw new Error('bad response'); }
+      } catch (err) {
+        status.textContent = 'Something went wrong. Please try again.';
+        status.style.color = '#ff6666';
+        status.style.display = 'block';
+        submit.disabled = false;
+        submit.textContent = 'Send';
+      }
+    });
+  }
+
+  
+  function title(f) { return f.n || f.t; }
+  function chapterParam(f) { return f.ch || f.t; }
+  wirePlayer();
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-ep]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    playFilm({ e: +a.dataset.ep, t: a.dataset.t, ch: a.dataset.ch }, a.dataset.feedback === '1');
+  });
+})();</script>
 </body>
 </html>

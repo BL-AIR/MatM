@@ -64,6 +64,9 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .links a:hover{border-color:var(--gold);color:var(--gold-lt)}
 .links a.listen{border-color:rgba(201,168,76,.5);color:var(--gold)}
 .links a.out{border-color:transparent;color:#707070;padding:.35rem .4rem}
+.review .when a.play{color:var(--gold);text-decoration:none;margin-left:.6rem}
+body.player-open main{padding-bottom:12rem}
+@media (max-width:900px){.player-caption{padding:.5rem 1rem}.player-controls{gap:.7rem;padding:.6rem 1rem}.player-meta{display:none}}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;margin:1.1rem 0 0;font-size:.85rem}
 .facts dt{color:#7a7a7a;letter-spacing:.04em}.facts dd{margin:0;color:var(--grey)}
 .review{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
@@ -76,7 +79,234 @@ footer{padding:3rem 2rem;text-align:center;border-top:1px solid var(--border);fo
 footer a{color:#555}footer a:hover{color:var(--gold)}
 footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
 @media (max-width:760px){.sprocket{display:none}main{padding:5.5rem 1.4rem 2rem}.film{grid-template-columns:1fr}.film img,.film .poster-missing{max-width:240px}.nav-links{gap:1rem}}
-</style>
+/* ── Audio Player ─────────────────────────────────── */
+    #matm-player {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(12, 12, 12, 0.98);
+      border-top: 1px solid var(--gold);
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    #matm-player.active { transform: translateY(0); }
+
+    .player-caption {
+      padding: 0.5rem 4rem;
+      font-size: 1.05rem;
+      color: var(--cream);
+      font-style: normal;
+      min-height: 2.2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: var(--dark);
+      line-height: 1.5;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 0.75rem 2rem;
+    }
+
+    .player-meta {
+      min-width: 140px;
+    }
+
+    .player-episode {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    .player-films {
+      font-size: 0.75rem;
+      color: var(--grey);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+
+    .player-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 0.95rem;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .player-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    #player-play {
+      border-color: var(--gold);
+      color: var(--gold);
+      width: 2.6rem;
+      height: 2.6rem;
+      font-size: 1.1rem;
+    }
+
+    .player-progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .player-progress {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .player-progress-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      width: 0%;
+      pointer-events: none;
+      transition: width 0.25s linear;
+    }
+
+    .player-time {
+      font-size: 0.68rem;
+      color: var(--grey);
+      letter-spacing: 0.06em;
+    }
+
+    .player-close {
+      background: none;
+      border: none;
+      color: var(--grey);
+      cursor: pointer;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.5rem;
+      transition: color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .player-close:hover { color: var(--gold); }
+
+    /* ── Feedback Button ──────────────────────────────── */
+    #player-feedback {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    /* ── Feedback Modal ───────────────────────────────── */
+    #feedback-modal {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      width: min(380px, 90vw);
+      z-index: 300;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.6);
+    }
+    #feedback-modal.open { display: block; }
+    .feedback-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1rem;
+      margin: 0 0 0.2rem;
+    }
+    .feedback-context {
+      font-size: 0.7rem;
+      color: var(--grey);
+      margin: 0 0 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .feedback-field {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      border-radius: 4px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.65rem;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    .feedback-field:focus { outline: none; border-color: var(--gold); }
+    .feedback-field::placeholder { color: var(--grey); opacity: 1; }
+    textarea.feedback-field { resize: vertical; min-height: 80px; }
+    .feedback-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: flex-end;
+      margin-top: 0.25rem;
+    }
+    .feedback-submit {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .feedback-submit:hover { opacity: 0.85; }
+    .feedback-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .feedback-cancel {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--grey);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .feedback-cancel:hover { border-color: var(--gold); color: var(--gold); }
+    .feedback-status {
+      font-size: 0.78rem;
+      margin-top: 0.6rem;
+      text-align: center;
+      display: none;
+    }
+
+    #player-prev-chapter,
+    #player-next-chapter {
+      font-size: 0.68rem;
+      width: auto;
+      padding: 0 0.75rem;
+      border-radius: 2rem;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      display: none;
+    }
+
+    </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Review", "itemReviewed": {"@type": "Movie", "name": "Heart of the Beast", "dateCreated": "2026", "director": {"@type": "Person", "name": "David Ayer"}, "actor": [{"@type": "Person", "name": "Brad Pitt"}, {"@type": "Person", "name": "J.K. Simmons"}, {"@type": "Person", "name": "Anna Lambe"}], "image": "https://image.tmdb.org/t/p/w500/6sYemVUn79UPKz1ZsSG6kPU4RVy.jpg", "sameAs": ["https://www.imdb.com/title/tt7526136/", "https://www.wikidata.org/wiki/Q131900904"], "genre": ["Adventure", "Thriller"], "countryOfOrigin": [{"@type": "Country", "name": "United States"}], "inLanguage": "English", "productionCompany": [{"@type": "Organization", "name": "Temple Hill Entertainment"}, {"@type": "Organization", "name": "Plan B Entertainment"}]}, "author": {"@type": "Person", "name": "Madeleine Swain"}, "publisher": {"@type": "Organization", "name": "Madeleine at the Movies", "url": "https://matm.com.au/"}, "url": "https://matm.com.au/film/heart-of-the-beast-2026/", "name": "Heart of the Beast review — MatM, Madeleine at the Movies (episode 742)", "keywords": "Heart of the Beast review, Heart of the Beast, MatM, Madeleine at the Movies, Madeleine Swain, film review, Golden Days Radio, David Ayer", "datePublished": "2026-09-27", "reviewBody": "If you've seen the trailer, there aren't going to be too many surprises in Heart of the Beast, a Brad Pitt film in which she stars with a dog. Well, in reality, at least four dogs playing the same part, of course. The actor and producer plays an army veteran and loner caught in the wilderness and trying to get back to civilisation. Written by Cameron Alexander, best known to date for music videos, but this is his first completed theatrical feature, Heart of the Beast was directed by David Ayer, who has previously directed action films, including at least a couple of Jason Statham headliners. But it won't surprise anyone that Pitt is also a producer on the film, because it really is a vehicle for him, as he gets to show off every emotion and undergo every physical torment imaginable, as he struggles to survive against wild weather, raging torrents, extremely inhospitable terrain, and eventually hungry wolves looking for a snack. And this is all after the heart attack that caused him to crash his tiny plane in a lake in the first place. The film is crafted as a tribute to army service dogs. Pitt plays ex-soldier, special forces officer James Belmont, and German shepherd Odin was his companion combat canine in the Middle East, losing a leg and his teeth in action. At the beginning of the film, Belmont and Odin travel by plane deep into the Alaskan wilderness for a spot of fishing and seclusion. They do meet one fellow traveller, Watkins, played by the always memorable JK Simmons. And the way the screenplay subverts our expectations of this encounter is perhaps the only moment of human dramatic tension in the film. After this, and following Belmont's medical episode, the film becomes one long, torturous journey with a will-they-or-won't-they-survive arc. It's inviting to see this as Pitt's answer to Leonardo DiCaprio's efforts in The Revenant. There are similar physical demands, and it's even more of a one-man show than that film. I wouldn't be so cynical as to suggest that Pitt is also hoping to pick up another Oscar, a Best Actor Academy Award to go with his Best Supporting one that he got for Once Upon a Time in Hollywood. I think that this is an unlikely scenario, though. He's good, but this film is all about the dog, and to be honest, that's probably what he was really hoping for anyway. The credits talk about service dogs, what they've done, how extraordinary they are, and how they deserve so much respect. And interestingly, I saw several social media posts about the film before it opened, and all anyone could ask about was whether the dog survives or not. Not a single post seemed to care about Brad Pitt's fate. I think after childhood scarred by films like Old Yeller or later I Am Legend and famously Marley and Me, it seems people are traumatized by films in which the dog dies. And I think Heart of the Beast is well aware of this because the whole thing is a flashback, so it's no spoiler when I tell you that it starts with the dog sitting in the middle of the road and being found by a young woman in a truck, so all those worried about Odin's fate can breathe more easily for the rest of the film. But if you want to know about the fate of the handler, well, you'll just have to watch Heart of the Beast, which is rated M, runs for 100 minutes, and is screening in general release now. For a much more interior watch, there's the latest"}</script>
 </head>
 <body>
@@ -100,16 +330,299 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
           <p class="meta">Ep 742 · 27 September 2026</p>
           <p class="credit"><b>dir.</b> <a href="/films?person=19769" title="More films with David Ayer">David Ayer</a></p><p class="credit"><a href="/films?person=287" title="More films with Brad Pitt">Brad Pitt</a>, <a href="/films?person=18999" title="More films with J.K. Simmons">J.K. Simmons</a>, <a href="/films?person=2307481" title="More films with Anna Lambe">Anna Lambe</a></p><p class="genres"><a href="/films?genre=12" title="More Adventure films">Adventure</a> · <a href="/films?genre=53" title="More Thriller films">Thriller</a></p>
           <dl class="facts"><dt>Country</dt><dd>United States</dd><dt>Language</dt><dd>English</dd><dt>Cinematography</dt><dd>Mauro Fiore</dd><dt>Production</dt><dd>Temple Hill Entertainment, Plan B Entertainment</dd></dl>
-          <div class="links"><a class="listen" href="/?ep=742&amp;chapter=Heart%20of%20the%20Beast">Listen</a><a href="/?ep=742&amp;chapter=Heart%20of%20the%20Beast&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt7526136/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Heart%20of%20the%20Beast" target="_blank" rel="noopener">RT</a></div>
+          <div class="links"><a class="listen" href="/?ep=742&amp;chapter=Heart%20of%20the%20Beast" data-ep="742" data-ch="Heart of the Beast" data-t="Heart of the Beast">Listen</a><a href="/?ep=742&amp;chapter=Heart%20of%20the%20Beast&amp;feedback=1" data-ep="742" data-ch="Heart of the Beast" data-t="Heart of the Beast" data-feedback="1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt7526136/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Heart%20of%20the%20Beast" target="_blank" rel="noopener">RT</a></div>
         </div>
       </div>
       <section class="review"><h2>Madeleine&rsquo;s review</h2><p class="when">Episode 742 &middot; 27 September 2026 &middot; Golden Days Radio 95.7FM</p><p class="t">If you&#x27;ve seen the trailer, there aren&#x27;t going to be too many surprises in Heart of the Beast, a Brad Pitt film in which she stars with a dog. Well, in reality, at least four dogs playing the same part, of course. The actor and producer plays an army veteran and loner caught in the wilderness and trying to get back to civilisation.</p><p class="t">Written by Cameron Alexander, best known to date for music videos, but this is his first completed theatrical feature, Heart of the Beast was directed by David Ayer, who has previously directed action films, including at least a couple of Jason Statham headliners. But it won&#x27;t surprise anyone that Pitt is also a producer on the film, because it really is a vehicle for him, as he gets to show off every emotion and undergo every physical torment imaginable, as he struggles to survive against wild weather, raging torrents, extremely inhospitable terrain, and eventually hungry wolves looking for a snack. And this is all after the heart attack that caused him to crash his tiny plane in a lake in the first place.</p><p class="t">The film is crafted as a tribute to army service dogs. Pitt plays ex-soldier, special forces officer James Belmont, and German shepherd Odin was his companion combat canine in the Middle East, losing a leg and his teeth in action. At the beginning of the film, Belmont and Odin travel by plane deep into the Alaskan wilderness for a spot of fishing and seclusion.</p><p class="t">They do meet one fellow traveller, Watkins, played by the always memorable JK Simmons. And the way the screenplay subverts our expectations of this encounter is perhaps the only moment of human dramatic tension in the film. After this, and following Belmont&#x27;s medical episode, the film becomes one long, torturous journey with a will-they-or-won&#x27;t-they-survive arc.</p><p class="t">It&#x27;s inviting to see this as Pitt&#x27;s answer to Leonardo DiCaprio&#x27;s efforts in The Revenant. There are similar physical demands, and it&#x27;s even more of a one-man show than that film. I wouldn&#x27;t be so cynical as to suggest that Pitt is also hoping to pick up another Oscar, a Best Actor Academy Award to go with his Best Supporting one that he got for Once Upon a Time in Hollywood.</p><p class="t">I think that this is an unlikely scenario, though. He&#x27;s good, but this film is all about the dog, and to be honest, that&#x27;s probably what he was really hoping for anyway. The credits talk about service dogs, what they&#x27;ve done, how extraordinary they are, and how they deserve so much respect.</p><p class="t">And interestingly, I saw several social media posts about the film before it opened, and all anyone could ask about was whether the dog survives or not. Not a single post seemed to care about Brad Pitt&#x27;s fate. I think after childhood scarred by films like Old Yeller or later I Am Legend and famously Marley and Me, it seems people are traumatized by films in which the dog dies.</p><p class="t">And I think Heart of the Beast is well aware of this because the whole thing is a flashback, so it&#x27;s no spoiler when I tell you that it starts with the dog sitting in the middle of the road and being found by a young woman in a truck, so all those worried about Odin&#x27;s fate can breathe more easily for the rest of the film. But if you want to know about the fate of the handler, well, you&#x27;ll just have to watch Heart of the Beast, which is rated M, runs for 100 minutes, and is screening in general release now. For a much more interior watch, there&#x27;s the latest</p></section>
       <p class="note">Transcribed automatically from the broadcast, so the odd word may be misheard.</p>
     </article>
   </main>
+<!-- Feedback Modal -->
+  <div id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+    <p class="feedback-title" id="feedback-title">Leave Feedback</p>
+    <p class="feedback-context" id="feedback-context"></p>
+    <form id="feedback-form" novalidate>
+      <!-- Web3Forms: replace access_key value with key from web3forms.com (registered to blair@prahran.press) -->
+      <input type="hidden" name="access_key"  value="8c3825db-dbdc-43c2-968e-9c34c3206bd2">
+      <input type="hidden" name="from_name"   value="MATM Listener Feedback">
+      <input type="hidden" name="subject"     id="fb-subject">
+      <input type="hidden" name="episode"     id="fb-episode">
+      <input type="hidden" name="film_review" id="fb-chapter">
+      <input type="hidden" name="time_marker" id="fb-time">
+      <!-- Honeypot — leave empty; bots fill it and submissions are rejected -->
+      <input type="checkbox" name="botcheck" style="display:none">
+      <input  class="feedback-field" type="text"  name="first_name" placeholder="First name"    required>
+      <input  class="feedback-field" type="email" name="email"      placeholder="Email address" required>
+      <textarea class="feedback-field"            name="feedback"   placeholder="Your feedback…" required></textarea>
+      <div class="feedback-actions">
+        <button type="button" class="feedback-cancel" id="feedback-cancel">Cancel</button>
+        <button type="submit" class="feedback-submit" id="feedback-submit">Send</button>
+      </div>
+      <p class="feedback-status" id="feedback-status"></p>
+    </form>
+  </div>
+
+  <!-- Audio Player -->
+  <div id="matm-player">
+    <div class="player-caption" id="player-caption"></div>
+    <div class="player-controls">
+      <div class="player-meta">
+        <p class="player-episode" id="player-episode"></p>
+        <p class="player-films" id="player-films"></p>
+      </div>
+      <button class="player-btn" id="player-feedback" title="Leave feedback">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </button>
+      <button class="player-btn" id="player-back" title="Back 10 seconds">&#8634;</button>
+      <button class="player-btn" id="player-play" title="Play / Pause">&#9654;</button>
+      <div class="player-progress-wrap">
+        <div class="player-progress" id="player-progress">
+          <div class="player-progress-fill" id="player-progress-fill"></div>
+        </div>
+        <span class="player-time" id="player-time">0:00 / 0:00</span>
+      </div>
+      <audio id="player-audio"></audio>
+      <button class="player-close" id="player-close">&#10005; Close</button>
+    </div>
+  </div>
+
+  
   <footer>
     <p><a href="/copyright">&copy; 2026</a> Madeleine at the Movies &nbsp;&middot;&nbsp; <a href="/">matm.com.au</a> &nbsp;&middot;&nbsp; Golden Days Radio &nbsp;&middot;&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/privacy#cookies" data-cookie-settings>Cookie settings</a></p>
     <p class="tmdb">Film details and posters from TMDB; additional details from Wikidata (CC0). This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </footer>
+  <script>(function () {
+  'use strict';
+// ---------------------------------------------------------------- player
+  // A compact version of the player on the home page, so that listening and
+  // leaving feedback never navigate away from a filtered view. Same audio,
+  // same chapter VTTs, same feedback form and Web3Forms key.
+  var R2 = 'https://pub-fca72aca0d2a44489ca717888abac149.r2.dev';
+  var audioEl, playBtn, progressFill, timeEl, captionEl, playerEl;
+  var chapters = [], cues = [], current = null, currentChapter = null;
+
+  function pad4(n) { return String(n).padStart(4, '0'); }
+
+  function fmt(sec) {
+    if (!isFinite(sec)) return '0:00';
+    var m = Math.floor(sec / 60), s2 = Math.floor(sec % 60);
+    return m + ':' + (s2 < 10 ? '0' : '') + s2;
+  }
+
+  function parseVTT(text) {
+    var out = [];
+    text.split(/\r?\n\r?\n/).forEach(function (block) {
+      var lines = block.split(/\r?\n/).filter(Boolean);
+      var timeLine = lines.find(function (l) { return l.indexOf('-->') > -1; });
+      if (!timeLine) return;
+      var body = lines.slice(lines.indexOf(timeLine) + 1).join(' ').trim();
+      if (!body) return;
+      var parts = timeLine.split('-->');
+      out.push({ start: toSeconds(parts[0]), end: toSeconds(parts[1]), text: body });
+    });
+    return out;
+  }
+
+  function toSeconds(stamp) {
+    var bits = stamp.trim().split(':').map(parseFloat);
+    if (bits.length === 3) return bits[0] * 3600 + bits[1] * 60 + bits[2];
+    if (bits.length === 2) return bits[0] * 60 + bits[1];
+    return bits[0] || 0;
+  }
+
+  async function playFilm(f, openFeedback) {
+    var base = R2 + '/MatM_' + pad4(f.e);
+    var sameEpisode = current && current.e === f.e;
+    current = f;
+    currentChapter = chapterParam(f);
+
+    document.getElementById('player-episode').textContent = 'Ep ' + f.e;
+    document.getElementById('player-films').textContent = title(f);
+    playerEl.classList.add('active');
+    document.body.classList.add('player-open');
+
+    if (!sameEpisode) {
+      chapters = []; cues = [];
+      captionEl.textContent = '';
+      audioEl.innerHTML = '';
+      [['audio/webm; codecs=opus', '.webm'], ['audio/mp4', '.m4a']].forEach(function (pair) {
+        var src = document.createElement('source');
+        src.src = base + pair[1];
+        src.type = pair[0];
+        audioEl.appendChild(src);
+      });
+      audioEl.load();
+
+      try {
+        var rc = await fetch(base + '.vtt');
+        if (rc.ok) cues = parseVTT(await rc.text());
+      } catch (e) { /* captions are optional */ }
+      try {
+        var rr = await fetch(base + '.chapters.vtt');
+        if (rr.ok) chapters = parseVTT(await rr.text());
+      } catch (e) { /* so are chapters */ }
+    }
+
+    seekToChapter(currentChapter, function () {
+      if (openFeedback) openFeedbackModal();
+      else audioEl.play().catch(function () {});
+    });
+
+    if (window.gtag) {
+      gtag('event', 'film_index_play', { episode_number: f.e, film_title: title(f) });
+    }
+  }
+
+  function seekToChapter(name, done) {
+    var target = chapters.find(function (c) {
+      return c.text.toLowerCase().trim() === String(name).toLowerCase().trim();
+    });
+    var to = target ? target.start : 0;
+
+    function trySeek(triesLeft) {
+      if (!to) return;
+      audioEl.currentTime = to;
+      if (Math.abs(audioEl.currentTime - to) < 1) return;   // landed
+      // Seeks are clamped to 0 while the target sits outside the seekable
+      // range — a slow connection, or a host not honouring range requests.
+      // Keep trying quietly as more audio arrives.
+      if (triesLeft > 0) setTimeout(function () { trySeek(triesLeft - 1); }, 400);
+    }
+
+    function go() {
+      trySeek(12);
+      // The listener's action never waits on the seek: play, or open the
+      // feedback form, straight away.
+      if (done) done();
+    }
+
+    if (audioEl.readyState >= 1) go();
+    else audioEl.addEventListener('loadedmetadata', go, { once: true });
+  }
+
+  function activeChapterTitle() {
+    if (!chapters.length) return currentChapter || (current ? title(current) : '—');
+    var cur = audioEl.currentTime;
+    var found = chapters.slice().reverse().find(function (c) { return cur >= c.start; });
+    return found ? found.text : (currentChapter || '—');
+  }
+
+  function openFeedbackModal() {
+    if (!current) return;
+    var ep = 'Ep ' + current.e;
+    var ch = activeChapterTitle();
+    var t  = fmt(audioEl.currentTime);
+    document.getElementById('fb-episode').value = ep;
+    document.getElementById('fb-chapter').value = ch;
+    document.getElementById('fb-time').value    = t;
+    document.getElementById('fb-subject').value = 'MatM Feedback: ' + ch;
+    document.getElementById('feedback-context').textContent = ep + '  ·  ' + ch + '  ·  ' + t;
+    document.getElementById('feedback-modal').classList.add('open');
+    document.getElementById('feedback-form').querySelector('[name="first_name"]').focus();
+  }
+
+  function closeFeedbackModal() {
+    var modal = document.getElementById('feedback-modal');
+    modal.classList.remove('open');
+    document.getElementById('feedback-form').reset();
+    var st = document.getElementById('feedback-status');
+    st.style.display = 'none';
+    st.textContent = '';
+    var submit = document.getElementById('feedback-submit');
+    submit.disabled = false;
+    submit.textContent = 'Send';
+  }
+
+  function wirePlayer() {
+    audioEl      = document.getElementById('player-audio');
+    playBtn      = document.getElementById('player-play');
+    progressFill = document.getElementById('player-progress-fill');
+    timeEl       = document.getElementById('player-time');
+    captionEl    = document.getElementById('player-caption');
+    playerEl     = document.getElementById('matm-player');
+
+    playBtn.addEventListener('click', function () {
+      if (audioEl.paused) audioEl.play().catch(function () {});
+      else audioEl.pause();
+    });
+    audioEl.addEventListener('play',  function () { playBtn.textContent = '\u23F8'; });
+    audioEl.addEventListener('pause', function () { playBtn.textContent = '\u25B6'; });
+
+    document.getElementById('player-back').addEventListener('click', function () {
+      audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
+    });
+
+    document.getElementById('player-close').addEventListener('click', function () {
+      audioEl.pause();
+      playerEl.classList.remove('active');
+      document.body.classList.remove('player-open');
+    });
+
+    document.getElementById('player-progress').addEventListener('click', function (e) {
+      var r = this.getBoundingClientRect();
+      if (isFinite(audioEl.duration)) {
+        audioEl.currentTime = ((e.clientX - r.left) / r.width) * audioEl.duration;
+      }
+    });
+
+    audioEl.addEventListener('timeupdate', function () {
+      var cur = audioEl.currentTime, dur = audioEl.duration || 0;
+      progressFill.style.width = dur ? (cur / dur * 100) + '%' : '0%';
+      timeEl.textContent = fmt(cur) + ' / ' + fmt(dur);
+      if (cues.length) {
+        var line = cues.slice().reverse().find(function (c) { return cur >= c.start && cur <= c.end; });
+        captionEl.textContent = line ? line.text : '';
+      }
+    });
+
+    document.getElementById('player-feedback').addEventListener('click', openFeedbackModal);
+    document.getElementById('feedback-cancel').addEventListener('click', closeFeedbackModal);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeFeedbackModal();
+    });
+
+    document.getElementById('feedback-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var submit = document.getElementById('feedback-submit');
+      var status = document.getElementById('feedback-status');
+      submit.disabled = true;
+      submit.textContent = 'Sending…';
+      try {
+        var payload = {};
+        new FormData(e.target).forEach(function (v, k) { payload[k] = v; });
+        var res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          status.textContent = 'Thank you — your feedback has been sent.';
+          status.style.color = 'var(--gold)';
+          status.style.display = 'block';
+          setTimeout(closeFeedbackModal, 2200);
+        } else { throw new Error('bad response'); }
+      } catch (err) {
+        status.textContent = 'Something went wrong. Please try again.';
+        status.style.color = '#ff6666';
+        status.style.display = 'block';
+        submit.disabled = false;
+        submit.textContent = 'Send';
+      }
+    });
+  }
+
+  
+  function title(f) { return f.n || f.t; }
+  function chapterParam(f) { return f.ch || f.t; }
+  wirePlayer();
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-ep]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    playFilm({ e: +a.dataset.ep, t: a.dataset.t, ch: a.dataset.ch }, a.dataset.feedback === '1');
+  });
+})();</script>
 </body>
 </html>

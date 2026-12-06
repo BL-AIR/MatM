@@ -64,6 +64,9 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .links a:hover{border-color:var(--gold);color:var(--gold-lt)}
 .links a.listen{border-color:rgba(201,168,76,.5);color:var(--gold)}
 .links a.out{border-color:transparent;color:#707070;padding:.35rem .4rem}
+.review .when a.play{color:var(--gold);text-decoration:none;margin-left:.6rem}
+body.player-open main{padding-bottom:12rem}
+@media (max-width:900px){.player-caption{padding:.5rem 1rem}.player-controls{gap:.7rem;padding:.6rem 1rem}.player-meta{display:none}}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;margin:1.1rem 0 0;font-size:.85rem}
 .facts dt{color:#7a7a7a;letter-spacing:.04em}.facts dd{margin:0;color:var(--grey)}
 .review{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
@@ -76,7 +79,234 @@ footer{padding:3rem 2rem;text-align:center;border-top:1px solid var(--border);fo
 footer a{color:#555}footer a:hover{color:var(--gold)}
 footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
 @media (max-width:760px){.sprocket{display:none}main{padding:5.5rem 1.4rem 2rem}.film{grid-template-columns:1fr}.film img,.film .poster-missing{max-width:240px}.nav-links{gap:1rem}}
-</style>
+/* ── Audio Player ─────────────────────────────────── */
+    #matm-player {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(12, 12, 12, 0.98);
+      border-top: 1px solid var(--gold);
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    #matm-player.active { transform: translateY(0); }
+
+    .player-caption {
+      padding: 0.5rem 4rem;
+      font-size: 1.05rem;
+      color: var(--cream);
+      font-style: normal;
+      min-height: 2.2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: var(--dark);
+      line-height: 1.5;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 0.75rem 2rem;
+    }
+
+    .player-meta {
+      min-width: 140px;
+    }
+
+    .player-episode {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    .player-films {
+      font-size: 0.75rem;
+      color: var(--grey);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+
+    .player-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 0.95rem;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .player-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    #player-play {
+      border-color: var(--gold);
+      color: var(--gold);
+      width: 2.6rem;
+      height: 2.6rem;
+      font-size: 1.1rem;
+    }
+
+    .player-progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .player-progress {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .player-progress-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      width: 0%;
+      pointer-events: none;
+      transition: width 0.25s linear;
+    }
+
+    .player-time {
+      font-size: 0.68rem;
+      color: var(--grey);
+      letter-spacing: 0.06em;
+    }
+
+    .player-close {
+      background: none;
+      border: none;
+      color: var(--grey);
+      cursor: pointer;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.5rem;
+      transition: color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .player-close:hover { color: var(--gold); }
+
+    /* ── Feedback Button ──────────────────────────────── */
+    #player-feedback {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    /* ── Feedback Modal ───────────────────────────────── */
+    #feedback-modal {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      width: min(380px, 90vw);
+      z-index: 300;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.6);
+    }
+    #feedback-modal.open { display: block; }
+    .feedback-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1rem;
+      margin: 0 0 0.2rem;
+    }
+    .feedback-context {
+      font-size: 0.7rem;
+      color: var(--grey);
+      margin: 0 0 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .feedback-field {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      border-radius: 4px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.65rem;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    .feedback-field:focus { outline: none; border-color: var(--gold); }
+    .feedback-field::placeholder { color: var(--grey); opacity: 1; }
+    textarea.feedback-field { resize: vertical; min-height: 80px; }
+    .feedback-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: flex-end;
+      margin-top: 0.25rem;
+    }
+    .feedback-submit {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .feedback-submit:hover { opacity: 0.85; }
+    .feedback-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .feedback-cancel {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--grey);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .feedback-cancel:hover { border-color: var(--gold); color: var(--gold); }
+    .feedback-status {
+      font-size: 0.78rem;
+      margin-top: 0.6rem;
+      text-align: center;
+      display: none;
+    }
+
+    #player-prev-chapter,
+    #player-next-chapter {
+      font-size: 0.68rem;
+      width: auto;
+      padding: 0 0.75rem;
+      border-radius: 2rem;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      display: none;
+    }
+
+    </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Review", "itemReviewed": {"@type": "Movie", "name": "Parallel Mothers", "dateCreated": "2021", "director": {"@type": "Person", "name": "Pedro Almodóvar"}, "actor": [{"@type": "Person", "name": "Penélope Cruz"}, {"@type": "Person", "name": "Milena Smit"}, {"@type": "Person", "name": "Israel Elejalde"}], "image": "https://image.tmdb.org/t/p/w500/gDaxYkYNbHuM2VlUazbcpnFZB6d.jpg", "sameAs": ["https://www.imdb.com/title/tt12618926/", "https://www.wikidata.org/wiki/Q106103421"], "genre": ["Drama"], "countryOfOrigin": [{"@type": "Country", "name": "Spain"}], "inLanguage": "Spanish", "author": [{"@type": "Person", "name": "Pedro Almodóvar"}], "musicBy": [{"@type": "Person", "name": "Alberto Iglesias"}], "productionCompany": [{"@type": "Organization", "name": "Sony Pictures"}, {"@type": "Organization", "name": "RTVE"}, {"@type": "Organization", "name": "El Deseo"}], "award": ["Volpi Cup for Best Actress", "Premio Feroz for Best Supporting Actress", "Premio Feroz for Best Original Soundtrack"]}, "author": {"@type": "Person", "name": "Madeleine Swain"}, "publisher": {"@type": "Organization", "name": "Madeleine at the Movies", "url": "https://matm.com.au/"}, "url": "https://matm.com.au/film/parallel-mothers-2022/", "name": "Parallel Mothers review — MatM, Madeleine at the Movies (episode 500)", "keywords": "Parallel Mothers review, Parallel Mothers, MatM, Madeleine at the Movies, Madeleine Swain, film review, Golden Days Radio, Pedro Almodóvar", "datePublished": "2022-02-05", "reviewBody": "Now, this is a bit of a landmark for me, as this is the 500th Madeleine at the movies, and to mark the occasion, I thought I might do something a little different. instead of talking about new releases. I thought perhaps I'd share a whole bunch of my favourite films of all time. Well, that was the plan, but then I saw a new film this week that I can't not talk about. So I'll start with that and then do a little rundown of my favourites afterwards. Out of all the new releases I've seen recently and have been a lot. One stands way out from the pack for me. It's the latest film for one of my all-time favourite directors and certainly one of the greatest still living and working at the top of his game, in my opinion. I'm talking of the extraordinary Pedro Almodovar, and his new film Parallel Mothers, which has immediately gone into my absolute favourites of his alongside all about my mother, Volve, and women on the verge of a nervous breakdown. It stars one of his most unforgettable muses, Penelope Cruz, in the lead role of Janice, so called because her mother was a hippie and a Joplin fan. With heaps of nominations and awards already been thrown cruises way. I'd be given her all the prizes to be honest. I really think she's one of the most talented film actors we have. And she's so beautiful, she can actually just phone it in and you'd still watch her, but she never does. If you don't believe me, just check out the recent all female spy thriller, the 355. She plays the only non-spy caught up in the shenanigans, and even in material like this, she plays it absolutely for truth, and elevates what is really fairly mediocre material with the heartfelt standard of her work. With our motivar at the helm, however, she's absolutely in her metier, as a single mother, giving birth at the same time as a reluctant teenage girl, and then finding then lives entangled in unexpected, and sometimes devastating ways. It's a film about truth, generational trauma, and parenthood, and in lesser hands, it could be little more than a garish melodrama. But despite his outrageously camp origins, these days, our motivar is far more likely to make films that brim with tenderness, compassion, and love for the human spirit. And above all the female spirit, as he is an absolute champion at celebrating women who love, support, and understand each other. At one point in the film, cruises wearing a t-shirt that says, we should all be feminists, which could be the most didactic moment in a movie that is forgiving of practically everyone in it. The exception is those who committed war crimes during the Spanish Civil War, as the film has a running theme of Janice attempting to excavate the mass graves of her great grandfather and the other men folk of her village. A theme that is reminiscent of the Kosovo film hive that I talked about recently, which also features a strong central performance from its female protagonist. And in Parallel Mothers, Cruz's work is complimented by the impressive Melena Smit in only her 2nd feature film, and there are a couple of other female familiar faces from our mode of art films, including the ubiquitous Rossi de Palmer and Julietta Serrano. I found the whole thing utterly exquisite, genuinely moving, and recommended wholeheartedly. Parallel mothers is rated M, runs for 120 minutes and is screening in selected cinemas now. Okay, to my 500 episodes celebration and a rundown of my favourite films. Because that's something people often ask you when they know that you review films, but these aren't necessarily what I consider to be the greatest films or the most accomplished, but they definitely resonated most strongly for me when I 1st saw them for whatever reason, and they include the films that I can rewatch time and time again and never tire of. Here's the thing though. As I started to make this list, it became abundantly clear that they all have something in common. So I want to contextualise this list by saying that I do love other cinema too. In the mainstream, I love Warner Brothers musicals of the 1930s, I love pretty much any film that has Garbo or Dietrich in it, or Marlon Brando up to a point. I adore Marilyn Monroe and love Carrie Grant. I love other musicals of the 50s and 60s, though I can no longer get past films like Gigi and 7 Brides for 7 Brothers, which have divine scores, but decidedly problematic stories. The same is true of the beloved gun with the wind, of course. I enjoy Hitchcock and think the godfather is a masterpiece. I'd probably never turn off Lawrence of Arabia if I came across it on free to air. I love Doris Day and Rock Hudson comedies and all the works of Powell and Pressberger. I think Shaun of the Dead is a modern day classic. But the films I love most of all, with perhaps a couple of exceptions, have at their core a celebration of female protagonists and female solidarity. I'm a woman, so this makes sense. But these films have always been a little harder to seek out than the great majority of male centred and focus films that make up such a large part of our cinema. So, my favourites in no particular order are, Mulholland Drive, David Lynch's 2001 masterpiece confounded many with the red herrings from its intended TV series origins left in and unexplained. But for me, the fairy tale vision of Hollywood, juxtapose with the grim reality of its underbelly for those who do not thrive, was brilliantly executed. And Naomi Watts were sensational. Stage door. 1939 is often pinpointed as the golden year of Hollywood with films like Gone with the Wind, the Wizard of Oz and Good by Mr. Chips all appearing. But my favourite popped up a couple of years before, with Greg Rita Carver's sublime direction of Edna Furber's stage play, and a brilliant cast, including Catherine Hepburn, Ginger Rogers, Lucille Ball, and Eve Arden. The wit simply sparkles, and his razor sharp, and the camaraderie that develops between the residents of a boarding house for actresses is just gorgeous. Olivia, Jacqueline Audrey's lush 1951 French delight is a near perfect filmmaker adaptation of a near perfect novella about the delirious highs and devastating lows of 1st love, starring the magnificent Edwiga Fuiere as one of the 2 headmistresses of a French finishing school, purportedly inspired by the real life Marie Silvestre, who ran the Fontaine Bleufelt school, and taught Eleanor Roosevelt. And as an aside, in the US, the film was released under the appallingly ill judged title, The Pit of Loneliness, presumably as a reference to Radcliffe Hall's notorious novel, The Well of Loneliness. And the film makes a great companion piece to its Teutonic sibling, the equally marvellous Machin in uniform which preceded it by 20 years. In a similar way, the next 2 films also show a French response and a German one to a similar issue, which here is male partners who are threatened by friendships between the women in their lives. coup de foodre, also known as entreneux, and also known as at first sight, is Dianne Curry's 1983 autobiographical film about the end of her parents' marriage, styling Isabel Cupert and Mieumieux. And Margaret of von Trotter's film from the same year, friends and husbands, also known as Sheer Madness, Hella Vahn, and Labour of Love. This covers similar territory, but is much, much bleaker. It stars Hannah Schigler at the height of her career and Angla Winkler. The umbrellas of Cherbourg from 1964 is Jacques Demi's most exquisite work of all for me, Michel Legrand's breathtaking score, the production design, the simple story, and the beautiful Catherine De Neuve never fail to enchant and break the heart in equal measure. 1959's, some like it hot, needs no introduction, and marked the pinnacle of Billy Wilder's career for me, though the apartment and ace in the hole are superb too. Then there's the sound of music. I don't care what anyone says. A couple of Christmases ago. We had 3 generations of family and friends sitting watching this, singing along and glued to it until the very last frame. That's a brilliant film. And it's politics top notch too. And in 1986, 1986, I saw aliens on its 1st Saturday night of release with an absolutely packed out audience at the Odeon Marble Arch in London. And it was one of the most thrilling communal cinematic experiences of my life. Subsequent viewings proved that this was no fluke. And finally, it's a toss up between my 2 favourite vampire movies of all time, Tony Scott's the Hunger from 1983. Clearly that was a very influential year for me at the cinema, or Harry Kumale's Extraordinary Daughters of Darkness, which was made in 1974, but I didn't see until the 80s. Neither film could claim ever claim any level of filmic brilliance. But there's certainly something about them both that spoke loudly and clearly to my cinematic soul when I 1st saw them. It's take your pick for the most magnificent vampire, the most fatale of all femmes, Catherine de Neuve, or Delphine Serigg. Or do we really have to choose? Can't we have both?"}</script>
 </head>
 <body>
@@ -100,16 +330,299 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
           <p class="meta">Ep 500 · 5 February 2022</p>
           <p class="credit"><b>dir.</b> <a href="/films?person=309" title="More films with Pedro Almodóvar">Pedro Almodóvar</a></p><p class="credit"><a href="/films?person=955" title="More films with Penélope Cruz">Penélope Cruz</a>, <a href="/films?person=2560224" title="More films with Milena Smit">Milena Smit</a>, <a href="/films?person=1313220" title="More films with Israel Elejalde">Israel Elejalde</a></p><p class="genres"><a href="/films?genre=18" title="More Drama films">Drama</a></p>
           <dl class="facts"><dt>Original title</dt><dd>Madres paralelas</dd><dt>Country</dt><dd>Spain</dd><dt>Language</dt><dd>Spanish</dd><dt>Written &amp; directed by</dt><dd>Pedro Almodóvar</dd><dt>Music</dt><dd>Alberto Iglesias</dd><dt>Cinematography</dt><dd>José Luis Alcaine Escaño</dd><dt>Editing</dt><dd>Teresa Font</dd><dt>Production</dt><dd>Sony Pictures, RTVE, El Deseo</dd><dt>Awards</dt><dd>Volpi Cup for Best Actress, Premio Feroz for Best Supporting Actress, Premio Feroz for Best Original Soundtrack</dd></dl>
-          <div class="links"><a class="listen" href="/?ep=500&amp;chapter=Parallel%20Mothers">Listen</a><a href="/?ep=500&amp;chapter=Parallel%20Mothers&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt12618926/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Parallel%20Mothers" target="_blank" rel="noopener">RT</a></div>
+          <div class="links"><a class="listen" href="/?ep=500&amp;chapter=Parallel%20Mothers" data-ep="500" data-ch="Parallel Mothers" data-t="Parallel Mothers">Listen</a><a href="/?ep=500&amp;chapter=Parallel%20Mothers&amp;feedback=1" data-ep="500" data-ch="Parallel Mothers" data-t="Parallel Mothers" data-feedback="1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt12618926/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Parallel%20Mothers" target="_blank" rel="noopener">RT</a></div>
         </div>
       </div>
       <section class="review"><h2>Madeleine&rsquo;s review</h2><p class="when">Episode 500 &middot; 5 February 2022 &middot; Golden Days Radio 95.7FM</p><p class="t">Now, this is a bit of a landmark for me, as this is the 500th Madeleine at the movies, and to mark the occasion, I thought I might do something a little different. instead of talking about new releases. I thought perhaps I&#x27;d share a whole bunch of my favourite films of all time. Well, that was the plan, but then I saw a new film this week that I can&#x27;t not talk about.</p><p class="t">So I&#x27;ll start with that and then do a little rundown of my favourites afterwards. Out of all the new releases I&#x27;ve seen recently and have been a lot. One stands way out from the pack for me.</p><p class="t">It&#x27;s the latest film for one of my all-time favourite directors and certainly one of the greatest still living and working at the top of his game, in my opinion. I&#x27;m talking of the extraordinary Pedro Almodovar, and his new film Parallel Mothers, which has immediately gone into my absolute favourites of his alongside all about my mother, Volve, and women on the verge of a nervous breakdown. It stars one of his most unforgettable muses, Penelope Cruz, in the lead role of Janice, so called because her mother was a hippie and a Joplin fan.</p><p class="t">With heaps of nominations and awards already been thrown cruises way. I&#x27;d be given her all the prizes to be honest. I really think she&#x27;s one of the most talented film actors we have.</p><p class="t">And she&#x27;s so beautiful, she can actually just phone it in and you&#x27;d still watch her, but she never does. If you don&#x27;t believe me, just check out the recent all female spy thriller, the 355. She plays the only non-spy caught up in the shenanigans, and even in material like this, she plays it absolutely for truth, and elevates what is really fairly mediocre material with the heartfelt standard of her work.</p><p class="t">With our motivar at the helm, however, she&#x27;s absolutely in her metier, as a single mother, giving birth at the same time as a reluctant teenage girl, and then finding then lives entangled in unexpected, and sometimes devastating ways. It&#x27;s a film about truth, generational trauma, and parenthood, and in lesser hands, it could be little more than a garish melodrama. But despite his outrageously camp origins, these days, our motivar is far more likely to make films that brim with tenderness, compassion, and love for the human spirit.</p><p class="t">And above all the female spirit, as he is an absolute champion at celebrating women who love, support, and understand each other. At one point in the film, cruises wearing a t-shirt that says, we should all be feminists, which could be the most didactic moment in a movie that is forgiving of practically everyone in it. The exception is those who committed war crimes during the Spanish Civil War, as the film has a running theme of Janice attempting to excavate the mass graves of her great grandfather and the other men folk of her village.</p><p class="t">A theme that is reminiscent of the Kosovo film hive that I talked about recently, which also features a strong central performance from its female protagonist. And in Parallel Mothers, Cruz&#x27;s work is complimented by the impressive Melena Smit in only her 2nd feature film, and there are a couple of other female familiar faces from our mode of art films, including the ubiquitous Rossi de Palmer and Julietta Serrano. I found the whole thing utterly exquisite, genuinely moving, and recommended wholeheartedly.</p><p class="t">Parallel mothers is rated M, runs for 120 minutes and is screening in selected cinemas now. Okay, to my 500 episodes celebration and a rundown of my favourite films. Because that&#x27;s something people often ask you when they know that you review films, but these aren&#x27;t necessarily what I consider to be the greatest films or the most accomplished, but they definitely resonated most strongly for me when I 1st saw them for whatever reason, and they include the films that I can rewatch time and time again and never tire of.</p><p class="t">Here&#x27;s the thing though. As I started to make this list, it became abundantly clear that they all have something in common. So I want to contextualise this list by saying that I do love other cinema too.</p><p class="t">In the mainstream, I love Warner Brothers musicals of the 1930s, I love pretty much any film that has Garbo or Dietrich in it, or Marlon Brando up to a point. I adore Marilyn Monroe and love Carrie Grant. I love other musicals of the 50s and 60s, though I can no longer get past films like Gigi and 7 Brides for 7 Brothers, which have divine scores, but decidedly problematic stories.</p><p class="t">The same is true of the beloved gun with the wind, of course. I enjoy Hitchcock and think the godfather is a masterpiece. I&#x27;d probably never turn off Lawrence of Arabia if I came across it on free to air.</p><p class="t">I love Doris Day and Rock Hudson comedies and all the works of Powell and Pressberger. I think Shaun of the Dead is a modern day classic. But the films I love most of all, with perhaps a couple of exceptions, have at their core a celebration of female protagonists and female solidarity.</p><p class="t">I&#x27;m a woman, so this makes sense. But these films have always been a little harder to seek out than the great majority of male centred and focus films that make up such a large part of our cinema. So, my favourites in no particular order are, Mulholland Drive, David Lynch&#x27;s 2001 masterpiece confounded many with the red herrings from its intended TV series origins left in and unexplained.</p><p class="t">But for me, the fairy tale vision of Hollywood, juxtapose with the grim reality of its underbelly for those who do not thrive, was brilliantly executed. And Naomi Watts were sensational. Stage door. 1939 is often pinpointed as the golden year of Hollywood with films like Gone with the Wind, the Wizard of Oz and Good by Mr.</p><p class="t">Chips all appearing. But my favourite popped up a couple of years before, with Greg Rita Carver&#x27;s sublime direction of Edna Furber&#x27;s stage play, and a brilliant cast, including Catherine Hepburn, Ginger Rogers, Lucille Ball, and Eve Arden. The wit simply sparkles, and his razor sharp, and the camaraderie that develops between the residents of a boarding house for actresses is just gorgeous.</p><p class="t">Olivia, Jacqueline Audrey&#x27;s lush 1951 French delight is a near perfect filmmaker adaptation of a near perfect novella about the delirious highs and devastating lows of 1st love, starring the magnificent Edwiga Fuiere as one of the 2 headmistresses of a French finishing school, purportedly inspired by the real life Marie Silvestre, who ran the Fontaine Bleufelt school, and taught Eleanor Roosevelt. And as an aside, in the US, the film was released under the appallingly ill judged title, The Pit of Loneliness, presumably as a reference to Radcliffe Hall&#x27;s notorious novel, The Well of Loneliness. And the film makes a great companion piece to its Teutonic sibling, the equally marvellous Machin in uniform which preceded it by 20 years.</p><p class="t">In a similar way, the next 2 films also show a French response and a German one to a similar issue, which here is male partners who are threatened by friendships between the women in their lives. coup de foodre, also known as entreneux, and also known as at first sight, is Dianne Curry&#x27;s 1983 autobiographical film about the end of her parents&#x27; marriage, styling Isabel Cupert and Mieumieux. And Margaret of von Trotter&#x27;s film from the same year, friends and husbands, also known as Sheer Madness, Hella Vahn, and Labour of Love. This covers similar territory, but is much, much bleaker.</p><p class="t">It stars Hannah Schigler at the height of her career and Angla Winkler. The umbrellas of Cherbourg from 1964 is Jacques Demi&#x27;s most exquisite work of all for me, Michel Legrand&#x27;s breathtaking score, the production design, the simple story, and the beautiful Catherine De Neuve never fail to enchant and break the heart in equal measure. 1959&#x27;s, some like it hot, needs no introduction, and marked the pinnacle of Billy Wilder&#x27;s career for me, though the apartment and ace in the hole are superb too. Then there&#x27;s the sound of music.</p><p class="t">I don&#x27;t care what anyone says. A couple of Christmases ago. We had 3 generations of family and friends sitting watching this, singing along and glued to it until the very last frame.</p><p class="t">That&#x27;s a brilliant film. And it&#x27;s politics top notch too. And in 1986, 1986, I saw aliens on its 1st Saturday night of release with an absolutely packed out audience at the Odeon Marble Arch in London.</p><p class="t">And it was one of the most thrilling communal cinematic experiences of my life. Subsequent viewings proved that this was no fluke. And finally, it&#x27;s a toss up between my 2 favourite vampire movies of all time, Tony Scott&#x27;s the Hunger from 1983.</p><p class="t">Clearly that was a very influential year for me at the cinema, or Harry Kumale&#x27;s Extraordinary Daughters of Darkness, which was made in 1974, but I didn&#x27;t see until the 80s. Neither film could claim ever claim any level of filmic brilliance. But there&#x27;s certainly something about them both that spoke loudly and clearly to my cinematic soul when I 1st saw them.</p><p class="t">It&#x27;s take your pick for the most magnificent vampire, the most fatale of all femmes, Catherine de Neuve, or Delphine Serigg. Or do we really have to choose? Can&#x27;t we have both?</p></section>
       <p class="note">Transcribed automatically from the broadcast, so the odd word may be misheard.</p>
     </article>
   </main>
+<!-- Feedback Modal -->
+  <div id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+    <p class="feedback-title" id="feedback-title">Leave Feedback</p>
+    <p class="feedback-context" id="feedback-context"></p>
+    <form id="feedback-form" novalidate>
+      <!-- Web3Forms: replace access_key value with key from web3forms.com (registered to blair@prahran.press) -->
+      <input type="hidden" name="access_key"  value="8c3825db-dbdc-43c2-968e-9c34c3206bd2">
+      <input type="hidden" name="from_name"   value="MATM Listener Feedback">
+      <input type="hidden" name="subject"     id="fb-subject">
+      <input type="hidden" name="episode"     id="fb-episode">
+      <input type="hidden" name="film_review" id="fb-chapter">
+      <input type="hidden" name="time_marker" id="fb-time">
+      <!-- Honeypot — leave empty; bots fill it and submissions are rejected -->
+      <input type="checkbox" name="botcheck" style="display:none">
+      <input  class="feedback-field" type="text"  name="first_name" placeholder="First name"    required>
+      <input  class="feedback-field" type="email" name="email"      placeholder="Email address" required>
+      <textarea class="feedback-field"            name="feedback"   placeholder="Your feedback…" required></textarea>
+      <div class="feedback-actions">
+        <button type="button" class="feedback-cancel" id="feedback-cancel">Cancel</button>
+        <button type="submit" class="feedback-submit" id="feedback-submit">Send</button>
+      </div>
+      <p class="feedback-status" id="feedback-status"></p>
+    </form>
+  </div>
+
+  <!-- Audio Player -->
+  <div id="matm-player">
+    <div class="player-caption" id="player-caption"></div>
+    <div class="player-controls">
+      <div class="player-meta">
+        <p class="player-episode" id="player-episode"></p>
+        <p class="player-films" id="player-films"></p>
+      </div>
+      <button class="player-btn" id="player-feedback" title="Leave feedback">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </button>
+      <button class="player-btn" id="player-back" title="Back 10 seconds">&#8634;</button>
+      <button class="player-btn" id="player-play" title="Play / Pause">&#9654;</button>
+      <div class="player-progress-wrap">
+        <div class="player-progress" id="player-progress">
+          <div class="player-progress-fill" id="player-progress-fill"></div>
+        </div>
+        <span class="player-time" id="player-time">0:00 / 0:00</span>
+      </div>
+      <audio id="player-audio"></audio>
+      <button class="player-close" id="player-close">&#10005; Close</button>
+    </div>
+  </div>
+
+  
   <footer>
     <p><a href="/copyright">&copy; 2026</a> Madeleine at the Movies &nbsp;&middot;&nbsp; <a href="/">matm.com.au</a> &nbsp;&middot;&nbsp; Golden Days Radio &nbsp;&middot;&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/privacy#cookies" data-cookie-settings>Cookie settings</a></p>
     <p class="tmdb">Film details and posters from TMDB; additional details from Wikidata (CC0). This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </footer>
+  <script>(function () {
+  'use strict';
+// ---------------------------------------------------------------- player
+  // A compact version of the player on the home page, so that listening and
+  // leaving feedback never navigate away from a filtered view. Same audio,
+  // same chapter VTTs, same feedback form and Web3Forms key.
+  var R2 = 'https://pub-fca72aca0d2a44489ca717888abac149.r2.dev';
+  var audioEl, playBtn, progressFill, timeEl, captionEl, playerEl;
+  var chapters = [], cues = [], current = null, currentChapter = null;
+
+  function pad4(n) { return String(n).padStart(4, '0'); }
+
+  function fmt(sec) {
+    if (!isFinite(sec)) return '0:00';
+    var m = Math.floor(sec / 60), s2 = Math.floor(sec % 60);
+    return m + ':' + (s2 < 10 ? '0' : '') + s2;
+  }
+
+  function parseVTT(text) {
+    var out = [];
+    text.split(/\r?\n\r?\n/).forEach(function (block) {
+      var lines = block.split(/\r?\n/).filter(Boolean);
+      var timeLine = lines.find(function (l) { return l.indexOf('-->') > -1; });
+      if (!timeLine) return;
+      var body = lines.slice(lines.indexOf(timeLine) + 1).join(' ').trim();
+      if (!body) return;
+      var parts = timeLine.split('-->');
+      out.push({ start: toSeconds(parts[0]), end: toSeconds(parts[1]), text: body });
+    });
+    return out;
+  }
+
+  function toSeconds(stamp) {
+    var bits = stamp.trim().split(':').map(parseFloat);
+    if (bits.length === 3) return bits[0] * 3600 + bits[1] * 60 + bits[2];
+    if (bits.length === 2) return bits[0] * 60 + bits[1];
+    return bits[0] || 0;
+  }
+
+  async function playFilm(f, openFeedback) {
+    var base = R2 + '/MatM_' + pad4(f.e);
+    var sameEpisode = current && current.e === f.e;
+    current = f;
+    currentChapter = chapterParam(f);
+
+    document.getElementById('player-episode').textContent = 'Ep ' + f.e;
+    document.getElementById('player-films').textContent = title(f);
+    playerEl.classList.add('active');
+    document.body.classList.add('player-open');
+
+    if (!sameEpisode) {
+      chapters = []; cues = [];
+      captionEl.textContent = '';
+      audioEl.innerHTML = '';
+      [['audio/webm; codecs=opus', '.webm'], ['audio/mp4', '.m4a']].forEach(function (pair) {
+        var src = document.createElement('source');
+        src.src = base + pair[1];
+        src.type = pair[0];
+        audioEl.appendChild(src);
+      });
+      audioEl.load();
+
+      try {
+        var rc = await fetch(base + '.vtt');
+        if (rc.ok) cues = parseVTT(await rc.text());
+      } catch (e) { /* captions are optional */ }
+      try {
+        var rr = await fetch(base + '.chapters.vtt');
+        if (rr.ok) chapters = parseVTT(await rr.text());
+      } catch (e) { /* so are chapters */ }
+    }
+
+    seekToChapter(currentChapter, function () {
+      if (openFeedback) openFeedbackModal();
+      else audioEl.play().catch(function () {});
+    });
+
+    if (window.gtag) {
+      gtag('event', 'film_index_play', { episode_number: f.e, film_title: title(f) });
+    }
+  }
+
+  function seekToChapter(name, done) {
+    var target = chapters.find(function (c) {
+      return c.text.toLowerCase().trim() === String(name).toLowerCase().trim();
+    });
+    var to = target ? target.start : 0;
+
+    function trySeek(triesLeft) {
+      if (!to) return;
+      audioEl.currentTime = to;
+      if (Math.abs(audioEl.currentTime - to) < 1) return;   // landed
+      // Seeks are clamped to 0 while the target sits outside the seekable
+      // range — a slow connection, or a host not honouring range requests.
+      // Keep trying quietly as more audio arrives.
+      if (triesLeft > 0) setTimeout(function () { trySeek(triesLeft - 1); }, 400);
+    }
+
+    function go() {
+      trySeek(12);
+      // The listener's action never waits on the seek: play, or open the
+      // feedback form, straight away.
+      if (done) done();
+    }
+
+    if (audioEl.readyState >= 1) go();
+    else audioEl.addEventListener('loadedmetadata', go, { once: true });
+  }
+
+  function activeChapterTitle() {
+    if (!chapters.length) return currentChapter || (current ? title(current) : '—');
+    var cur = audioEl.currentTime;
+    var found = chapters.slice().reverse().find(function (c) { return cur >= c.start; });
+    return found ? found.text : (currentChapter || '—');
+  }
+
+  function openFeedbackModal() {
+    if (!current) return;
+    var ep = 'Ep ' + current.e;
+    var ch = activeChapterTitle();
+    var t  = fmt(audioEl.currentTime);
+    document.getElementById('fb-episode').value = ep;
+    document.getElementById('fb-chapter').value = ch;
+    document.getElementById('fb-time').value    = t;
+    document.getElementById('fb-subject').value = 'MatM Feedback: ' + ch;
+    document.getElementById('feedback-context').textContent = ep + '  ·  ' + ch + '  ·  ' + t;
+    document.getElementById('feedback-modal').classList.add('open');
+    document.getElementById('feedback-form').querySelector('[name="first_name"]').focus();
+  }
+
+  function closeFeedbackModal() {
+    var modal = document.getElementById('feedback-modal');
+    modal.classList.remove('open');
+    document.getElementById('feedback-form').reset();
+    var st = document.getElementById('feedback-status');
+    st.style.display = 'none';
+    st.textContent = '';
+    var submit = document.getElementById('feedback-submit');
+    submit.disabled = false;
+    submit.textContent = 'Send';
+  }
+
+  function wirePlayer() {
+    audioEl      = document.getElementById('player-audio');
+    playBtn      = document.getElementById('player-play');
+    progressFill = document.getElementById('player-progress-fill');
+    timeEl       = document.getElementById('player-time');
+    captionEl    = document.getElementById('player-caption');
+    playerEl     = document.getElementById('matm-player');
+
+    playBtn.addEventListener('click', function () {
+      if (audioEl.paused) audioEl.play().catch(function () {});
+      else audioEl.pause();
+    });
+    audioEl.addEventListener('play',  function () { playBtn.textContent = '\u23F8'; });
+    audioEl.addEventListener('pause', function () { playBtn.textContent = '\u25B6'; });
+
+    document.getElementById('player-back').addEventListener('click', function () {
+      audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
+    });
+
+    document.getElementById('player-close').addEventListener('click', function () {
+      audioEl.pause();
+      playerEl.classList.remove('active');
+      document.body.classList.remove('player-open');
+    });
+
+    document.getElementById('player-progress').addEventListener('click', function (e) {
+      var r = this.getBoundingClientRect();
+      if (isFinite(audioEl.duration)) {
+        audioEl.currentTime = ((e.clientX - r.left) / r.width) * audioEl.duration;
+      }
+    });
+
+    audioEl.addEventListener('timeupdate', function () {
+      var cur = audioEl.currentTime, dur = audioEl.duration || 0;
+      progressFill.style.width = dur ? (cur / dur * 100) + '%' : '0%';
+      timeEl.textContent = fmt(cur) + ' / ' + fmt(dur);
+      if (cues.length) {
+        var line = cues.slice().reverse().find(function (c) { return cur >= c.start && cur <= c.end; });
+        captionEl.textContent = line ? line.text : '';
+      }
+    });
+
+    document.getElementById('player-feedback').addEventListener('click', openFeedbackModal);
+    document.getElementById('feedback-cancel').addEventListener('click', closeFeedbackModal);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeFeedbackModal();
+    });
+
+    document.getElementById('feedback-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var submit = document.getElementById('feedback-submit');
+      var status = document.getElementById('feedback-status');
+      submit.disabled = true;
+      submit.textContent = 'Sending…';
+      try {
+        var payload = {};
+        new FormData(e.target).forEach(function (v, k) { payload[k] = v; });
+        var res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          status.textContent = 'Thank you — your feedback has been sent.';
+          status.style.color = 'var(--gold)';
+          status.style.display = 'block';
+          setTimeout(closeFeedbackModal, 2200);
+        } else { throw new Error('bad response'); }
+      } catch (err) {
+        status.textContent = 'Something went wrong. Please try again.';
+        status.style.color = '#ff6666';
+        status.style.display = 'block';
+        submit.disabled = false;
+        submit.textContent = 'Send';
+      }
+    });
+  }
+
+  
+  function title(f) { return f.n || f.t; }
+  function chapterParam(f) { return f.ch || f.t; }
+  wirePlayer();
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-ep]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    playFilm({ e: +a.dataset.ep, t: a.dataset.t, ch: a.dataset.ch }, a.dataset.feedback === '1');
+  });
+})();</script>
 </body>
 </html>

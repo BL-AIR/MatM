@@ -64,6 +64,9 @@ h1 .year{font-weight:400;color:var(--grey);font-size:.6em}
 .links a:hover{border-color:var(--gold);color:var(--gold-lt)}
 .links a.listen{border-color:rgba(201,168,76,.5);color:var(--gold)}
 .links a.out{border-color:transparent;color:#707070;padding:.35rem .4rem}
+.review .when a.play{color:var(--gold);text-decoration:none;margin-left:.6rem}
+body.player-open main{padding-bottom:12rem}
+@media (max-width:900px){.player-caption{padding:.5rem 1rem}.player-controls{gap:.7rem;padding:.6rem 1rem}.player-meta{display:none}}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;margin:1.1rem 0 0;font-size:.85rem}
 .facts dt{color:#7a7a7a;letter-spacing:.04em}.facts dd{margin:0;color:var(--grey)}
 .review{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
@@ -76,7 +79,234 @@ footer{padding:3rem 2rem;text-align:center;border-top:1px solid var(--border);fo
 footer a{color:#555}footer a:hover{color:var(--gold)}
 footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
 @media (max-width:760px){.sprocket{display:none}main{padding:5.5rem 1.4rem 2rem}.film{grid-template-columns:1fr}.film img,.film .poster-missing{max-width:240px}.nav-links{gap:1rem}}
-</style>
+/* ── Audio Player ─────────────────────────────────── */
+    #matm-player {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(12, 12, 12, 0.98);
+      border-top: 1px solid var(--gold);
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    #matm-player.active { transform: translateY(0); }
+
+    .player-caption {
+      padding: 0.5rem 4rem;
+      font-size: 1.05rem;
+      color: var(--cream);
+      font-style: normal;
+      min-height: 2.2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: var(--dark);
+      line-height: 1.5;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 0.75rem 2rem;
+    }
+
+    .player-meta {
+      min-width: 140px;
+    }
+
+    .player-episode {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    .player-films {
+      font-size: 0.75rem;
+      color: var(--grey);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+
+    .player-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 0.95rem;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .player-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    #player-play {
+      border-color: var(--gold);
+      color: var(--gold);
+      width: 2.6rem;
+      height: 2.6rem;
+      font-size: 1.1rem;
+    }
+
+    .player-progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .player-progress {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .player-progress-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      width: 0%;
+      pointer-events: none;
+      transition: width 0.25s linear;
+    }
+
+    .player-time {
+      font-size: 0.68rem;
+      color: var(--grey);
+      letter-spacing: 0.06em;
+    }
+
+    .player-close {
+      background: none;
+      border: none;
+      color: var(--grey);
+      cursor: pointer;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.5rem;
+      transition: color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .player-close:hover { color: var(--gold); }
+
+    /* ── Feedback Button ──────────────────────────────── */
+    #player-feedback {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    /* ── Feedback Modal ───────────────────────────────── */
+    #feedback-modal {
+      display: none;
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      width: min(380px, 90vw);
+      z-index: 300;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.6);
+    }
+    #feedback-modal.open { display: block; }
+    .feedback-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1rem;
+      margin: 0 0 0.2rem;
+    }
+    .feedback-context {
+      font-size: 0.7rem;
+      color: var(--grey);
+      margin: 0 0 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .feedback-field {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      border-radius: 4px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.65rem;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    .feedback-field:focus { outline: none; border-color: var(--gold); }
+    .feedback-field::placeholder { color: var(--grey); opacity: 1; }
+    textarea.feedback-field { resize: vertical; min-height: 80px; }
+    .feedback-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: flex-end;
+      margin-top: 0.25rem;
+    }
+    .feedback-submit {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .feedback-submit:hover { opacity: 0.85; }
+    .feedback-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .feedback-cancel {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--grey);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .feedback-cancel:hover { border-color: var(--gold); color: var(--gold); }
+    .feedback-status {
+      font-size: 0.78rem;
+      margin-top: 0.6rem;
+      text-align: center;
+      display: none;
+    }
+
+    #player-prev-chapter,
+    #player-next-chapter {
+      font-size: 0.68rem;
+      width: auto;
+      padding: 0 0.75rem;
+      border-radius: 2rem;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      display: none;
+    }
+
+    </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Review", "itemReviewed": {"@type": "Movie", "name": "Disclosure Day", "dateCreated": "2026", "director": {"@type": "Person", "name": "Steven Spielberg"}, "actor": [{"@type": "Person", "name": "Emily Blunt"}, {"@type": "Person", "name": "Josh O'Connor"}, {"@type": "Person", "name": "Colin Firth"}], "image": "https://image.tmdb.org/t/p/w500/AnJ8IQJI23hNpYXVNaythu061Ru.jpg", "sameAs": ["https://www.imdb.com/title/tt15047880/", "https://www.wikidata.org/wiki/Q126683577"], "genre": ["Science Fiction", "Thriller"], "countryOfOrigin": [{"@type": "Country", "name": "United States"}], "inLanguage": "English", "author": [{"@type": "Person", "name": "David Koepp"}], "musicBy": [{"@type": "Person", "name": "John Williams"}], "productionCompany": [{"@type": "Organization", "name": "Amblin Entertainment"}]}, "author": {"@type": "Person", "name": "Madeleine Swain"}, "publisher": {"@type": "Organization", "name": "Madeleine at the Movies", "url": "https://matm.com.au/"}, "url": "https://matm.com.au/film/disclosure-day-2026/", "name": "Disclosure Day review — MatM, Madeleine at the Movies (episode 727)", "keywords": "Disclosure Day review, Disclosure Day, MatM, Madeleine at the Movies, Madeleine Swain, film review, Golden Days Radio, Steven Spielberg", "datePublished": "2026-06-14", "reviewBody": "It's been over 20 years since Steven Spielberg directed a film about aliens, that would be 2005's War of the Worlds, but it's clear that in his 80th year, he hits that milestone in December, that never-ending question of are we alone in the universe is one to which he keeps on returning. Maybe at this point in his life and career it's taking on more urgency than ever. His latest film's director and sixth collaboration with co-writer David Koepp is Disclosure Day, which stars Emily Blunt, Josh O'Connor, Colin Firth, Coleman Domingo and Eve Hewson. The premise of the film is that Daniel, played by O'Connor, a young man working for a shadowy, deep state, government-contracted company called Wardex, is able to access masses of evidence that has been buried and restricted from the public, but that answers that quintessential Spielbergian question once and for all. The film then becomes about his desperate attempts to share that information with the 8 billion people on the planet he believes deserve to hear it. Along the way, he realizes that his own involvement in the conspiracy is not an accident and he also comes into contact with Emily Blunt's Margaret, a meteorologist who suddenly finds herself acting in peculiar and inexplicable ways. Meanwhile, they're both hounded by Colin Firth and his team as the members of the aforementioned Wardex. Eve Hewson, daughter of Irish rockstar Bono and best known to date for TV's Bad Sisters, is Daniel's partner who gets caught up in proceedings and whose abduction is one of the catalysts for the plot. While the always watchable Coleman Domingo is a central character pulling the strings and knowing much more about the truth that is out there than seemingly anyone else. Now, there has been a fair bit of speculation that Disclosure Day is a very, very belated sequel to Close Encounters of the Third Kind, but Spielberg himself has shut that down. And having seen the film now, I'd say it bears a closer affinity to Taken, the TV miniseries that the filmmaker produced in 2002. Taken was about three families and their experiences of abductions and government interferences following the so-called Roswell crash. I hope it's not too much of a spoiler to say that the look attributed to the alien visitors in Disclosure Day is that same oh-so-familiar appearance of slightly greenish long and spindly bodies with oversized heads and huge black eyes that were seen in Taken and myriad other shows and movies to be honest. The sentiment is still very Spielbergian though, that sense of childlike naivety and optimism we remember from Close Encounters and especially E.T. And in fact, for me, it does threaten to derail Disclosure Day somewhat, certainly in the middle section, descending into sentimentality when the film goes into the past and visits our protagonists as children. For such a consummate filmmaker, we also get some surprisingly sub-par CGI at this point with woodland animals that don't convince as genuine beasts or anything other than cinematic creations. The children who feature in these scenes are fine, but actors of the calibre of Henry Thomas, who was Elliot in E.T. of course, and so outstanding and indeed utterly heart-wrenching in that film, really don't come along very often. With an astonishing 199 films under his belt as producer and 60 as director, Spielberg knows how to tell a story and is able to keep the narrative tension pretty tight throughout, even though we do get scene after scene of convoys of black tinted windowed cars screeching up to a location ready to thwart our protagonist's mission once again. Fortunately, however, that experience does kick in for the denouement and the closing sequence has some excellent editing and narrative weight to ensure it has the requisite impact. And here the film is helped by its casting. O'Connor continues to build his resume of beautifully sympathetic and emotionally vulnerable characters, although his character takes something of a backseat to Blunt's once they connect. And carrying the lion's share of the emotional power of the film, Blunt herself is terrific. And I say this with the consideration that she's having to work extra hard to convey emotion now, now that she's followed the Hollywood way of changing her facial appearance to the extent that she looks radically different to what she did a few short years ago. I don't really want to comment too much on this route as a choice, but I do think it's such a sad response to the pressure of not wanting to age naturally in the public eye. I blame the industry, the media, and yes, the public who can be so critical and demanding when it comes to the way women, especially, age in the public eye. But I think it rarely works as intended. And for me, the likes of Jodie Foster, Jamie Lee Curtis, Meryl Streep, and British actors like James, Judi Dench and Emma Thompson will just always be more interesting to watch because you can see what they're thinking and feeling on their faces. Playing a TV weather presenter, however, means that in this instance, it's entirely plausible that her character would have opted for work. But overall, Blunt is and has always been such a talented on-screen presence that it's depressing that this is the reality for her. I enjoyed seeing Disclosure Day, but it won't be remembered as one of Spielberg's top films, I think. For many filmmakers, it would be a very good effort, but this is the man who made Schindler's List, E.T., Close Encounters of the Third Kind, Jaws and Saving Private Ryan. And it's simply not in that class. It also comes hot on the heels of Project Hail Mary, which has really set the benchmark for human meets alien movie this year so far. Disclosure Day runs for a hefty 145 minutes, is rated M, and is screening in general release now."}</script>
 </head>
 <body>
@@ -100,16 +330,299 @@ footer .tmdb{margin-top:.85rem;font-size:.68rem;color:#444}
           <p class="meta">Ep 727 · 14 June 2026</p>
           <p class="credit"><b>dir.</b> <a href="/films?person=488" title="More films with Steven Spielberg">Steven Spielberg</a></p><p class="credit"><a href="/films?person=5081" title="More films with Emily Blunt">Emily Blunt</a>, <a href="/films?person=1206334" title="More films with Josh O&#x27;Connor">Josh O&#x27;Connor</a>, <a href="/films?person=5472" title="More films with Colin Firth">Colin Firth</a></p><p class="genres"><a href="/films?genre=878" title="More Science Fiction films">Science Fiction</a> · <a href="/films?genre=53" title="More Thriller films">Thriller</a></p>
           <dl class="facts"><dt>Country</dt><dd>United States</dd><dt>Language</dt><dd>English</dd><dt>Written by</dt><dd>David Koepp</dd><dt>Music</dt><dd>John Williams</dd><dt>Cinematography</dt><dd>Janusz Kamiński</dd><dt>Editing</dt><dd>Michael Kahn, Sarah Broshar</dd><dt>Production</dt><dd>Amblin Entertainment</dd></dl>
-          <div class="links"><a class="listen" href="/?ep=727&amp;chapter=Disclosure%20Day">Listen</a><a href="/?ep=727&amp;chapter=Disclosure%20Day&amp;feedback=1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt15047880/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Disclosure%20Day" target="_blank" rel="noopener">RT</a></div>
+          <div class="links"><a class="listen" href="/?ep=727&amp;chapter=Disclosure%20Day" data-ep="727" data-ch="Disclosure Day" data-t="Disclosure Day">Listen</a><a href="/?ep=727&amp;chapter=Disclosure%20Day&amp;feedback=1" data-ep="727" data-ch="Disclosure Day" data-t="Disclosure Day" data-feedback="1">Feedback</a><a class="out" href="https://www.imdb.com/title/tt15047880/" target="_blank" rel="noopener">IMDb</a><a class="out" href="https://www.rottentomatoes.com/search?search=Disclosure%20Day" target="_blank" rel="noopener">RT</a></div>
         </div>
       </div>
       <section class="review"><h2>Madeleine&rsquo;s review</h2><p class="when">Episode 727 &middot; 14 June 2026 &middot; Golden Days Radio 95.7FM</p><p class="t">It&#x27;s been over 20 years since Steven Spielberg directed a film about aliens, that would be 2005&#x27;s War of the Worlds, but it&#x27;s clear that in his 80th year, he hits that milestone in December, that never-ending question of are we alone in the universe is one to which he keeps on returning. Maybe at this point in his life and career it&#x27;s taking on more urgency than ever. His latest film&#x27;s director and sixth collaboration with co-writer David Koepp is Disclosure Day, which stars Emily Blunt, Josh O&#x27;Connor, Colin Firth, Coleman Domingo and Eve Hewson.</p><p class="t">The premise of the film is that Daniel, played by O&#x27;Connor, a young man working for a shadowy, deep state, government-contracted company called Wardex, is able to access masses of evidence that has been buried and restricted from the public, but that answers that quintessential Spielbergian question once and for all. The film then becomes about his desperate attempts to share that information with the 8 billion people on the planet he believes deserve to hear it. Along the way, he realizes that his own involvement in the conspiracy is not an accident and he also comes into contact with Emily Blunt&#x27;s Margaret, a meteorologist who suddenly finds herself acting in peculiar and inexplicable ways.</p><p class="t">Meanwhile, they&#x27;re both hounded by Colin Firth and his team as the members of the aforementioned Wardex. Eve Hewson, daughter of Irish rockstar Bono and best known to date for TV&#x27;s Bad Sisters, is Daniel&#x27;s partner who gets caught up in proceedings and whose abduction is one of the catalysts for the plot. While the always watchable Coleman Domingo is a central character pulling the strings and knowing much more about the truth that is out there than seemingly anyone else.</p><p class="t">Now, there has been a fair bit of speculation that Disclosure Day is a very, very belated sequel to Close Encounters of the Third Kind, but Spielberg himself has shut that down. And having seen the film now, I&#x27;d say it bears a closer affinity to Taken, the TV miniseries that the filmmaker produced in 2002. Taken was about three families and their experiences of abductions and government interferences following the so-called Roswell crash.</p><p class="t">I hope it&#x27;s not too much of a spoiler to say that the look attributed to the alien visitors in Disclosure Day is that same oh-so-familiar appearance of slightly greenish long and spindly bodies with oversized heads and huge black eyes that were seen in Taken and myriad other shows and movies to be honest. The sentiment is still very Spielbergian though, that sense of childlike naivety and optimism we remember from Close Encounters and especially E.T. And in fact, for me, it does threaten to derail Disclosure Day somewhat, certainly in the middle section, descending into sentimentality when the film goes into the past and visits our protagonists as children.</p><p class="t">For such a consummate filmmaker, we also get some surprisingly sub-par CGI at this point with woodland animals that don&#x27;t convince as genuine beasts or anything other than cinematic creations. The children who feature in these scenes are fine, but actors of the calibre of Henry Thomas, who was Elliot in E.T. of course, and so outstanding and indeed utterly heart-wrenching in that film, really don&#x27;t come along very often. With an astonishing 199 films under his belt as producer and 60 as director, Spielberg knows how to tell a story and is able to keep the narrative tension pretty tight throughout, even though we do get scene after scene of convoys of black tinted windowed cars screeching up to a location ready to thwart our protagonist&#x27;s mission once again.</p><p class="t">Fortunately, however, that experience does kick in for the denouement and the closing sequence has some excellent editing and narrative weight to ensure it has the requisite impact. And here the film is helped by its casting. O&#x27;Connor continues to build his resume of beautifully sympathetic and emotionally vulnerable characters, although his character takes something of a backseat to Blunt&#x27;s once they connect.</p><p class="t">And carrying the lion&#x27;s share of the emotional power of the film, Blunt herself is terrific. And I say this with the consideration that she&#x27;s having to work extra hard to convey emotion now, now that she&#x27;s followed the Hollywood way of changing her facial appearance to the extent that she looks radically different to what she did a few short years ago. I don&#x27;t really want to comment too much on this route as a choice, but I do think it&#x27;s such a sad response to the pressure of not wanting to age naturally in the public eye.</p><p class="t">I blame the industry, the media, and yes, the public who can be so critical and demanding when it comes to the way women, especially, age in the public eye. But I think it rarely works as intended. And for me, the likes of Jodie Foster, Jamie Lee Curtis, Meryl Streep, and British actors like James, Judi Dench and Emma Thompson will just always be more interesting to watch because you can see what they&#x27;re thinking and feeling on their faces.</p><p class="t">Playing a TV weather presenter, however, means that in this instance, it&#x27;s entirely plausible that her character would have opted for work. But overall, Blunt is and has always been such a talented on-screen presence that it&#x27;s depressing that this is the reality for her. I enjoyed seeing Disclosure Day, but it won&#x27;t be remembered as one of Spielberg&#x27;s top films, I think.</p><p class="t">For many filmmakers, it would be a very good effort, but this is the man who made Schindler&#x27;s List, E.T., Close Encounters of the Third Kind, Jaws and Saving Private Ryan. And it&#x27;s simply not in that class. It also comes hot on the heels of Project Hail Mary, which has really set the benchmark for human meets alien movie this year so far.</p><p class="t">Disclosure Day runs for a hefty 145 minutes, is rated M, and is screening in general release now.</p></section>
       <p class="note">Transcribed automatically from the broadcast, so the odd word may be misheard.</p>
     </article>
   </main>
+<!-- Feedback Modal -->
+  <div id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+    <p class="feedback-title" id="feedback-title">Leave Feedback</p>
+    <p class="feedback-context" id="feedback-context"></p>
+    <form id="feedback-form" novalidate>
+      <!-- Web3Forms: replace access_key value with key from web3forms.com (registered to blair@prahran.press) -->
+      <input type="hidden" name="access_key"  value="8c3825db-dbdc-43c2-968e-9c34c3206bd2">
+      <input type="hidden" name="from_name"   value="MATM Listener Feedback">
+      <input type="hidden" name="subject"     id="fb-subject">
+      <input type="hidden" name="episode"     id="fb-episode">
+      <input type="hidden" name="film_review" id="fb-chapter">
+      <input type="hidden" name="time_marker" id="fb-time">
+      <!-- Honeypot — leave empty; bots fill it and submissions are rejected -->
+      <input type="checkbox" name="botcheck" style="display:none">
+      <input  class="feedback-field" type="text"  name="first_name" placeholder="First name"    required>
+      <input  class="feedback-field" type="email" name="email"      placeholder="Email address" required>
+      <textarea class="feedback-field"            name="feedback"   placeholder="Your feedback…" required></textarea>
+      <div class="feedback-actions">
+        <button type="button" class="feedback-cancel" id="feedback-cancel">Cancel</button>
+        <button type="submit" class="feedback-submit" id="feedback-submit">Send</button>
+      </div>
+      <p class="feedback-status" id="feedback-status"></p>
+    </form>
+  </div>
+
+  <!-- Audio Player -->
+  <div id="matm-player">
+    <div class="player-caption" id="player-caption"></div>
+    <div class="player-controls">
+      <div class="player-meta">
+        <p class="player-episode" id="player-episode"></p>
+        <p class="player-films" id="player-films"></p>
+      </div>
+      <button class="player-btn" id="player-feedback" title="Leave feedback">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </button>
+      <button class="player-btn" id="player-back" title="Back 10 seconds">&#8634;</button>
+      <button class="player-btn" id="player-play" title="Play / Pause">&#9654;</button>
+      <div class="player-progress-wrap">
+        <div class="player-progress" id="player-progress">
+          <div class="player-progress-fill" id="player-progress-fill"></div>
+        </div>
+        <span class="player-time" id="player-time">0:00 / 0:00</span>
+      </div>
+      <audio id="player-audio"></audio>
+      <button class="player-close" id="player-close">&#10005; Close</button>
+    </div>
+  </div>
+
+  
   <footer>
     <p><a href="/copyright">&copy; 2026</a> Madeleine at the Movies &nbsp;&middot;&nbsp; <a href="/">matm.com.au</a> &nbsp;&middot;&nbsp; Golden Days Radio &nbsp;&middot;&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/privacy#cookies" data-cookie-settings>Cookie settings</a></p>
     <p class="tmdb">Film details and posters from TMDB; additional details from Wikidata (CC0). This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </footer>
+  <script>(function () {
+  'use strict';
+// ---------------------------------------------------------------- player
+  // A compact version of the player on the home page, so that listening and
+  // leaving feedback never navigate away from a filtered view. Same audio,
+  // same chapter VTTs, same feedback form and Web3Forms key.
+  var R2 = 'https://pub-fca72aca0d2a44489ca717888abac149.r2.dev';
+  var audioEl, playBtn, progressFill, timeEl, captionEl, playerEl;
+  var chapters = [], cues = [], current = null, currentChapter = null;
+
+  function pad4(n) { return String(n).padStart(4, '0'); }
+
+  function fmt(sec) {
+    if (!isFinite(sec)) return '0:00';
+    var m = Math.floor(sec / 60), s2 = Math.floor(sec % 60);
+    return m + ':' + (s2 < 10 ? '0' : '') + s2;
+  }
+
+  function parseVTT(text) {
+    var out = [];
+    text.split(/\r?\n\r?\n/).forEach(function (block) {
+      var lines = block.split(/\r?\n/).filter(Boolean);
+      var timeLine = lines.find(function (l) { return l.indexOf('-->') > -1; });
+      if (!timeLine) return;
+      var body = lines.slice(lines.indexOf(timeLine) + 1).join(' ').trim();
+      if (!body) return;
+      var parts = timeLine.split('-->');
+      out.push({ start: toSeconds(parts[0]), end: toSeconds(parts[1]), text: body });
+    });
+    return out;
+  }
+
+  function toSeconds(stamp) {
+    var bits = stamp.trim().split(':').map(parseFloat);
+    if (bits.length === 3) return bits[0] * 3600 + bits[1] * 60 + bits[2];
+    if (bits.length === 2) return bits[0] * 60 + bits[1];
+    return bits[0] || 0;
+  }
+
+  async function playFilm(f, openFeedback) {
+    var base = R2 + '/MatM_' + pad4(f.e);
+    var sameEpisode = current && current.e === f.e;
+    current = f;
+    currentChapter = chapterParam(f);
+
+    document.getElementById('player-episode').textContent = 'Ep ' + f.e;
+    document.getElementById('player-films').textContent = title(f);
+    playerEl.classList.add('active');
+    document.body.classList.add('player-open');
+
+    if (!sameEpisode) {
+      chapters = []; cues = [];
+      captionEl.textContent = '';
+      audioEl.innerHTML = '';
+      [['audio/webm; codecs=opus', '.webm'], ['audio/mp4', '.m4a']].forEach(function (pair) {
+        var src = document.createElement('source');
+        src.src = base + pair[1];
+        src.type = pair[0];
+        audioEl.appendChild(src);
+      });
+      audioEl.load();
+
+      try {
+        var rc = await fetch(base + '.vtt');
+        if (rc.ok) cues = parseVTT(await rc.text());
+      } catch (e) { /* captions are optional */ }
+      try {
+        var rr = await fetch(base + '.chapters.vtt');
+        if (rr.ok) chapters = parseVTT(await rr.text());
+      } catch (e) { /* so are chapters */ }
+    }
+
+    seekToChapter(currentChapter, function () {
+      if (openFeedback) openFeedbackModal();
+      else audioEl.play().catch(function () {});
+    });
+
+    if (window.gtag) {
+      gtag('event', 'film_index_play', { episode_number: f.e, film_title: title(f) });
+    }
+  }
+
+  function seekToChapter(name, done) {
+    var target = chapters.find(function (c) {
+      return c.text.toLowerCase().trim() === String(name).toLowerCase().trim();
+    });
+    var to = target ? target.start : 0;
+
+    function trySeek(triesLeft) {
+      if (!to) return;
+      audioEl.currentTime = to;
+      if (Math.abs(audioEl.currentTime - to) < 1) return;   // landed
+      // Seeks are clamped to 0 while the target sits outside the seekable
+      // range — a slow connection, or a host not honouring range requests.
+      // Keep trying quietly as more audio arrives.
+      if (triesLeft > 0) setTimeout(function () { trySeek(triesLeft - 1); }, 400);
+    }
+
+    function go() {
+      trySeek(12);
+      // The listener's action never waits on the seek: play, or open the
+      // feedback form, straight away.
+      if (done) done();
+    }
+
+    if (audioEl.readyState >= 1) go();
+    else audioEl.addEventListener('loadedmetadata', go, { once: true });
+  }
+
+  function activeChapterTitle() {
+    if (!chapters.length) return currentChapter || (current ? title(current) : '—');
+    var cur = audioEl.currentTime;
+    var found = chapters.slice().reverse().find(function (c) { return cur >= c.start; });
+    return found ? found.text : (currentChapter || '—');
+  }
+
+  function openFeedbackModal() {
+    if (!current) return;
+    var ep = 'Ep ' + current.e;
+    var ch = activeChapterTitle();
+    var t  = fmt(audioEl.currentTime);
+    document.getElementById('fb-episode').value = ep;
+    document.getElementById('fb-chapter').value = ch;
+    document.getElementById('fb-time').value    = t;
+    document.getElementById('fb-subject').value = 'MatM Feedback: ' + ch;
+    document.getElementById('feedback-context').textContent = ep + '  ·  ' + ch + '  ·  ' + t;
+    document.getElementById('feedback-modal').classList.add('open');
+    document.getElementById('feedback-form').querySelector('[name="first_name"]').focus();
+  }
+
+  function closeFeedbackModal() {
+    var modal = document.getElementById('feedback-modal');
+    modal.classList.remove('open');
+    document.getElementById('feedback-form').reset();
+    var st = document.getElementById('feedback-status');
+    st.style.display = 'none';
+    st.textContent = '';
+    var submit = document.getElementById('feedback-submit');
+    submit.disabled = false;
+    submit.textContent = 'Send';
+  }
+
+  function wirePlayer() {
+    audioEl      = document.getElementById('player-audio');
+    playBtn      = document.getElementById('player-play');
+    progressFill = document.getElementById('player-progress-fill');
+    timeEl       = document.getElementById('player-time');
+    captionEl    = document.getElementById('player-caption');
+    playerEl     = document.getElementById('matm-player');
+
+    playBtn.addEventListener('click', function () {
+      if (audioEl.paused) audioEl.play().catch(function () {});
+      else audioEl.pause();
+    });
+    audioEl.addEventListener('play',  function () { playBtn.textContent = '\u23F8'; });
+    audioEl.addEventListener('pause', function () { playBtn.textContent = '\u25B6'; });
+
+    document.getElementById('player-back').addEventListener('click', function () {
+      audioEl.currentTime = Math.max(0, audioEl.currentTime - 10);
+    });
+
+    document.getElementById('player-close').addEventListener('click', function () {
+      audioEl.pause();
+      playerEl.classList.remove('active');
+      document.body.classList.remove('player-open');
+    });
+
+    document.getElementById('player-progress').addEventListener('click', function (e) {
+      var r = this.getBoundingClientRect();
+      if (isFinite(audioEl.duration)) {
+        audioEl.currentTime = ((e.clientX - r.left) / r.width) * audioEl.duration;
+      }
+    });
+
+    audioEl.addEventListener('timeupdate', function () {
+      var cur = audioEl.currentTime, dur = audioEl.duration || 0;
+      progressFill.style.width = dur ? (cur / dur * 100) + '%' : '0%';
+      timeEl.textContent = fmt(cur) + ' / ' + fmt(dur);
+      if (cues.length) {
+        var line = cues.slice().reverse().find(function (c) { return cur >= c.start && cur <= c.end; });
+        captionEl.textContent = line ? line.text : '';
+      }
+    });
+
+    document.getElementById('player-feedback').addEventListener('click', openFeedbackModal);
+    document.getElementById('feedback-cancel').addEventListener('click', closeFeedbackModal);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeFeedbackModal();
+    });
+
+    document.getElementById('feedback-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var submit = document.getElementById('feedback-submit');
+      var status = document.getElementById('feedback-status');
+      submit.disabled = true;
+      submit.textContent = 'Sending…';
+      try {
+        var payload = {};
+        new FormData(e.target).forEach(function (v, k) { payload[k] = v; });
+        var res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          status.textContent = 'Thank you — your feedback has been sent.';
+          status.style.color = 'var(--gold)';
+          status.style.display = 'block';
+          setTimeout(closeFeedbackModal, 2200);
+        } else { throw new Error('bad response'); }
+      } catch (err) {
+        status.textContent = 'Something went wrong. Please try again.';
+        status.style.color = '#ff6666';
+        status.style.display = 'block';
+        submit.disabled = false;
+        submit.textContent = 'Send';
+      }
+    });
+  }
+
+  
+  function title(f) { return f.n || f.t; }
+  function chapterParam(f) { return f.ch || f.t; }
+  wirePlayer();
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-ep]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    playFilm({ e: +a.dataset.ep, t: a.dataset.t, ch: a.dataset.ch }, a.dataset.feedback === '1');
+  });
+})();</script>
 </body>
 </html>
