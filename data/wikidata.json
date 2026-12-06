@@ -32,6 +32,31 @@
 "Globoplay"
 ]
 },
+"1000866": {
+"awards": [
+"audience award"
+],
+"country": [
+"France"
+],
+"editor": [
+"Guerric Catala"
+],
+"lang": [
+"French"
+],
+"music": [
+"Michel Petrossian"
+],
+"orig": [
+"En fanfare"
+],
+"q": "Q126599500",
+"writer": [
+"Emmanuel Courcol",
+"Oriane Bonduel"
+]
+},
 "1001079": {
 "country": [
 "France"
@@ -1790,6 +1815,12 @@
 "Toby Harvard"
 ]
 },
+"1154304": {
+"country": [
+"Spain"
+],
+"q": "Q123762993"
+},
 "1165366": {
 "based": [
 "A Certain Idea of France: The Life of Charles de Gaulle"
@@ -2365,6 +2396,24 @@
 },
 "1225406": {
 "q": "Q130789302"
+},
+"1226578": {
+"country": [
+"United States"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Longlegs"
+],
+"q": "Q116470610",
+"studio": [
+"Saturn Films"
+],
+"writer": [
+"Oz Perkins"
+]
 },
 "1227877": {
 "country": [
@@ -4426,6 +4475,38 @@
 "Keiron Self"
 ]
 },
+"290859": {
+"country": [
+"United States"
+],
+"dop": [
+"Ken Seng"
+],
+"editor": [
+"Julian Clarke"
+],
+"lang": [
+"English",
+"Spanish"
+],
+"music": [
+"Junkie XL"
+],
+"orig": [
+"Terminator: Dark Fate"
+],
+"q": "Q39072454",
+"studio": [
+"Tencent Pictures",
+"Skydance Media",
+"Lightstorm Entertainment"
+],
+"writer": [
+"David S. Goyer",
+"Billy Ray",
+"Josh Friedman"
+]
+},
 "298618": {
 "based": [
 "Flash"
@@ -4519,6 +4600,32 @@
 "Kelly Marcel"
 ]
 },
+"338967": {
+"country": [
+"United States"
+],
+"dop": [
+"Chung Chung-Hoon"
+],
+"lang": [
+"English"
+],
+"music": [
+"Dave Sardy"
+],
+"orig": [
+"Zombieland: Double Tap"
+],
+"q": "Q58879016",
+"studio": [
+"Columbia Pictures"
+],
+"writer": [
+"David Callaham",
+"Paul Wernick",
+"Rhett Reese"
+]
+},
 "346698": {
 "awards": [
 "Kids' Choice Award for Favorite Movie"
@@ -4555,6 +4662,21 @@
 "Greta Gerwig",
 "Noah Baumbach"
 ]
+},
+"356199": {
+"country": [
+"United States"
+],
+"editor": [
+"Jeff Buchanan"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Amazing Grace"
+],
+"q": "Q61952411"
 },
 "361743": {
 "awards": [
@@ -4656,6 +4778,34 @@
 "Phoebe Waller-Bridge"
 ]
 },
+"393624": {
+"country": [
+"United States",
+"United Kingdom"
+],
+"dop": [
+"Florian Hoffmeister"
+],
+"editor": [
+"Megan Gill"
+],
+"lang": [
+"English"
+],
+"music": [
+"Mark Kilian",
+"Paul Hepker"
+],
+"orig": [
+"Official Secrets"
+],
+"q": "Q50825136",
+"writer": [
+"Gavin Hood",
+"Gregory Bernstein",
+"Sara Bernstein"
+]
+},
 "399178": {
 "country": [
 "United States",
@@ -4733,6 +4883,36 @@
 "writer": [
 "James Gray",
 "Ethan Gross"
+]
+},
+"420809": {
+"country": [
+"United States"
+],
+"dop": [
+"Henry Braham"
+],
+"editor": [
+"Richard Francis-Bruce"
+],
+"lang": [
+"English"
+],
+"music": [
+"Geoff Zanelli"
+],
+"orig": [
+"Maleficent: Mistress of Evil"
+],
+"q": "Q54437950",
+"studio": [
+"Roth Films",
+"Walt Disney Pictures"
+],
+"writer": [
+"Linda Woolverton",
+"Noah Harpster",
+"Micah Fitzerman-Blue"
 ]
 },
 "426063": {
@@ -4843,6 +5023,22 @@
 "Jon Spaihts"
 ]
 },
+"438674": {
+"country": [
+"Canada",
+"United States"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Dragged Across Concrete"
+],
+"q": "Q33256053",
+"writer": [
+"Steven Craig Zahler"
+]
+},
 "447273": {
 "based": [
 "Snow White and the Seven Dwarfs",
@@ -4909,6 +5105,68 @@
 "writer": [
 "Jane Goldman",
 "David Magee"
+]
+},
+"453405": {
+"country": [
+"United States"
+],
+"dop": [
+"Dion Beebe"
+],
+"editor": [
+"Tim Squyres"
+],
+"lang": [
+"English"
+],
+"music": [
+"Lorne Balfe"
+],
+"orig": [
+"Gemini Man"
+],
+"q": "Q50276507",
+"studio": [
+"Skydance Media",
+"Overbrook Entertainment",
+"Paramount Pictures"
+],
+"writer": [
+"David Benioff",
+"Billy Ray",
+"Darren Lemke"
+]
+},
+"458897": {
+"based": [
+"Charlie's Angels"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Bill Pope"
+],
+"editor": [
+"Mary Jo Markey"
+],
+"lang": [
+"English"
+],
+"music": [
+"Brian Tyler"
+],
+"orig": [
+"Charlie's Angels"
+],
+"q": "Q55815650",
+"studio": [
+"Columbia Pictures"
+],
+"writer": [
+"Elizabeth Banks",
+"Craig Mazin"
 ]
 },
 "466420": {
@@ -5073,6 +5331,18 @@
 "Gary Dauberman"
 ]
 },
+"475214": {
+"country": [
+"United Kingdom"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Farming"
+],
+"q": "Q56273984"
+},
 "475557": {
 "awards": [
 "Academy Award for Best Actor",
@@ -5109,6 +5379,35 @@
 "writer": [
 "Todd Phillips",
 "Scott Silver"
+]
+},
+"475888": {
+"country": [
+"United Kingdom"
+],
+"dop": [
+"Bartosz Nalazek"
+],
+"editor": [
+"Jon Harris",
+"Maya Maffioli"
+],
+"lang": [
+"English"
+],
+"music": [
+"Claire M Singer"
+],
+"orig": [
+"Tell It to the Bees"
+],
+"q": "Q37325918",
+"studio": [
+"Reliance Entertainment"
+],
+"writer": [
+"Jessica Ashworth",
+"Henrietta Ashworth"
 ]
 },
 "475908": {
@@ -5153,6 +5452,27 @@
 "Mia Hansen-Løve"
 ]
 },
+"487291": {
+"country": [
+"Australia"
+],
+"editor": [
+"Jill Bilcock"
+],
+"lang": [
+"English"
+],
+"music": [
+"David Hirschfelder"
+],
+"orig": [
+"Ride Like a Girl"
+],
+"q": "Q70842752",
+"writer": [
+"Andrew Knight"
+]
+},
 "49046": {
 "awards": [
 "Academy Award for Best International Feature Film",
@@ -5188,6 +5508,69 @@
 "q": "Q108837349",
 "writer": [
 "Lesley Paterson"
+]
+},
+"491283": {
+"awards": [
+"Academy Award for Best Actress",
+"Golden Globe Award for Best Actress – Motion Picture Drama"
+],
+"based": [
+"End of the Rainbow"
+],
+"country": [
+"United States",
+"France",
+"United Kingdom"
+],
+"editor": [
+"Melanie Oliver"
+],
+"lang": [
+"English"
+],
+"music": [
+"Gabriel Yared"
+],
+"orig": [
+"Judy"
+],
+"q": "Q55615419",
+"studio": [
+"BBC Film"
+]
+},
+"492188": {
+"awards": [
+"National Board of Review: Top Ten Films",
+"Academy Award for Best Supporting Actress"
+],
+"country": [
+"United States",
+"United Kingdom"
+],
+"dop": [
+"Robbie Ryan"
+],
+"editor": [
+"Jennifer Lame"
+],
+"lang": [
+"English"
+],
+"music": [
+"Randy Newman"
+],
+"orig": [
+"Marriage Story"
+],
+"q": "Q48671199",
+"studio": [
+"Heyday Films",
+"Netflix"
+],
+"writer": [
+"Noah Baumbach"
 ]
 },
 "497698": {
@@ -5256,6 +5639,56 @@
 ],
 "writer": [
 "Ruben Östlund"
+]
+},
+"497863": {
+"country": [
+"United Kingdom"
+],
+"dop": [
+"Laurie Rose"
+],
+"editor": [
+"Ben Wheatley"
+],
+"lang": [
+"English"
+],
+"music": [
+"Clint Mansell"
+],
+"orig": [
+"Happy New Year, Colin Burstead."
+],
+"q": "Q51031293",
+"writer": [
+"Ben Wheatley"
+]
+},
+"504585": {
+"country": [
+"Austria",
+"United Kingdom",
+"Germany"
+],
+"dop": [
+"Martin Gschlacht"
+],
+"editor": [
+"Karina Ressler"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Little Joe"
+],
+"q": "Q61955952",
+"studio": [
+"coop99"
+],
+"writer": [
+"Jessica Hausner"
 ]
 },
 "505026": {
@@ -5329,6 +5762,38 @@
 "q": "Q109254833",
 "writer": [
 "Ben Lewin"
+]
+},
+"509364": {
+"based": [
+"Preynat child abuse affair"
+],
+"country": [
+"Belgium",
+"France"
+],
+"dop": [
+"Manuel Dacosse"
+],
+"editor": [
+"Laure Gardette"
+],
+"lang": [
+"French"
+],
+"music": [
+"Evgueni Galperine",
+"Sacha Galperine"
+],
+"orig": [
+"Grâce à Dieu"
+],
+"q": "Q60169300",
+"studio": [
+"Mandarin et Compagnie - Mandarin Télévision"
+],
+"writer": [
+"François Ozon"
 ]
 },
 "511809": {
@@ -5479,6 +5944,39 @@
 ],
 "writer": [
 "Ilja Rautsi"
+]
+},
+"519010": {
+"awards": [
+"APRECI Award for Best International Premiere",
+"European Film Award for Best Actor",
+"European Film Award for Best Production Designer"
+],
+"country": [
+"Spain",
+"France"
+],
+"dop": [
+"José Luis Alcaine Escaño"
+],
+"editor": [
+"Teresa Font"
+],
+"lang": [
+"Spanish"
+],
+"music": [
+"Alberto Iglesias"
+],
+"orig": [
+"Dolor y gloria"
+],
+"q": "Q55609803",
+"studio": [
+"El Deseo"
+],
+"writer": [
+"Pedro Almodóvar"
 ]
 },
 "520663": {
@@ -5653,6 +6151,33 @@
 "Burk Sharpless"
 ]
 },
+"527385": {
+"based": [
+"After the Wedding"
+],
+"country": [
+"United States"
+],
+"dop": [
+"Julio Macat"
+],
+"editor": [
+"Joseph Krings"
+],
+"lang": [
+"English"
+],
+"music": [
+"Mychael Danna"
+],
+"orig": [
+"After the Wedding"
+],
+"q": "Q55603322",
+"writer": [
+"Bart Freundlich"
+]
+},
 "532408": {
 "based": [
 "The Boogeyman"
@@ -5712,6 +6237,36 @@
 "Shawn Levy",
 "Zeb Wells",
 "Paul Wernick"
+]
+},
+"534259": {
+"country": [
+"United Kingdom"
+],
+"dop": [
+"Ben Smithard"
+],
+"editor": [
+"Justin Krish"
+],
+"lang": [
+"English"
+],
+"music": [
+"A. R. Rahman"
+],
+"orig": [
+"Blinded by the Light"
+],
+"q": "Q60738658",
+"studio": [
+"Ingenious Media",
+"New Line Cinema"
+],
+"writer": [
+"Gurinder Chadha",
+"Sarfraz Manzoor",
+"Paul Mayeda Berges"
 ]
 },
 "535544": {
@@ -5784,6 +6339,32 @@
 ],
 "q": "Q58227961"
 },
+"540901": {
+"country": [
+"United States"
+],
+"dop": [
+"Todd Banhazl"
+],
+"editor": [
+"Kayla Emter"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Hustlers"
+],
+"q": "Q61951916",
+"studio": [
+"Nuyorican Productions",
+"Gloria Sanchez Productions",
+"STXfilms"
+],
+"writer": [
+"Lorene Scafaria"
+]
+},
 "541134": {
 "based": [
 "The Good Nurse: A True Story of Medicine, Madness, and Murder"
@@ -5810,6 +6391,60 @@
 ],
 "writer": [
 "Krysty Wilson-Cairns"
+]
+},
+"543093": {
+"country": [
+"United Kingdom"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Maiden"
+],
+"q": "Q73898162",
+"studio": [
+"Sony Pictures Classics"
+]
+},
+"543763": {
+"country": [
+"Australia"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Emu Runner"
+],
+"q": "Q104177851"
+},
+"546554": {
+"country": [
+"United States"
+],
+"dop": [
+"Steve Yedlin"
+],
+"editor": [
+"Bob Ducsay"
+],
+"lang": [
+"English"
+],
+"music": [
+"Nathan Johnson"
+],
+"orig": [
+"Knives Out"
+],
+"q": "Q57982486",
+"studio": [
+"FilmNation Entertainment"
+],
+"writer": [
+"Rian Johnson"
 ]
 },
 "549509": {
@@ -5848,6 +6483,18 @@
 "Mona Fastvold",
 "Brady Corbet"
 ]
+},
+"549551": {
+"country": [
+"United States"
+],
+"lang": [
+"English"
+],
+"orig": [
+"Echo In the Canyon"
+],
+"q": "Q64139597"
 },
 "553592": {
 "country": [
@@ -6010,6 +6657,29 @@
 "Marcus Gardley"
 ]
 },
+"559713": {
+"country": [
+"United Kingdom"
+],
+"dop": [
+"Simon Tindall"
+],
+"lang": [
+"English"
+],
+"music": [
+"Rupert Christie"
+],
+"orig": [
+"Fisherman's Friends"
+],
+"q": "Q60738270",
+"writer": [
+"Nick Moorcroft",
+"Meg Leonard",
+"Piers Ashworth"
+]
+},
 "560008": {
 "country": [
 "United States",
@@ -6074,6 +6744,15 @@
 "Paul Angunawela",
 "John Collee"
 ]
+},
+"565410": {
+"country": [
+"Germany"
+],
+"orig": [
+"Un café sans musique c’est rare à Paris"
+],
+"q": "Q62057697"
 },
 "569094": {
 "awards": [
@@ -6579,6 +7258,24 @@
 "Jane Campion"
 ]
 },
+"604298": {
+"country": [
+"United Kingdom"
+],
+"editor": [
+"Chris Gill"
+],
+"lang": [
+"English"
+],
+"music": [
+"Craig Armstrong"
+],
+"orig": [
+"Mrs Lowry & Son"
+],
+"q": "Q64242452"
+},
 "609681": {
 "country": [
 "United States"
@@ -6787,6 +7484,12 @@
 "Millennium Films"
 ]
 },
+"619184": {
+"country": [
+"Australia"
+],
+"q": "Q127600241"
+},
 "619730": {
 "country": [
 "United States"
@@ -6910,6 +7613,18 @@
 "writer": [
 "M. Night Shyamalan"
 ]
+},
+"632859": {
+"country": [
+"Israel"
+],
+"editor": [
+"Evgeny Ruman"
+],
+"lang": [
+"Hebrew"
+],
+"q": "Q65133067"
 },
 "634649": {
 "awards": [
@@ -7171,6 +7886,15 @@
 "writer": [
 "Adam McKay"
 ]
+},
+"650380": {
+"country": [
+"Canada"
+],
+"orig": [
+"From the Vine"
+],
+"q": "Q97161756"
 },
 "653610": {
 "country": [
@@ -7844,6 +8568,28 @@
 ],
 "writer": [
 "Dana Stevens"
+]
+},
+"727002": {
+"country": [
+"Hungary"
+],
+"dop": [
+"Róbert Maly"
+],
+"editor": [
+"Károly Szalai"
+],
+"lang": [
+"Hungarian",
+"English"
+],
+"orig": [
+"Felkészülés meghatározatlan ideig tartó együttlétre"
+],
+"q": "Q98293661",
+"writer": [
+"Lili Horvát"
 ]
 },
 "729120": {
@@ -9531,6 +10277,37 @@
 ],
 "q": "Q115145917"
 },
+"819876": {
+"country": [
+"Canada",
+"Greece",
+"France",
+"United Kingdom"
+],
+"dop": [
+"Douglas Koch"
+],
+"editor": [
+"Christopher Donaldson"
+],
+"lang": [
+"English",
+"Modern Greek"
+],
+"music": [
+"Howard Shore"
+],
+"orig": [
+"Crimes of the Future"
+],
+"q": "Q107883998",
+"studio": [
+"Serendipity Point Films"
+],
+"writer": [
+"David Cronenberg"
+]
+},
 "820446": {
 "based": [
 "Downton Abbey"
@@ -10214,6 +10991,12 @@
 "Syncopy Inc.",
 "Universal Pictures"
 ]
+},
+"879564": {
+"country": [
+"Canada"
+],
+"q": "Q132860817"
 },
 "884605": {
 "country": [
