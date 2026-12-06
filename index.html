@@ -1689,7 +1689,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const TMDB_KEY  = 'bddb259b85eb28cc52cb8df97987050e';
       const TMDB_BASE = 'https://api.themoviedb.org/3';
       const IMG_BASE  = 'https://image.tmdb.org/t/p/w92';
-      const CACHE_KEY = 'matm_tmdb_v9'; // bump version to clear old cache
+      const CACHE_KEY = 'matm_tmdb_v8'; // bump version to clear old cache
       const CACHE_TTL = 30 * 24 * 60 * 60 * 1000; // 30 days in ms
 
       // ── Override tables ─────────────────────────────
@@ -1703,7 +1703,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         'interview with noni hazelhurst',
         'one mind, one heart',
         "one flew over the cuckoo's nest",   // 2026 stage production, ep 750 — not the 1975 film
-        'miff 68½',                          // MIFF 2020, online — ep 421
+        // TV series and online festivals from the archive (eps 417–446): no film poster to find
+        'ozark', 'babylon berlin', 'the bridge', 'dead to me', 'the war of the worlds',
+        'the politician', 'sinatra: all or nothing at all', 'you me her', 'trigonometry',
+        'the salisbury poisonings', 'last tango in halifax', 'away', 'ratched',
+        'a very english scandal', "the queen's gambit", 'addicted australia', 'lupin', 'miff 68½',
       ]);
 
       // Skip if title *contains* any of these substrings.
@@ -1749,17 +1753,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         'lupin iii: the first': 614587,          // archive ep 445
         'blackbird': 536396,                     // archive ep 450
         'behemoth!': 1452168,                  // ep 752 cleanTitle strips '!' → single-word exact match fails vs TMDB 'Behemoth!'
-      };
-
-      // TV series reviewed on the show — looked up in TMDB's TV list (a film search
-      // finds nothing, or the wrong thing). Lowercased title → TMDB TV id.
-      const TV_OVERRIDE = {
-        'ozark': 69740, 'babylon berlin': 66980, 'the bridge': 45016, 'dead to me': 81357,
-        'the war of the worlds': 86374,            // 2019 Byrne/McGovern series (SBS), ep 418
-        'the politician': 83127, 'sinatra: all or nothing at all': 76690, 'you me her': 66008,
-        'trigonometry': 93704, 'the salisbury poisonings': 104647, 'last tango in halifax': 47801,
-        'away': 89233, 'ratched': 81354, 'a very english scandal': 79299,
-        "the queen's gambit": 87739, 'addicted australia': 113267, 'lupin': 96677,
       };
 
       // Hand-supplied posters for titles TMDB can't (or shouldn't) supply,
@@ -1823,25 +1816,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if (cacheKey in cache) return cache[cacheKey];
 
         let result = null;
-
-        // A TV series: fetch it from TMDB's TV list, IMDb id from its external ids.
-        const tvId = TV_OVERRIDE[title.toLowerCase().trim()];
-        if (tvId) {
-          try {
-            const rt = await fetch(TMDB_BASE + '/tv/' + tvId + '?api_key=' + TMDB_KEY + '&append_to_response=external_ids');
-            if (rt.ok) {
-              const dt = await rt.json();
-              result = {
-                poster   : dt.poster_path ? IMG_BASE + dt.poster_path : null,
-                posterLg : dt.poster_path ? 'https://image.tmdb.org/t/p/w342' + dt.poster_path : null,
-                imdbId   : (dt.external_ids && dt.external_ids.imdb_id) || null
-              };
-            }
-          } catch (e) {}
-          cache[cacheKey] = result;
-          saveCache(cache);
-          return result;
-        }
 
         // Pinned TMDB id: skip the search, fetch the record directly.
         const pinnedId = TMDB_OVERRIDE[title.toLowerCase().trim()];
