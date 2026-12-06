@@ -674,7 +674,7 @@
       <div class="filter-row">
         <div class="people-search">
           <input id="person-input" class="field" type="text" autocomplete="off" spellcheck="false"
-                 placeholder="Search a director or actor…" aria-label="Search directors and actors" />
+                 placeholder="Search a film, director or actor…" aria-label="Search films, directors and actors" />
           <div class="suggestions" id="suggestions" role="listbox"></div>
         </div>
         <select id="genre-select" class="field" aria-label="Filter by genre">
@@ -856,7 +856,7 @@
 
   function fold(s) {
     return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
-      .toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+      .toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
   }
 
   // Cheap bounded edit distance — only consulted when the first two tiers miss.
@@ -903,6 +903,19 @@
     });
     nameIndex = Object.keys(seen).map(function (k) { return seen[k]; })
       .sort(function (a, b) { return b.films - a.films || a.name.localeCompare(b.name); });
+
+    // Film titles share the search box; choosing one opens its film page.
+    films.slice().sort(function (a, b) { return b.e - a.e; }).forEach(function (f) {
+      if (!f.u || isEmbargoed(f)) return;
+      var name = title(f);
+      var folded = fold(name);
+      var tokens = folded.split(' ').filter(Boolean);
+      nameIndex.push({
+        kind: 'film', film: f, name: name, folded: folded, tokens: tokens,
+        codes: tokens.map(metaphone),
+        role: 'Film · Ep ' + f.e
+      });
+    });
   }
 
   function searchNames(query, limit) {
@@ -937,6 +950,7 @@
     // Lower tiers only fill space the higher ones left. A confident prefix
     // match should not be buried under eight phonetic near-misses.
     limit = limit || 8;
+    exact.sort(function (a, b) { return (b.folded === q) - (a.folded === q); });
     var out = exact.slice(0, limit).map(function (p) { return { p: p, why: '' }; });
     if (out.length < 4) {
       phonetic.slice(0, limit - out.length).forEach(function (p) {
@@ -1539,7 +1553,7 @@
 
   function buildFrequentChips() {
     var box = document.getElementById('frequent-chips');
-    var top = nameIndex.filter(function (p) { return p.films >= FREQUENT_MIN; }).slice(0, 14);
+    var top = nameIndex.filter(function (p) { return p.kind !== 'film' && p.films >= FREQUENT_MIN; }).slice(0, 14);
     if (!top.length) return;
     var label = document.createElement('span');
     label.className = 'chips-label';
@@ -1581,11 +1595,12 @@
       }
       var right = document.createElement('span');
       right.className = 'role';
-      right.textContent = r.p.role + ' · ' + r.p.films;
+      right.textContent = r.p.kind === 'film' ? r.p.role : r.p.role + ' · ' + r.p.films;
       row.appendChild(left);
       row.appendChild(right);
       row.addEventListener('mousedown', function (e) {
         e.preventDefault();
+        if (r.p.kind === 'film') { location.href = '/film/' + r.p.film.u + '/'; return; }
         setPerson(r.p.id);
       });
       box.appendChild(row);
