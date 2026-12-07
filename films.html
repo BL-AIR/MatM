@@ -778,10 +778,6 @@
   'use strict';
 
   var IMG = 'https://image.tmdb.org/t/p/w342';
-  // Publicist embargoes, kept by the matm-publicist worker (see index.html).
-  var EMBARGO_URL = 'https://matm-publicist.2bzbk74ry7.workers.dev/embargo';
-  var embargoes = {};
-  var IS_EDITOR = (function () { try { return !!localStorage.getItem('matm_embargo_key'); } catch (e) { return false; } })();
   var FREQUENT_MIN = 5;        // people needing this many films to earn a chip
 
   var films = [], people = {}, genres = {}, epDates = {}, counts = {};
@@ -906,7 +902,7 @@
 
     // Film titles share the search box; choosing one opens its film page.
     films.slice().sort(function (a, b) { return b.e - a.e; }).forEach(function (f) {
-      if (!f.u || isEmbargoed(f)) return;
+      if (!f.u) return;
       var name = title(f);
       var folded = fold(name);
       var tokens = folded.split(' ').filter(Boolean);
@@ -1071,15 +1067,10 @@
     return idx >= b[0] && idx <= b[1];
   }
 
-  // ---------------------------------------------------------------- embargo
+  // ---------------------------------------------------------------- dates
   function parseEpDate(str) {
     var d = new Date(str + ' 00:00:00');
     return isNaN(d) ? null : d;
-  }
-  function isEmbargoed(f) {
-    if (IS_EDITOR) return false;
-    var e = embargoes[String(f.e)];
-    return !!(e && e.until > Date.now());
   }
 
   // ---------------------------------------------------------------- player
@@ -1450,7 +1441,6 @@
 
   function visibleFilms() {
     return films.filter(function (f) {
-      if (isEmbargoed(f)) return false;
       if (!inRange(f)) return false;
       if (state.genre && (f.g || []).indexOf(Number(state.genre)) === -1) return false;
       if (state.person) {
@@ -1479,17 +1469,10 @@
 
     document.getElementById('empty').style.display = list.length ? 'none' : 'block';
 
-    var embargoed = films.filter(isEmbargoed).length;
-    var total = films.length - embargoed;
+    var total = films.length;
     var line = document.getElementById('count-line');
     if (list.length === total && rangeIsFull()) {
-      // The numbers have to add up to counts.total, so the embargoed films
-      // get named rather than quietly going missing from the arithmetic.
       var parts = [counts.held + ' still being checked'];
-      if (embargoed) {
-        parts.push(embargoed === 1 ? '1 under embargo'
-                                   : embargoed + ' under embargo');
-      }
       line.textContent = total + ' of ' + counts.total + ' reviewed titles indexed — '
         + parts.join(', ') + ', and festivals, roundups and television are not included.';
     } else {
@@ -1683,8 +1666,7 @@
     });
   }
 
-  function boot(filmData, peopleData, embargoData) {
-    embargoes = (embargoData && typeof embargoData === 'object') ? embargoData : {};
+  function boot(filmData, peopleData) {
     films   = filmData.films || [];
     genres  = filmData.genres || {};
     epDates = filmData.episodes || {};
@@ -1717,14 +1699,9 @@
 
   Promise.all([
     fetch('data/films.json', FETCH).then(function (r) { return r.json(); }),
-    fetch('data/people.json', FETCH).then(function (r) { return r.json(); }),
-    // Fails open: if the worker can't be reached, nothing is held back.
-    Promise.race([
-      fetch(EMBARGO_URL).then(function (r) { return r.ok ? r.json() : {}; }),
-      new Promise(function (ok) { setTimeout(function () { ok({}); }, 4000); })
-    ]).catch(function () { return {}; })
+    fetch('data/people.json', FETCH).then(function (r) { return r.json(); })
   ]).then(function (res) {
-    boot(res[0], res[1], res[2]);
+    boot(res[0], res[1]);
   }).catch(function (err) {
     document.getElementById('count-line').textContent =
       'The film index could not be loaded. Please try again shortly.';

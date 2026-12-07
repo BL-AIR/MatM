@@ -7,5 +7,4 @@ exclude:
   - make_chapters.py
   - matm_publish.py
   - tools/
-  - worker/
   - streaming/

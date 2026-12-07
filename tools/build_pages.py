@@ -4,7 +4,6 @@ Build a static page for every indexed film — the "Filmopedia" — plus the sit
 
 Reads   : data/films.json, data/people.json   (written by enrich.py)
           MatM_XXXX.vtt / MatM_XXXX.chapters.vtt on R2 (the episode transcripts)
-          the publicist embargo list (the matm-publicist worker)
 Writes  : film/<slug>/index.html   one per film, plain HTML search engines can read
           sitemap.xml              home, privacy, copyright and every film page
           data/films.json          adds "u" (the page slug) to each film, so the
@@ -15,8 +14,7 @@ Run it after enrich.py, from the repo root (the GitHub Action does both):
     python3 tools/enrich.py && python3 tools/build_pages.py
 
 Pages are rebuilt from scratch every run, so a fix in data/overrides.json flows
-through on the next run. Films in an embargoed episode get no page until the
-embargo lifts and this runs again.
+through on the next run.
 """
 
 import argparse
@@ -37,7 +35,6 @@ from pathlib import Path
 
 SITE = "https://matm.com.au"
 R2 = "https://pub-fca72aca0d2a44489ca717888abac149.r2.dev"
-EMBARGO_URL = "https://matm-publicist.2bzbk74ry7.workers.dev/embargo"
 POSTER = "https://image.tmdb.org/t/p/w500"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/128.0 Safari/537.36")
@@ -651,13 +648,6 @@ def main():
     tracking = head_block(films_src)
     PLAYER.update(player_parts(films_src))
 
-    try:
-        embargoes = json.loads(fetch_text(EMBARGO_URL, 10) or "{}")
-    except ValueError:
-        embargoes = {}
-    now_ms = datetime.now().timestamp() * 1000
-    blocked = {int(k) for k, v in embargoes.items() if isinstance(v, dict) and v.get("until", 0) > now_ms}
-
     films = data["films"]
     key = os.environ.get("TMDB_KEY") or (re.search(r"TMDB_KEY\s*=\s*'([^']+)'",
           (repo / "index.html").read_text(encoding="utf-8")) or [None, None])[1]
@@ -708,7 +698,6 @@ def main():
         shutil.rmtree(out)
     pages = []
     for key, group in by_id.items():
-        group = [f for f in group if f["e"] not in blocked]
         if not group:
             for f in by_id[key]:
                 f.pop("u", None)                  # no page yet, so no poster link
@@ -737,8 +726,7 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
 
-    print("film pages: %d (%d films with a transcript, %d held for embargo)"
-          % (len(pages), with_text, sum(1 for f in films if f["e"] in blocked)))
+    print("film pages: %d (%d films with a transcript)" % (len(pages), with_text))
     print("sitemap.xml: %d urls" % len(urls))
 
 
